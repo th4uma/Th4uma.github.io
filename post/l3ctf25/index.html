@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://th4uma.github.io/post/l3ctf25/'>
 
-<link rel="stylesheet" href="/scss/style.min.59006129943b9e5bd7b4e3edbeb36644aa13c68e56fcb5b6be2874bbd987d4d1.css"><meta property='og:title' content="L3HCTF 2025 misc wp">
+<link rel="stylesheet" href="/scss/style.min.ab6163c4f5f051adcf4eef79c8c9c5275e8ab4f0d1f546c83532daf6f8460d4f.css"><meta property='og:title' content="L3HCTF 2025 misc wp">
 <meta property='og:description' content="也是非常菜，只做出来第一道题，赛后跟着wp复现一下其他题目\n量子双生影\r解压出webp文件，是ai处理过的二维码，写脚本转换成黑白\n1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 from PIL import Image def rgb_to_black_white(image_path, output_path=&#34;bw_output.png&#34;, threshold=128): img = Image.open(image_path).convert(&#39;RGB&#39;) pixels = img.load() for y in range(img.height): for x in range(img.width): r, g, b = pixels[x, y] brightness = 0.299 * r + 0.587 * g + 0.114 * b if brightness &lt; threshold: pixels[x, y] = (0, 0, 0) else: pixels[x, y] = (255, 255, 255) img.save(output_path) print(f&#34;已生成黑白图：{output_path}&#34;) rgb_to_black_white(&#34;stream2.webp&#34;, &#34;bw_output.png&#34;, threshold=128) 扫第二个二维码\n">
 <meta property='og:url' content='https://th4uma.github.io/post/l3ctf25/'>
 <meta property='og:site_name' content='Thaumazein&#39;s Shelter'>
@@ -678,6 +678,49 @@ unicode: "f6d2"
             
                 
 <article class="has-image">
+    <a href="/post/iotgoat/">
+        
+        
+            <div class="article-image">
+                
+                    <img src="/cover.png" loading="lazy" data-key="" data-hash="/cover.png"/>
+                
+            </div>
+        
+
+        <div class="article-details">
+            <h2 class="article-title">IotGoat实战记录</h2>
+        </div>
+    </a>
+</article>
+
+            
+                
+<article class="has-image">
+    <a href="/post/hmwork/">
+        
+        
+            <div class="article-image">
+                <img src="/post/hmwork/cover.a861fdb1e7703f9b1fd98f50fe3845a8_hu_2cf827a8da44a0bd.png" 
+                        width="250" 
+                        height="150" 
+                        loading="lazy"
+                        alt="Featured image of post 网络安全基础实验记录"
+                        
+                        data-hash="md5-qGH9sedwP5sf2Y9Q/jhFqA==">
+                
+            </div>
+        
+
+        <div class="article-details">
+            <h2 class="article-title">网络安全基础实验记录</h2>
+        </div>
+    </a>
+</article>
+
+            
+                
+<article class="has-image">
     <a href="/post/dcs935l/">
         
         
@@ -714,44 +757,6 @@ unicode: "f6d2"
 
         <div class="article-details">
             <h2 class="article-title">CVE-2017-17215 华为HG532路由器命令注入漏洞分析</h2>
-        </div>
-    </a>
-</article>
-
-            
-                
-<article class="has-image">
-    <a href="/post/iot/">
-        
-        
-            <div class="article-image">
-                
-                    <img src="/images/cover/iot.jpg" loading="lazy" data-key="" data-hash="/images/cover/iot.jpg"/>
-                
-            </div>
-        
-
-        <div class="article-details">
-            <h2 class="article-title">IoT安全入门之固件分析</h2>
-        </div>
-    </a>
-</article>
-
-            
-                
-<article class="has-image">
-    <a href="/post/firewall_vpn/">
-        
-        
-            <div class="article-image">
-                
-                    <img src="/images/cover/firewall1.jpg" loading="lazy" data-key="" data-hash="/images/cover/firewall1.jpg"/>
-                
-            </div>
-        
-
-        <div class="article-details">
-            <h2 class="article-title">防火墙翻越</h2>
         </div>
     </a>
 </article>
@@ -981,10 +986,12 @@ unicode: "f6d2"
       
       
       
+      
+      
       共发表文章 
-      <span class="number-highlight">34</span> 
+      <span class="number-highlight">35</span> 
       篇 ，总计 
-      <span class="number-highlight">167.14</span> 
+      <span class="number-highlight">172.77</span> 
       k 字
   </div>
   <div>
@@ -1193,9 +1200,9 @@ if (busuanziValue) {
 </style>
 
 
-<script src="/js/renderer.js?v=1794050421"></script>
+<script src="/js/renderer.js?v=1795748791"></script>
 
-<script defer src="/js/codex-bg-motion.js?v=1794050421"></script>
+<script defer src="/js/codex-bg-motion.js?v=1795748791"></script>
 
 
 <script>
