@@ -1869,7 +1869,6 @@
 &lt;h3 id=&#34;续航优化&#34;&gt;续航优化
 &lt;/h3&gt;&lt;p&gt;由于这台笔记本的用途基本是带出去上课，电池管理便极为重要，而arch默认的电源优化可以说几乎为0，仅仅4小时左右就没电了，因此我对电源进行了优化&lt;/p&gt;
 &lt;p&gt;首先是在系统自带的电源管理中进行简单的设置。这里容易被忽略的一点是桌面的小组件，可以减少小组件数量或者每个小组件的刷新时间来省电&lt;/p&gt;
-&lt;img src=&#34;32.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;p&gt;更深入的电源管理我使用的是TLP，首先安装 &lt;code&gt;tlp&lt;/code&gt;、&lt;code&gt;tlp-pd&lt;/code&gt;、&lt;code&gt;tlp-rdw&lt;/code&gt;。&lt;code&gt;tlp&lt;/code&gt; 是核心省电服务，&lt;code&gt;tlp-pd&lt;/code&gt; 用来让桌面环境的电源模式切换器通过 TLP 后端工作，&lt;code&gt;tlp-rdw&lt;/code&gt; 是无线设备切换相关组件&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
