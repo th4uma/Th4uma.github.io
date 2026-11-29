@@ -10,10 +10,10 @@
 <meta property='og:description' content="反复横跳">
 <meta property='og:url' content='https://th4uma.github.io/post/risc-v/'>
 <meta property='og:site_name' content='Thaumazein&#39;s Shelter'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-05-13T19:17:02&#43;08:00'/><meta property='article:modified_time' content='2026-05-13T19:17:02&#43;08:00'/><meta property='og:image' content='https://th4uma.github.io/images/cover/risc.jpg' />
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-05-13T19:17:02&#43;08:00'/><meta property='article:modified_time' content='2026-05-13T19:17:02&#43;08:00'/><meta property='og:image' content='https://th4uma.github.io/images/previews/8c45b4f387ac5108b18132898e5935c95783797d84972c3ba16816353ed95209_800.webp' />
 <meta name="twitter:title" content="基于RISC-V架构的操作系统学习">
 <meta name="twitter:description" content="反复横跳"><meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content='https://th4uma.github.io/images/cover/risc.jpg' />
+    <meta name="twitter:image" content='https://th4uma.github.io/images/previews/8c45b4f387ac5108b18132898e5935c95783797d84972c3ba16816353ed95209_800.webp' />
     <link rel="shortcut icon" href="/favicon.ico" />
 
     </head>
@@ -289,7 +289,7 @@ unicode: "f6d2"
             <li><a href="#对比">对比</a></li>
           </ol>
         </li>
-        <li><a href="#gdb-调试">GDB 调试</a>
+        <li><a href="#gdb调试">GDB调试</a>
           <ol>
             <li><a href="#启动">启动</a></li>
             <li><a href="#实战">实战</a></li>
@@ -368,7 +368,7 @@ unicode: "f6d2"
         </li>
         <li><a href="#进程时间片">进程时间片</a>
           <ol>
-            <li><a href="#pcb-增加字段">PCB 增加字段</a></li>
+            <li><a href="#pcb增加字段-1">PCB增加字段</a></li>
             <li><a href="#时钟中断">时钟中断</a></li>
             <li><a href="#初始化时间片">初始化时间片</a></li>
             <li><a href="#时间片主动让出">时间片主动让出</a></li>
@@ -450,11 +450,15 @@ unicode: "f6d2"
             <main class="main full-width">
     <article class="has-image main-article">
     <header class="article-header">
+        
+        
         <div class="article-image">
-            <a href="/post/risc-v/">
-                
-                    <img src="/images/cover/risc.jpg" loading="lazy" alt="Featured image of post 基于RISC-V架构的操作系统学习" />
-                
+            <a href="https://th4uma.github.io/images/cover/risc.jpg"
+                onclick="event.preventDefault()" ondblclick="event.preventDefault();window.open(this.href,'_blank','noopener')">
+                <img src="/images/previews/8c45b4f387ac5108b18132898e5935c95783797d84972c3ba16816353ed95209_800.webp" data-original="https://th4uma.github.io/images/cover/risc.jpg"
+                    srcset="/images/previews/8c45b4f387ac5108b18132898e5935c95783797d84972c3ba16816353ed95209_800.webp 800w, /images/previews/8c45b4f387ac5108b18132898e5935c95783797d84972c3ba16816353ed95209_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px"
+                    width="1600" height="1067"
+                    loading="lazy" alt="Featured image of post 基于RISC-V架构的操作系统学习">
             </a>
         </div>
     
@@ -513,7 +517,7 @@ unicode: "f6d2"
 
 
                 <time class="article-time--reading">
-                    阅读时长: 58 分钟
+                    阅读时长: 62 分钟
                 </time>
             </div>
         
@@ -526,6 +530,8 @@ unicode: "f6d2"
 </header>
 
     <section class="article-content">
+    
+    
     
     
     <h2 id="前言">前言
@@ -541,12 +547,12 @@ unicode: "f6d2"
 <h2 id="环境">环境
 </h2><p>我使用的是Ubuntu 24.04.4 LTS 64位 的虚拟机</p>
 <ul>
-<li>CPU：4 核</li>
+<li>CPU：4核</li>
 <li>内存：8GB</li>
 <li>硬盘：50GB</li>
 <li>网络：NAT模式</li>
 </ul>
-<p><img src="/post/arp/1.png"
+<p><img src="/post/arp/1.png" data-original="https://th4uma.github.io/post/arp/1.png"
 	
 	
 	
@@ -568,16 +574,16 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">sudo apt install -y git build-essential cmake ninja-build python3 python3-pip libglib2.0-dev libpixman-1-dev gcc-riscv64-unknown-elf gdb-multiarch mtools dosfstools
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>Ubuntu的架构是 x86_64，采用复杂指令集，一般用于普通PC程序开发，而实验中使用的操作系统是 RISC-V，采用精简指令集，一般用于嵌入式开发和操作系统内核构建。x86 CPU 不能直接执行 RISC-V 的机器码，所以不能用系统默认的 gcc 编译。这里我们需要用到交叉编译，也就是在 x86_64 架构的机器上，生成 RISC-V 的 ELF 程序，需要安装专门的 RISC-V 工具链</p>
+</div><p>Ubuntu的架构是x86_64，采用复杂指令集，一般用于普通PC程序开发，而实验中使用的操作系统是RISC-V，采用精简指令集，一般用于嵌入式开发和操作系统内核构建。x86 CPU不能直接执行RISC-V的机器码，所以不能用系统默认的gcc编译。这里我们需要用到交叉编译，也就是在x86_64架构的机器上，生成RISC-V的ELF程序，需要安装专门的RISC-V工具链</p>
 <ul>
 <li>
-<p><code>gcc</code> ：GNU 编译器</p>
+<p><code>gcc</code> ：GNU编译器</p>
 </li>
 <li>
-<p><code>riscv64</code> ：目标架构是 64 位 RISC-V</p>
+<p><code>riscv64</code> ：目标架构是64位RISC-V</p>
 </li>
 <li>
-<p><code>unknown-elf</code> ：生成的是裸机 ELF 程序，而不是 Linux 用户态程序</p>
+<p><code>unknown-elf</code> ：生成的是裸机ELF程序，而不是Linux用户态程序</p>
 </li>
 </ul>
 <div class="highlight"><div class="chroma">
@@ -588,7 +594,7 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo apt install gcc-riscv64-unknown-elf
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>编译完成后，虽然已经得到了 RISC-V 程序，但 CPU 还是无法直接执行，这时候就需要 QEMU。可以把它理解成一个硬件模拟器，通过软件仿真在 x86_64 电脑上模拟出来整套 RISC-V 或者其他架构的硬件环境，这样哪怕没有真实的 RISC-V 开发板也能运行系统，还能查看串口输出、连接 GDB 调试、保存镜像状态，比真实硬件调试更方便</p>
+</div><p>编译完成后，虽然已经得到了RISC-V程序，但CPU还是无法直接执行，这时候就需要QEMU。可以把它理解成一个硬件模拟器，通过软件仿真在x86_64电脑上模拟出来整套RISC-V或者其他架构的硬件环境，这样哪怕没有真实的RISC-V开发板也能运行系统，还能查看串口输出、连接GDB调试、保存镜像状态，比真实硬件调试更方便</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -618,7 +624,7 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">unzip kairos-lab-os-c-eh@v0.2.1.zip
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>导入 Docker 镜像</p>
+</div><p>导入Docker镜像</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -724,7 +730,7 @@ unicode: "f6d2"
 </div>
 </div><h2 id="基础与调试">基础与调试
 </h2><h3 id="qemu">QEMU
-</h3><p>QEMU 是一个开源的模拟器与虚拟化工具，可以在一种架构的主机上模拟另一种架构的运行环境。既能模拟完整计算机硬件来运行操作系统，也能单独运行异构架构的用户程序</p>
+</h3><p>QEMU是一个开源的模拟器与虚拟化工具，可以在一种架构的主机上模拟另一种架构的运行环境。既能模拟完整计算机硬件来运行操作系统，也能单独运行异构架构的用户程序</p>
 <h4 id="系统级模拟">系统级模拟
 </h4><blockquote>
 <p>类似真机模拟，它模拟的是整台计算机的硬件环境。操作系统会认为自己正在真实硬件上运行，这会让开发与调试更方便</p>
@@ -738,7 +744,7 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">chmod +x run-qemu.sh
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>启动QEMU，这里实际调用的是<code>qemu-system-riscv64</code>，<code>system</code>表示系统级模拟，<code>riscv64</code>表示模拟的是 64 位 RISC-V 架构</p>
+</div><p>启动QEMU，这里实际调用的是<code>qemu-system-riscv64</code>，<code>system</code>表示系统级模拟，<code>riscv64</code>表示模拟的是64位RISC-V架构</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -747,8 +753,8 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">./run-qemu.sh
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="1.png" style="width: 90%;" />
-<p>打开源代码根目录下的<code>Makefile</code>文件，找到QEMU的配置，可以看到这里写的是 QEMU 的执行参数</p>
+</div><img srcset="/images/previews/03355a6ee8c0d36a24e85ff1b52541a861782c6239254ea48c34add1e91202f6_800.webp 800w, /images/previews/03355a6ee8c0d36a24e85ff1b52541a861782c6239254ea48c34add1e91202f6_1600.webp 804w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/1.png" data-original="https://th4uma.github.io/post/risc-v/1.png" style="width: 90%;" />
+<p>打开源代码根目录下的<code>Makefile</code>文件，找到QEMU的配置，可以看到这里写的是QEMU的执行参数</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -769,13 +775,13 @@ unicode: "f6d2"
 <li><code>-machine virt</code>：指定 QEMU 模拟的硬件平台</li>
 <li><code>-bios bootloader/sbi-qemu</code>：加载 rustSBI 作为 bootloader</li>
 <li><code>-kernel $(BUILD_ROOT)/kernel</code>：指定加载的内核镜像</li>
-<li><code>-m 128M</code>：分配 128MB 内存</li>
+<li><code>-m 128M</code>：分配128MB内存</li>
 <li><code>-smp $(CPUS)</code>：指定 CPU 核心数量</li>
 <li><code>-drive file=$(fs.img)</code>：挂载文件系统镜像</li>
 </ul>
 <h4 id="用户级模拟">用户级模拟
 </h4><blockquote>
-<p>用户级模拟不会模拟完整硬件，只模拟用户程序运行所需的 CPU 执行环境。QEMU 会翻译不同架构的指令，然后将程序的系统调用转发给宿主机。这会让快速验证程序行为更方便</p>
+<p>用户级模拟不会模拟完整硬件，只模拟用户程序运行所需的CPU执行环境。QEMU会翻译不同架构的指令，然后将程序的系统调用转发给宿主机。这会让快速验证程序行为更方便</p>
 </blockquote>
 <p>进入用户程序目录，创建<code>hello.c</code>，之后要进行模拟的就是这个程序</p>
 <div class="highlight"><div class="chroma">
@@ -874,8 +880,8 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">make user
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="9.png" style="width: 90%;" />
-<p>调用 QEMU 用户级模拟</p>
+</div><img srcset="/images/previews/18ddf68e3d348831aebfe92b5c7fc76c6d5a16f6ac7fceffed1c5e0cddac4ed5_800.webp 748w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/9.png" data-original="https://th4uma.github.io/post/risc-v/9.png" style="width: 90%;" />
+<p>调用QEMU用户级模拟</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -885,8 +891,8 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>可以看到如下输出，也能在项目根目录下找到对应的<code>test.txt</code></p>
-<img src="2.png" style="width: 100%;" />
-<p>给 QEMU 传递<code>-strace</code>参数来输出程序运行过程中产生的系统调用日志</p>
+<img srcset="/images/previews/ffeeb6099f010e8199d16ad5e382c5263d9f792f5e2c22a1f77553ae61369108_800.webp 800w, /images/previews/ffeeb6099f010e8199d16ad5e382c5263d9f792f5e2c22a1f77553ae61369108_1600.webp 810w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/2.png" data-original="https://th4uma.github.io/post/risc-v/2.png" style="width: 100%;" />
+<p>给QEMU传递<code>-strace</code>参数来输出程序运行过程中产生的系统调用日志</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -895,10 +901,10 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">qemu-riscv64 -strace build/user_prog/hello
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="3.png" style="width: 90%;" />
+</div><img srcset="/images/previews/b7cfab8963b55599cdb4f149a37ee97ecceae0b3aecb0cf2fca7849876362365_800.webp 800w, /images/previews/b7cfab8963b55599cdb4f149a37ee97ecceae0b3aecb0cf2fca7849876362365_1600.webp 810w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/3.png" data-original="https://th4uma.github.io/post/risc-v/3.png" style="width: 90%;" />
 <h4 id="对比">对比
 </h4><blockquote>
-<p>这里需要对比 QEMU 用户模拟的日志和系统模拟的日志，这是为了之后调试可以通过对比两份日志的差异，方便的看出来哪里出现问题</p>
+<p>这里需要对比QEMU用户模拟的日志和系统模拟的日志，这是为了之后调试可以通过对比两份日志的差异，方便的看出来哪里出现问题</p>
 </blockquote>
 <p>使用<code>make clean</code>来清除构建，然后启动系统的debug模式</p>
 <div class="highlight"><div class="chroma">
@@ -911,7 +917,7 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">./run-qemu.sh <span class="nv">debug</span><span class="o">=</span>on
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>进入 shell 后运行程序</p>
+</div><p>进入shell后运行程序</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -920,8 +926,8 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">./hello
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>可以看到非常多的日志输出，这些日志是内核输出的 syscall 调试信息。为了解决日志过多，找不到需要的日志这个问题，可以修改<code>src/kernel/syscall.c</code>这个文件</p>
-<p><code>Ctrl + a</code> ，<code>x</code>退出QEMU，找到<code>syscall</code>函数，修改<code>debug</code>为<code>debug_if</code>，并指定过滤条件，作用是只打印 hello 进程的 syscall</p>
+</div><p>可以看到非常多的日志输出，这些日志是内核输出的syscall调试信息。为了解决日志过多，找不到需要的日志这个问题，可以修改<code>src/kernel/syscall.c</code>这个文件</p>
+<p><code>Ctrl + a</code> ，<code>x</code>退出QEMU，找到<code>syscall</code>函数，修改<code>debug</code>为<code>debug_if</code>，并指定过滤条件，作用是只打印hello进程的syscall</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -955,15 +961,15 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">./hello
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="4.png" style="width: 90%;" />
-<p>可以注意到这里的日志和上一步用户级模拟输出的日志是一样的。在之后的开发中，因为 QEMU 用户级模拟最终还是依赖宿主 Linux 来处理 syscall，因此可以作为基准，和自己开发的系统中生成的日志进行对比来找到bug</p>
+</div><img srcset="/images/previews/6f5080d9af4ba349672342bb147a48cc50e483edb62856daa625a74488a738fd_800.webp 800w, /images/previews/6f5080d9af4ba349672342bb147a48cc50e483edb62856daa625a74488a738fd_1600.webp 806w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/4.png" data-original="https://th4uma.github.io/post/risc-v/4.png" style="width: 90%;" />
+<p>可以注意到这里的日志和上一步用户级模拟输出的日志是一样的。在之后的开发中，因为QEMU用户级模拟最终还是依赖宿主Linux来处理syscall，因此可以作为基准，和自己开发的系统中生成的日志进行对比来找到bug</p>
 <blockquote>
 <p>注意：每次修改构建参数之前都要执行<code>make clean</code>，否则可能出现旧缓存导致的错误</p>
 </blockquote>
-<h3 id="gdb-调试">GDB 调试
+<h3 id="gdb调试">GDB调试
 </h3><p>GDB是重要的调试程序，对于开发中的排错非常实用</p>
 <h4 id="启动">启动
-</h4><p>启动调试版 QEMU，执行后系统会暂停等待 GDB 连接</p>
+</h4><p>启动调试版QEMU，执行后系统会暂停等待GDB连接</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -974,7 +980,7 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">./run-gdb.sh
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="10.png" style="width: 90%;" />
+</div><img srcset="/images/previews/fa7b46bc663a3dc8a2050c0e1c692a95bfc7f51fb872e853041b75b6aa2bfb4c_800.webp 800w, /images/previews/fa7b46bc663a3dc8a2050c0e1c692a95bfc7f51fb872e853041b75b6aa2bfb4c_1600.webp 809w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/10.png" data-original="https://th4uma.github.io/post/risc-v/10.png" style="width: 90%;" />
 <p>新开一个终端，进入容器中的实验目录，然后启动GDB</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -984,7 +990,7 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">gdb-multiarch
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>进行连接，成功后 GDB 就接管了 QEMU 里的 CPU</p>
+</div><p>进行连接，成功后GDB就接管了QEMU里的CPU</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -995,7 +1001,7 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">file build/kernel
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="6.png" style="width: 90%;" />
+</div><img srcset="/images/previews/370fd3c9bccd005d3894ff887abef37b96d23c9b921377bc7006db1aee5ccb74_800.webp 800w, /images/previews/370fd3c9bccd005d3894ff887abef37b96d23c9b921377bc7006db1aee5ccb74_1600.webp 803w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/6.png" data-original="https://th4uma.github.io/post/risc-v/6.png" style="width: 90%;" />
 <p><strong>常用命令</strong>：</p>
 <p>断点：<code>b syscall</code></p>
 <p>继续运行：<code>c</code></p>
@@ -1006,10 +1012,10 @@ unicode: "f6d2"
 <p>查看当前源码位置：<code>list</code></p>
 <p>查看变量：<code>p 变量名</code></p>
 <p>查看内存：<code>x/16x 地址</code></p>
-<p>退出 GDB：<code>q</code></p>
+<p>退出GDB：<code>q</code></p>
 <h4 id="实战">实战
 </h4><p>启动系统后看到下面的输出，意思是系统最初的用户进程<code>init0</code>退出了，所以内核报错后停止</p>
-<img src="5.png" style="width: 80%;" />
+<img srcset="/images/previews/f68883bdc7df63b3a206b812efa01cc4fd169af00c3388ee6e5f3bf8ce58035a_800.webp 643w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/5.png" data-original="https://th4uma.github.io/post/risc-v/5.png" style="width: 80%;" />
 <p>因此关键是找到最初的用户进程，根据提示找到<code>src/kernel/proc.c</code>，打开后搜索<code>init0</code>，可以看到</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -1028,7 +1034,7 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>说明<code>USER0</code>决定第一个用户进程</p>
-<img src="12.png" style="width: 70%;" />
+<img srcset="/images/previews/a76bbb406e2fdb98b61427411a3fb4e7209c58f58bfc3463295611515df2a9f9_800.webp 617w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/12.png" data-original="https://th4uma.github.io/post/risc-v/12.png" style="width: 70%;" />
 <p>在根目录查找<code>USER0</code>的定义</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -1039,15 +1045,15 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>可以找到<code>#define USER0 &quot;masquerade&quot;</code>，这就是问题所在</p>
-<img src="13.png" style="width: 100%;" />
+<img srcset="/images/previews/528bb20d20bd05abd03ca764bbf3dbfe729c5d45227cb44a31421411d8f2cb26_800.webp 800w, /images/previews/528bb20d20bd05abd03ca764bbf3dbfe729c5d45227cb44a31421411d8f2cb26_1600.webp 807w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/13.png" data-original="https://th4uma.github.io/post/risc-v/13.png" style="width: 100%;" />
 <p>正常情况下，系统启动时第一个运行的用户程序应该是<code>#define USER0 &quot;init0&quot;</code>，但现在被改成了<code>masquerade</code>，所以系统启动后实际执行了这个程序。它就是实验故意放进去的假程序，不会正常启动系统，而是输出提示然后退出</p>
-<p>问题在于第一个用户进程是不能随便退出的。对于操作系统来说，kernel 虽然启动完成，但用户态环境还没有真正建立起来。第一个用户进程就像整个用户空间的根节点，一旦它退出，后面所有东西都没法继续运行。所以系统看到它退出就会直接停止运行，报错<code>panic: init exiting</code></p>
-<p>在 Linux 中也是一样，启动后会有一个最初的用户进程，一般是 init 或 systemd， PID 永远是 1。如果它异常退出，Linux 就会认为系统发生错误</p>
+<p>问题在于第一个用户进程是不能随便退出的。对于操作系统来说，kernel虽然启动完成，但用户态环境还没有真正建立起来。第一个用户进程就像整个用户空间的根节点，一旦它退出，后面所有东西都没法继续运行。所以系统看到它退出就会直接停止运行，报错<code>panic: init exiting</code></p>
+<p>在Linux中也是一样，启动后会有一个最初的用户进程，一般是init或systemd， PID永远是1。如果它异常退出，Linux就会认为系统发生错误</p>
 <blockquote>
 <p>第一个用户进程不能退出，否则系统将失去整个用户态环境</p>
 </blockquote>
 <p>修复方法是编辑<code>include/param.h</code>这个文件，找到<code>#define USER0 &quot;masquerade&quot;</code>将<code>masquerade</code>改成<code>init0</code></p>
-<img src="14.png" style="width: 40%;" />
+<img srcset="/images/previews/730ddb9cf5aa6cc52d9f83b58d93aaf47b3a0eb421950df1f4dc227b63135419_800.webp 306w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/14.png" data-original="https://th4uma.github.io/post/risc-v/14.png" style="width: 40%;" />
 <p>保存后重新编译，可以看到系统恢复正常</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -1059,7 +1065,7 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">./run-qemu.sh
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="15.png" style="width: 90%;" />
+</div><img srcset="/images/previews/f3bf214fa08fc19aaefb974715e813a25e28884fabb1a906a7d384879e4feed0_800.webp 800w, /images/previews/f3bf214fa08fc19aaefb974715e813a25e28884fabb1a906a7d384879e4feed0_1600.webp 807w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/15.png" data-original="https://th4uma.github.io/post/risc-v/15.png" style="width: 90%;" />
 <h3 id="backtrace">Backtrace
 </h3><h4 id="原理">原理
 </h4><blockquote>
@@ -1122,26 +1128,26 @@ unicode: "f6d2"
 <li>返回地址<code>Return Address，RA</code>：当前函数执行结束后，程序应该返回继续执行的位置</li>
 <li>帧指针<code>Frame Pointer，FP</code>：当前栈帧的基准位置，用来形成函数调用链，方便回溯</li>
 <li>局部变量<code>Local Variables</code>：当前函数内部的临时变量</li>
-<li>寄存器值<code>Saved Registers</code>：函数调用前需要暂时保存的寄存器值，用于之后恢复 CPU 状态</li>
+<li>寄存器值<code>Saved Registers</code>：函数调用前需要暂时保存的寄存器值，用于之后恢复CPU状态</li>
 <li>函数参数<code>Function Arguments</code>：传递给当前函数的输入数据</li>
 </ul>
 <p>调用结束后，这个栈帧就会弹出。backtrace这个操作本质就是通过当前函数保存的fp，来向上一级级的遍历，最终找到完整的调用链条，并输出链条中每个函数的返回地址，也就是<code>ra(bar)</code>、<code>ra(foo)</code>、<code>ra(main)</code></p>
 <blockquote>
 <p>注意：这里输出的地址不是当前函数或者上一级函数的入口地址，而是当前函数执行完成后，上一个函数应该继续从哪句开始执行，ra就是这一句的地址。和fp的区别是fp找栈帧位置，ra找具体执行</p>
 </blockquote>
-<img src="25.png" style="width: 90%;" />
+<img srcset="/images/previews/b85e7f6922a998bab68c40a637ada06aa1086a7d00a2e6499d890ad8b79fa2cb_800.webp 764w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/25.png" data-original="https://th4uma.github.io/post/risc-v/25.png" style="width: 90%;" />
 <p>上面看到的来源函数是GDB自动翻译的。为了便于定位，可以在编译时加上编译选项<code>-g</code>，也就是在ELF文件中加入DWARF调试信息表，记录地址对应函数和代码行号。GDB用ra地址来查表，找到这个地址的函数信息并输出。因此最终看到的输出效果是函数名加上这个函数执行完成后的下一行代码位置</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">gcc hello.c -g -o hello
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">gcc hello.c -g -o hello
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="27.png" style="width: 90%;" />
+</div><img srcset="/images/previews/3fa7627486a125228f57986904b5009f4ede1be0b3d3e8399b42155460b5d758_800.webp 749w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/27.png" data-original="https://th4uma.github.io/post/risc-v/27.png" style="width: 90%;" />
 <h4 id="函数实现">函数实现
-</h4><p>在 <code>src/utils.c</code>中加入 <code>backtrace</code> 函数，这个文件存放的是内核调试工具</p>
+</h4><p>在<code>src/utils.c</code>中加入<code>backtrace</code>函数，这个文件存放的是内核调试工具</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
@@ -1214,9 +1220,9 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>RISC-V 栈帧布局：</p>
-<img src="44.png" style="width: 100%;" />
-<p>在RISC-V中，s0寄存器用于存储fp，因此首先通过<code>asm volatile(&quot;mv %0, s0&quot; : &quot;=r&quot;(fp));</code>读取s0寄存器来获取当前函数栈帧的地址。一个栈帧中存储着两个fp，分别是自己的存储在<code>s0</code>，和上一个函数的存储在<code>fp-16</code>。fp 在栈帧中是一个固定的锚点，ra和调用者的fp都是以fp为位置基准存储，所以能通过地址偏移来访问到</p>
+</div><p>RISC-V栈帧布局：</p>
+<img src="https://th4uma.github.io/post/risc-v/44.png" data-original="https://th4uma.github.io/post/risc-v/44.png" style="width: 100%;" />
+<p>在RISC-V中，s0寄存器用于存储fp，因此首先通过<code>asm volatile(&quot;mv %0, s0&quot; : &quot;=r&quot;(fp));</code>读取s0寄存器来获取当前函数栈帧的地址。一个栈帧中存储着两个fp，分别是自己的存储在<code>s0</code>，和上一个函数的存储在<code>fp-16</code>。fp在栈帧中是一个固定的锚点，ra和调用者的fp都是以fp为位置基准存储，所以能通过地址偏移来访问到</p>
 <p>为了防止函数一直向上寻找，超过当前进程的栈的地址范围导致崩溃，需要获取栈顶和栈底地址，其中：</p>
 <ul>
 <li>
@@ -1275,7 +1281,7 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>重新编译并运行，进入系统后就可以看到打印出的地址了，这就是内核内部的调用链</p>
-<img src="32.png" style="width: 70%;" />
+<img srcset="/images/previews/03fbed4397553ecb2b986212ea771d91bcc1eef05eaca4cbbbe2e24964c4d16c_800.webp 484w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/32.png" data-original="https://th4uma.github.io/post/risc-v/32.png" style="width: 70%;" />
 <p>另开一个终端，运行下面的命令，然后将地址复制过来进行转换</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -1286,12 +1292,12 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>可以看到<code>syscall.c</code>和<code>trap.c</code>，说明syscall的源函数是trap，也证明了syscall的执行前提是CPU陷入内核态</p>
-<img src="33.png" style="width: 100%;" />
+<img srcset="/images/previews/7acc37c756a46e9014ec64e7cf8d67642d0a4de6359b5c4087315c69f3c692d3_800.webp 800w, /images/previews/7acc37c756a46e9014ec64e7cf8d67642d0a4de6359b5c4087315c69f3c692d3_1600.webp 804w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/33.png" data-original="https://th4uma.github.io/post/risc-v/33.png" style="width: 100%;" />
 <h3 id="踩坑记录">踩坑记录
 </h3><blockquote>
 <p>脚本无法执行，报错<code>Permission denied</code></p>
 </blockquote>
-<p><strong>原因</strong>：在 Linux 中当前脚本没有执行权，从 Windows 解压复制或者 git 拉取的脚本经常出现这个问题</p>
+<p><strong>原因</strong>：在Linux中当前脚本没有执行权，从Windows解压复制或者git拉取的脚本经常出现这个问题</p>
 <p><strong>解决方法</strong>：<code>chmod +x</code>增加权限</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -1303,39 +1309,39 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">chmod +x run-gdb.sh
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="7.png" style="width: 100%;" />
+</div><img srcset="/images/previews/05813727bcdc6cb664e3a6855f38a4502151a762878c3c58a706e9bcf368037c_800.webp 800w, /images/previews/05813727bcdc6cb664e3a6855f38a4502151a762878c3c58a706e9bcf368037c_1600.webp 801w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/7.png" data-original="https://th4uma.github.io/post/risc-v/7.png" style="width: 100%;" />
 <blockquote>
-<p>GDB 找不到文件，报错<code>build/kernel无法找到目标文件</code></p>
+<p>GDB找不到文件，报错<code>build/kernel无法找到目标文件</code></p>
 </blockquote>
 <p><strong>原因</strong>：GDB运行在家目录，而文件在实验目录中</p>
-<p><strong>解决方法</strong>：进入实验目录再执行 GDB</p>
-<img src="8.png" style="width: 70%;" />
+<p><strong>解决方法</strong>：进入实验目录再执行GDB</p>
+<img srcset="/images/previews/ae0225358c371c1fae4fc30aae224d0d5142e415bda7171c88446308b7361008_800.webp 596w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/8.png" data-original="https://th4uma.github.io/post/risc-v/8.png" style="width: 70%;" />
 <blockquote>
-<p>内核编译完成后无限循环输出 <code>--- Backtrace Start ---</code> 和 <code>--- Backtrace End ---</code>，中间不规律夹杂地址</p>
+<p>内核编译完成后无限循环输出<code>--- Backtrace Start ---</code>和<code>--- Backtrace End ---</code>，中间不规律夹杂地址</p>
 </blockquote>
-<p><strong>原因</strong>：把 <code>backtrace()</code> 放到了 <code>proc.c</code>的<code>myproc()</code> 中。<code>myproc()</code> 一般用于获取当前正在运行的进程PCB，会被内核路高频甚至嵌套调用，而且不同调用路径进入 myproc 的栈深度不同，才会出现这种情况</p>
-<p><strong>解决方法</strong>：将 <code>backtrace()</code> 放到调用可控的syscall函数中</p>
-<img src="30.png" style="width: 30%;" />
+<p><strong>原因</strong>：把<code>backtrace()</code>放到了<code>proc.c</code>的<code>myproc()</code>中。<code>myproc()</code>一般用于获取当前正在运行的进程PCB，会被内核路高频甚至嵌套调用，而且不同调用路径进入myproc的栈深度不同，才会出现这种情况</p>
+<p><strong>解决方法</strong>：将<code>backtrace()</code>放到调用可控的syscall函数中</p>
+<img src="https://th4uma.github.io/post/risc-v/30.png" data-original="https://th4uma.github.io/post/risc-v/30.png" style="width: 30%;" />
 <blockquote>
-<p>编译完成后，进入系统前报错 <code>panic: kerneltrap</code></p>
+<p>编译完成后，进入系统前报错<code>panic: kerneltrap</code></p>
 </blockquote>
-<p><strong>原因</strong>：把 <code>backtrace()</code> 放到了 <code>proc.c</code>的<code>user0_init()</code> 中，导致第一个用户进程还没有创建完成，栈信息还不稳定的时候就被调用。而backtrace依赖完整的栈，调用过程中可能会非法访问，从而触发了异常直接退出</p>
-<p><strong>解决方法</strong>：将 <code>backtrace()</code> 放到栈稳定后才被调用的syscall函数中</p>
-<img src="28.png" style="width: 60%;" />
+<p><strong>原因</strong>：把<code>backtrace()</code>放到了<code>proc.c</code>的<code>user0_init()</code>中，导致第一个用户进程还没有创建完成，栈信息还不稳定的时候就被调用。而backtrace依赖完整的栈，调用过程中可能会非法访问，从而触发了异常直接退出</p>
+<p><strong>解决方法</strong>：将<code>backtrace()</code>放到栈稳定后才被调用的syscall函数中</p>
+<img srcset="/images/previews/2ba76f587991d1cc98c1134554b6981ef8ccd7520a36bc6814f036c431dcdf92_800.webp 464w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/28.png" data-original="https://th4uma.github.io/post/risc-v/28.png" style="width: 60%;" />
 <blockquote>
 <p>编译成功但不打印地址，没有任何输出</p>
 </blockquote>
-<p><strong>原因</strong>：为了防止打印次数过多，设置了过滤条件 <code>if (p &amp;&amp; p-&gt;pid &gt; 2 &amp;&amp; num == 1) { backtrace(); }</code>），但条件太严格导致所有输出都被过滤掉了</p>
+<p><strong>原因</strong>：为了防止打印次数过多，设置了过滤条件<code>if (p &amp;&amp; p-&gt;pid &gt; 2 &amp;&amp; num == 1) { backtrace(); }</code>），但条件太严格导致所有输出都被过滤掉了</p>
 <p><strong>解决方法</strong>：修改过滤规则，采用计数打印，打印一次就结束</p>
-<img src="29.png" style="width: 60%;" />
+<img srcset="/images/previews/4709aefe32b4d638bbfa73aa6b6f27e0d0d5d09bf6f0b0e4c746fd3c661381bd_800.webp 436w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/29.png" data-original="https://th4uma.github.io/post/risc-v/29.png" style="width: 60%;" />
 <blockquote>
 <p>内核编译成功，输出正常，但输出次数过多</p>
 </blockquote>
-<p><strong>原因</strong>：虽然把 <code>backtrace()</code> 放到了正确的位置，但<code>syscall()</code>本身会被多次调用，比如欢迎语句的输出，导致输出一个字符就执行一次backtrace</p>
+<p><strong>原因</strong>：虽然把<code>backtrace()</code>放到了正确的位置，但<code>syscall()</code>本身会被多次调用，比如欢迎语句的输出，导致输出一个字符就执行一次backtrace</p>
 <p><strong>解决方法</strong>：添加过滤规则，计数打印，打印一次就结束</p>
-<img src="31.png" style="width: 30%;" />
+<img srcset="/images/previews/684390f22ab8dfe257e66c62eb14e55e7a10f75bc4473dd5e8da54425cb8bfa1_800.webp 274w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/31.png" data-original="https://th4uma.github.io/post/risc-v/31.png" style="width: 30%;" />
 <h2 id="系统调用">系统调用
-</h2><p>用户程序没有权限直接访问内核，只能通过 syscall 对内核执行操作。系统调用也就是用户态通过ecall陷入内核，内核根据syscall号调用对应函数，然后返回结果</p>
+</h2><p>用户程序没有权限直接访问内核，只能通过syscall对内核执行操作。系统调用也就是用户态通过ecall陷入内核，内核根据syscall号调用对应函数，然后返回结果</p>
 <h3 id="基础调用">基础调用
 </h3><h4 id="调用表">调用表
 </h4><p>首先分配系统调用号，打开<code>entry/syscall.tbl</code>文件，在尾部添加三列数据</p>
@@ -1348,24 +1354,24 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><ul>
-<li><code>666</code> 是系统调用号，必须是唯一的</li>
-<li><code>echo</code> 是 syscall 名称</li>
-<li><code>sys_echo</code> 是最终调用的内核函数</li>
+<li><code>666</code>是系统调用号，必须是唯一的</li>
+<li><code>echo</code>是syscall名称</li>
+<li><code>sys_echo</code>是最终调用的内核函数</li>
 </ul>
-<img src="16.png" style="width: 40%;" />
-<p>之后构建脚本会自动生成 syscall 分发表，也就是一个函数指针数组</p>
+<img srcset="/images/previews/8445e4468c2e56378e634ead325b9af170152232db6116a3b0ac33f093f01f3f_800.webp 325w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/16.png" data-original="https://th4uma.github.io/post/risc-v/16.png" style="width: 40%;" />
+<p>之后构建脚本会自动生成syscall分发表，也就是一个函数指针数组</p>
 <h4 id="获取字符串并打印">获取字符串并打印
 </h4><p>构建系统时会自动生成系统调用的声明，所以直接实现系统调用即可。在内核源码目录编辑<code>src/sys_echo.c</code>，写入代码来进行实现</p>
-<p>其中有关地址与内存的部分需要用到<code>argint</code>、<code>argaddr</code> 、 <code>copy_from_user</code> 函数，因此先查找它们的定义，可以看到：</p>
+<p>其中有关地址与内存的部分需要用到<code>argint</code>、<code>argaddr</code> 、 <code>copy_from_user</code>函数，因此先查找它们的定义，可以看到：</p>
 <ul>
 <li>
-<p><code>argint(int n, int *ip)</code> ：从 syscall 参数中取出第 <code>n</code> 个参数，并按整数保存到 <code>ip</code> 指向的位置</p>
+<p><code>argint(int n, int *ip)</code> ：从syscall参数中取出第<code>n</code>个参数，并按整数保存到<code>ip</code>指向的位置</p>
 </li>
 <li>
-<p><code>argaddr(int n, uint64_t *ip)</code> ：从 syscall 参数中取出第 <code>n</code> 个参数，并按用户态虚拟地址保存到 <code>ip</code> 指向的位置</p>
+<p><code>argaddr(int n, uint64_t *ip)</code> ：从syscall参数中取出第<code>n</code>个参数，并按用户态虚拟地址保存到<code>ip</code>指向的位置</p>
 </li>
 <li>
-<p><code>copy_from_user(void *to, uint64_t from, size_t len)</code>： 在内核态无法直接访问用户态的指针，因为用户页表和内核页表不一样，用户传入的是虚拟地址，这时候就要用到<code>copy_from_user()</code>来拷贝内存。先用 <code>argaddr</code> 取出用户地址，再用 <code>copy_from_user</code> 把用户态虚拟地址从 <code>from</code> 开始的 <code>len</code> 字节数据复制到内核缓冲区 <code>to</code> 中，代码中对应的是<code>buf</code></p>
+<p><code>copy_from_user(void *to, uint64_t from, size_t len)</code>： 在内核态无法直接访问用户态的指针，因为用户页表和内核页表不一样，用户传入的是虚拟地址，这时候就要用到<code>copy_from_user()</code>来拷贝内存。先用<code>argaddr</code>取出用户地址，再用<code>copy_from_user</code>把用户态虚拟地址从<code>from</code>开始的<code>len</code>字节数据复制到内核缓冲区<code>to</code>中，代码中对应的是<code>buf</code></p>
 </li>
 </ul>
 <p>完整代码如下：</p>
@@ -1446,7 +1452,7 @@ unicode: "f6d2"
 </div><p>可以看到这里的函数<code>uint64_t sys_echo()</code>并没有参数，这是因为系统调用和普通的用户态程序不一样</p>
 <ul>
 <li>用户态程序实现函数的过程是先把参数的值存进寄存器，跳转到函数执行，这时候再从寄存器取出值</li>
-<li>系统调用是在用户执行syscall后，参数被放入寄存器。调用号会被放进 <code>a7</code> 寄存器，后面的参数会依次放进 <code>a0</code> <code>a1</code> 等寄存器。然后用户态执行 <code>ecall</code> ，CPU 触发异常进入内核。在CPU 陷入内核时，这些寄存器内容，也就是上下文会被保存到<code>trapframe</code>里用于之后恢复进程，<code>argaddr(0, &amp;user_ptr)</code>就是在从这里取出第0个参数解析成地址，<code>argint(1, &amp;len)</code>就是取出第一个参数解析成int。在系统调用完成后，返回值被存入寄存器，用户态寄存器恢复，CPU回到用户态</li>
+<li>系统调用是在用户执行syscall后，参数被放入寄存器。调用号会被放进<code>a7</code>寄存器，后面的参数会依次放进<code>a0</code> <code>a1</code>等寄存器。然后用户态执行<code>ecall</code> ，CPU触发异常进入内核。在CPU陷入内核时，这些寄存器内容，也就是上下文会被保存到<code>trapframe</code>里用于之后恢复进程，<code>argaddr(0, &amp;user_ptr)</code>就是在从这里取出第0个参数解析成地址，<code>argint(1, &amp;len)</code>就是取出第一个参数解析成int。在系统调用完成后，返回值被存入寄存器，用户态寄存器恢复，CPU回到用户态</li>
 </ul>
 <p>完成后修改<code>src/Makefile</code>，添加下面的代码来将函数链接到内核，否则虽然代码存在但内核无法找到</p>
 <div class="highlight"><div class="chroma">
@@ -1502,18 +1508,18 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><blockquote>
-<p>这里不能输入<code>test_echo.c</code>，因为<code>.c</code> 是源码文件，内核只能执行 ELF 可执行文件，如果输入源码文件，内核尝试把文本文件当 ELF 加载，会出现<code>execvp failure</code></p>
+<p>这里不能输入<code>test_echo.c</code>，因为<code>.c</code>是源码文件，内核只能执行ELF可执行文件，如果输入源码文件，内核尝试把文本文件当ELF加载，会出现<code>execvp failure</code></p>
 </blockquote>
 <p>如果正常，会输出<code>Hello Navi</code>，也就是刚刚代码中定义的值，说明系统调用成功</p>
-<img src="17.png" style="width: 55%;" />
+<img srcset="/images/previews/6aa667bc45d7706fc49f2d5b17531c486088373a6451bfc4883319533fd7abe3_800.webp 435w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/17.png" data-original="https://th4uma.github.io/post/risc-v/17.png" style="width: 55%;" />
 <h3 id="trace系统调用">trace系统调用
-</h3><p><code>trace</code> 的作用是监听指定的 syscall 的执行，比如用户执行<code>trace(syscall_num)</code>，内核会监控当前进程之后的系统调用，如果执行了<code>syscall_num</code>对应的系统调用，就输出相关信息。这个进程的子进程也会继承监听项</p>
+</h3><p><code>trace</code>的作用是监听指定的syscall的执行，比如用户执行<code>trace(syscall_num)</code>，内核会监控当前进程之后的系统调用，如果执行了<code>syscall_num</code>对应的系统调用，就输出相关信息。这个进程的子进程也会继承监听项</p>
 <h4 id="pcb增加字段">PCB增加字段
 </h4><blockquote>
-<p>PCB就是操作系统用来管理一个进程状态的数据结构，里面会放入这个进程的一系列信息，每个进程都有自己独立的 PCB。系统调用的监听状态需要保存在 PCB 里，PCB在源码中的位置是<code>proc</code></p>
+<p>PCB就是操作系统用来管理一个进程状态的数据结构，里面会放入这个进程的一系列信息，每个进程都有自己独立的PCB。系统调用的监听状态需要保存在PCB里，PCB在源码中的位置是<code>proc</code></p>
 </blockquote>
-<p>打开 <code>include/kernel/proc.h</code>，找到 <code>struct proc</code> 结构体，在最后一行添加系统调用号的字段。这里相当于每个进程的PCB里面新增了一个字段，让保存的状态里多一个监听号</p>
-<img src="19.png" style="width: 40%;" />
+<p>打开<code>include/kernel/proc.h</code>，找到<code>struct proc</code>结构体，在最后一行添加系统调用号的字段。这里相当于每个进程的PCB里面新增了一个字段，让保存的状态里多一个监听号</p>
+<img srcset="/images/previews/88685b12123eeca5b4b13d13bfb106e13aed638374eacd86c3ace1e801153e0b_800.webp 318w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/19.png" data-original="https://th4uma.github.io/post/risc-v/19.png" style="width: 40%;" />
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -1534,8 +1540,8 @@ unicode: "f6d2"
 </h4><blockquote>
 <p>主要实现</p>
 </blockquote>
-<p><em>打开 <code>src/kernel/syscall.c</code>，进行两处修改</em></p>
-<p>文件末尾添加 <code>sys_trace</code>函数，当用户态执行<code>trace(num)</code>时，<code>num</code>就会被写入当前进程PCB的<code>traced_syscall</code>部分</p>
+<p><em>打开<code>src/kernel/syscall.c</code>，进行两处修改</em></p>
+<p>文件末尾添加<code>sys_trace</code>函数，当用户态执行<code>trace(num)</code>时，<code>num</code>就会被写入当前进程PCB的<code>traced_syscall</code>部分</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
@@ -1612,7 +1618,7 @@ unicode: "f6d2"
 </div><blockquote>
 <p>调用表注册</p>
 </blockquote>
-<p>系统调用需要一个唯一的 <code>syscall number</code>，用户态会通过这个编号告诉内核要调用哪个系统调用</p>
+<p>系统调用需要一个唯一的<code>syscall number</code>，用户态会通过这个编号告诉内核要调用哪个系统调用</p>
 <p>在<code>entry/syscall.tbl</code>中添加调用表项，来注册524号系统调用</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -1625,7 +1631,7 @@ unicode: "f6d2"
 </div><blockquote>
 <p>子进程继承</p>
 </blockquote>
-<p>trace 有一个性质是子进程会继承监听状态，实现函数在<code>src/kernel/clone.c</code> 中。找到把父进程<code>p</code>的属性复制给子进程<code>np</code>的代码<code>np-&gt;parent = p;</code>，在这句之后，函数返回之前加上这一行：</p>
+<p>trace有一个性质是子进程会继承监听状态，实现函数在<code>src/kernel/clone.c</code>中。找到把父进程<code>p</code>的属性复制给子进程<code>np</code>的代码<code>np-&gt;parent = p;</code>，在这句之后，函数返回之前加上这一行：</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -1634,11 +1640,11 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="n">np</span><span class="o">-&gt;</span><span class="n">traced_syscall</span> <span class="o">=</span> <span class="nf">myproc</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">traced_syscall</span><span class="p">;</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="26.png" style="width: 70%;" />
-<p>现在这样只能监听一个系统调用，因为 PCB 里只保存了一个 <code>int traced_syscall</code>。如果想同时监听多个系统调用，可以把它改成数组来存储监听号</p>
+</div><img srcset="/images/previews/a74ff86648790f2df8b351268ccb2f6a61ec0a3b0a2a0729badd4cb866e5c187_800.webp 503w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/26.png" data-original="https://th4uma.github.io/post/risc-v/26.png" style="width: 70%;" />
+<p>现在这样只能监听一个系统调用，因为PCB里只保存了一个<code>int traced_syscall</code>。如果想同时监听多个系统调用，可以把它改成数组来存储监听号</p>
 <h4 id="用户态调用">用户态调用
 </h4><blockquote>
-<p>在 Linux 中，一般会在用户态头文件<code>user/include/unistd.h</code>末尾添加声明</p>
+<p>在Linux中，一般会在用户态头文件<code>user/include/unistd.h</code>末尾添加声明</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -1654,8 +1660,8 @@ unicode: "f6d2"
 <li><code>trace()</code> ：用户态声明trace函数</li>
 </ul>
 </blockquote>
-<p>这个环境没有 libc 提供标准的封装，所以用户态不能直接调用普通的 <code>trace()</code>，需要自己封装一个trace函数发起syscall。也就是手动把 524 和监听目标分别放进a7和a0寄存器，然后触发 <code>ecall</code> 进入内核，通过a0寄存器返回系统调用的返回值</p>
-<p>编辑 <code>user/src/init0.c</code> ，在开头<code>void __run(char *argv[]);</code>后面添加下面的代码</p>
+<p>这个环境没有libc提供标准的封装，所以用户态不能直接调用普通的<code>trace()</code>，需要自己封装一个trace函数发起syscall。也就是手动把524和监听目标分别放进a7和a0寄存器，然后触发<code>ecall</code>进入内核，通过a0寄存器返回系统调用的返回值</p>
+<p>编辑<code>user/src/init0.c</code> ，在开头<code>void __run(char *argv[]);</code>后面添加下面的代码</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
@@ -1754,13 +1760,13 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">./run-qemu.sh
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="20.png" style="width: 60%;" />
+</div><img srcset="/images/previews/e2130037d61be3fc772f73eeb436c7fcb092c1e20b65f148c71772d06ff0f36f_800.webp 436w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/20.png" data-original="https://th4uma.github.io/post/risc-v/20.png" style="width: 60%;" />
 <h3 id="用户态上下文">用户态上下文
-</h3><p>用户态上下文就是用户程序运行时的寄存器状态。用户程序进入内核态时，CPU 需要保存这些状态，否则内核处理完成后就无法回到原来的用户程序继续执行</p>
-<p>每个进程的 PCB 中都有一个 <code>trapframe</code> 指针。用户态陷入内核时，会先把寄存器信息保存到这里，之后内核可以通过 <code>trapframe</code> 读取或修改用户程序的上下文</p>
-<p>这里要做的是让用户程序故意触发一次非法内存访问，然后在内核中查看它触发异常时的上下文。之后再修改 <code>trapframe</code> 中保存的返回地址，让程序跳过异常指令继续执行</p>
+</h3><p>用户态上下文就是用户程序运行时的寄存器状态。用户程序进入内核态时，CPU需要保存这些状态，否则内核处理完成后就无法回到原来的用户程序继续执行</p>
+<p>每个进程的PCB中都有一个<code>trapframe</code>指针。用户态陷入内核时，会先把寄存器信息保存到这里，之后内核可以通过<code>trapframe</code>读取或修改用户程序的上下文</p>
+<p>这里要做的是让用户程序故意触发一次非法内存访问，然后在内核中查看它触发异常时的上下文。之后再修改<code>trapframe</code>中保存的返回地址，让程序跳过异常指令继续执行</p>
 <h4 id="触发异常">触发异常
-</h4><p>在 <code>user/src/context_test.c</code> 中写入测试程序。地址 <code>0</code> 没有映射到合法内存，所以会触发<code>page fault</code>异常，从而使用户程序陷入内核态</p>
+</h4><p>在<code>user/src/context_test.c</code>中写入测试程序。地址<code>0</code>没有映射到合法内存，所以会触发<code>page fault</code>异常，从而使用户程序陷入内核态</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
@@ -1789,7 +1795,7 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>在 <code>user/src/init0.c</code> 中运行它</p>
+</div><p>在<code>user/src/init0.c</code>中运行它</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -1803,10 +1809,10 @@ unicode: "f6d2"
 <li><code>epc</code> ：触发异常时用户程序正在执行的指令地址</li>
 <li><code>va</code> ：导致异常的虚拟地址</li>
 </ul>
-<p>说明用户程序在 <code>0x100d8</code> 处执行指令时，访问了虚拟地址 <code>0</code></p>
-<img src="65.png" style="width: 80%;" />
+<p>说明用户程序在<code>0x100d8</code>处执行指令时，访问了虚拟地址<code>0</code></p>
+<img srcset="/images/previews/5c62028b18686c5d824180de58849d563f1cfb54eccd5b17bf31981677ca2cbc_800.webp 708w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/65.png" data-original="https://th4uma.github.io/post/risc-v/65.png" style="width: 80%;" />
 <h4 id="打印用户态上下文">打印用户态上下文
-</h4><p>打开 <code>src/kernel/trap.c</code>，在 <code>usertrap()</code> 的 <code>when_pagefault</code> 中加入打印：</p>
+</h4><p>打开<code>src/kernel/trap.c</code>，在<code>usertrap()</code>的<code>when_pagefault</code>中加入打印：</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
@@ -1838,7 +1844,7 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>重新运行后可以看到下面的输出</p>
-<img src="66.png" style="width: 80%;" />
+<img srcset="/images/previews/7d6921cc484204c2c7352b13d6d1331e447eec4c6b553bbaab6ea3589ced628c_800.webp 720w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/66.png" data-original="https://th4uma.github.io/post/risc-v/66.png" style="width: 80%;" />
 <p>这些值是程序触发异常时保存下来的寄存器内容：</p>
 <ul>
 <li><code>sp: 7fffff78</code>：栈指针，指向用户程序当前使用的栈位置</li>
@@ -1847,9 +1853,9 @@ unicode: "f6d2"
 <li><code>ra: 100d0</code>：函数返回地址，表示函数调用返回后应该继续执行的位置</li>
 <li><code>a0-a5</code>：参数寄存器</li>
 </ul>
-<p>这里最重要的是 <code>pc</code>，和前面异常信息里的 <code>epc 0x100d8</code>一样，都记录异常指令的地址</p>
+<p>这里最重要的是<code>pc</code>，和前面异常信息里的<code>epc 0x100d8</code>一样，都记录异常指令的地址</p>
 <h4 id="查看异常指令">查看异常指令
-</h4><p>一般使用反汇编来debug。反汇编就是把编译后的机器指令重新翻译成汇编代码，同时显示每条指令所在的地址。用户程序编译后会放在 <code>build/user_prog</code> 目录中，可以用 <code>objdump</code> 进行反汇编，来查看 <code>0x100d8</code> 对应的指令</p>
+</h4><p>一般使用反汇编来debug。反汇编就是把编译后的机器指令重新翻译成汇编代码，同时显示每条指令所在的地址。用户程序编译后会放在<code>build/user_prog</code>目录中，可以用<code>objdump</code>进行反汇编，来查看<code>0x100d8</code>对应的指令</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -1858,7 +1864,7 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">riscv64-unknown-elf-objdump -S build/user_prog/context_test &gt; disasm.S
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>搜索刚刚定位到的异常地址，同时显示它前后各 10 行</p>
+</div><p>搜索刚刚定位到的异常地址，同时显示它前后各10行</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -1867,7 +1873,7 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">grep -n -A10 -B10 <span class="s2">&#34;100d8&#34;</span> disasm.S
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="67.png" style="width: 80%;" />
+</div><img srcset="/images/previews/304a293f1a374108f1d4d3d4b3549982cede945dc66133c45aa67998b698dc64_800.webp 800w, /images/previews/304a293f1a374108f1d4d3d4b3549982cede945dc66133c45aa67998b698dc64_1600.webp 876w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/67.png" data-original="https://th4uma.github.io/post/risc-v/67.png" style="width: 80%;" />
 <p>找到主要的几行，前两行准备数据，第三行执行非法写入，第四行是跳过异常后的位置:</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -1884,16 +1890,16 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><ul>
-<li><code>li a4,0</code>：把地址 <code>0</code> 保存到 <code>a4</code></li>
-<li><code>li a5,-1</code>：把 <code>0xff</code> 保存到 <code>a5</code> 的低 8 位。64 位下 <code>-1</code> 表示为 <code>0xffffffffffffffff</code>，它的低 8 位就是 <code>0xff</code></li>
-<li><code>sb a5,0(a4)</code>：把 <code>a5</code> 的低 8 位写入 <code>a4</code> 指向的地址，也就是向地址 <code>0</code> 写入 <code>0xff</code>。地址 <code>0</code>不能访问，所以在这里触发异常。</li>
+<li><code>li a4,0</code>：把地址<code>0</code>保存到<code>a4</code></li>
+<li><code>li a5,-1</code>：把<code>0xff</code>保存到<code>a5</code>的低8位。64位下<code>-1</code>表示为<code>0xffffffffffffffff</code>，它的低8位就是<code>0xff</code></li>
+<li><code>sb a5,0(a4)</code>：把<code>a5</code>的低8位写入<code>a4</code>指向的地址，也就是向地址<code>0</code>写入<code>0xff</code>。地址<code>0</code>不能访问，所以在这里触发异常。</li>
 <li><code>auipc a0,0x4</code>：异常指令的下一条指令</li>
 </ul>
 <p>整体来看，a4保存地址，a5保存数据，异常指令进行写入，然后触发<code>page fault</code>。异常信息中的<code>epc 0x100d8 va 0</code>也正好和反汇编结果对应</p>
 <h4 id="跳过异常指令">跳过异常指令
-</h4><p>发生异常后如果不做任何改动，程序返回用户态时， CPU根据 <code>trapframe</code> 中保存的 <code>pc/epc</code> 继续运行，<code>0x100d8</code>会被再次执行，触发相同异常</p>
-<p>解决这个问题的方法是对<code>epc</code>进行修改。非法指令在 <code>0x100d8</code>，下一条指令在 <code>0x100dc</code>，两个地址相差 4 字节。所以只要把 <code>trapframe</code> 中保存的 <code>epc</code> 加 4，程序就会跳过这条非法指令</p>
-<p>在 <code>src/kernel/pagefault.c</code> 的 <code>handle_pagefault()</code> 中加入对当前异常的处理：</p>
+</h4><p>发生异常后如果不做任何改动，程序返回用户态时， CPU根据<code>trapframe</code>中保存的<code>pc/epc</code>继续运行，<code>0x100d8</code>会被再次执行，触发相同异常</p>
+<p>解决这个问题的方法是对<code>epc</code>进行修改。非法指令在<code>0x100d8</code>，下一条指令在<code>0x100dc</code>，两个地址相差4字节。所以只要把<code>trapframe</code>中保存的<code>epc</code>加4，程序就会跳过这条非法指令</p>
+<p>在<code>src/kernel/pagefault.c</code>的<code>handle_pagefault()</code>中加入对当前异常的处理：</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
@@ -1962,28 +1968,28 @@ unicode: "f6d2"
 </div>
 </div><h4 id="验证">验证
 </h4><p>重新编译运行，输出结果如下：</p>
-<img src="68.png" style="width: 40%;" />
-<p>可以看到，程序依然触发了异常，内核打印出了当时的 <code>trapframe</code> 信息。此时<code>pc: 100d8</code>，对比之前无变化</p>
-<p>但之后的输出产生了变化：程序没有报错<code>page fault</code>，而是继续执行直到最终以退出码 <code>0</code> 正常结束，这说明刚才的修改已经生效，异常被跳过</p>
+<img srcset="/images/previews/07aa10e0e9e450e0764c9a7d1f1c43dbb7f6417b93e4a154282af46dcfcc90ef_800.webp 364w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/68.png" data-original="https://th4uma.github.io/post/risc-v/68.png" style="width: 40%;" />
+<p>可以看到，程序依然触发了异常，内核打印出了当时的<code>trapframe</code>信息。此时<code>pc: 100d8</code>，对比之前无变化</p>
+<p>但之后的输出产生了变化：程序没有报错<code>page fault</code>，而是继续执行直到最终以退出码<code>0</code>正常结束，这说明刚才的修改已经生效，异常被跳过</p>
 <h3 id="踩坑记录-1">踩坑记录
 </h3><blockquote>
 <p><code>printf</code>报错<code>implicit declaration of function 'printf'</code>和<code>stdio.h: No such file or directory</code></p>
 </blockquote>
 <p>分别是最开始没有添加头文件，和第二次加入<code>#include &lt;stdio.h&gt;</code>产生的报错</p>
-<p><strong>原因</strong>：内核不是普通 Linux 用户程序，没有标准 C 库环境，不能直接使用 libc</p>
+<p><strong>原因</strong>：内核不是普通Linux用户程序，没有标准C库环境，不能直接使用libc</p>
 <p><strong>解决方法</strong>：用内核自己的头文件<code>#include &quot;printf.h&quot;</code></p>
-<img src="18.png" style="width: 100%;" />
-<img src="24.png" style="width: 100%;" />
+<img srcset="/images/previews/06de7e33f47a4d27fa000d0e231a4059632ccd18eeeaa60fa2d2ccbe61857ef7_800.webp 800w, /images/previews/06de7e33f47a4d27fa000d0e231a4059632ccd18eeeaa60fa2d2ccbe61857ef7_1600.webp 805w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/18.png" data-original="https://th4uma.github.io/post/risc-v/18.png" style="width: 100%;" />
+<img srcset="/images/previews/0af407d8cb8be994edbe59ba5b288bcd1c99dc9cc0c8020e9ec9f77bf3048e38_800.webp 800w, /images/previews/0af407d8cb8be994edbe59ba5b288bcd1c99dc9cc0c8020e9ec9f77bf3048e38_1600.webp 807w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/24.png" data-original="https://th4uma.github.io/post/risc-v/24.png" style="width: 100%;" />
 <blockquote>
 <p><code> sys_echo</code>报错<code>undefined reference to 'syscall'</code></p>
 </blockquote>
-<p><strong>原因</strong>：用户态代码里调用了 <code>syscall()</code>作为trace函数，但代码里根本没有这个函数的实现，所以直接报错找不到</p>
-<p><strong>解决方法</strong>：直接在 <code>init0.c</code> 里自己写一个内联函数来实现 <code>trace</code> 系统调用，这样就不再依赖写好的函数<img src="22.png" style="width: 100%;" /></p>
+<p><strong>原因</strong>：用户态代码里调用了<code>syscall()</code>作为trace函数，但代码里根本没有这个函数的实现，所以直接报错找不到</p>
+<p><strong>解决方法</strong>：直接在<code>init0.c</code>里自己写一个内联函数来实现<code>trace</code>系统调用，这样就不再依赖写好的函数<img srcset="/images/previews/79cc89a5bc0b6c75f73d942d6d5676365fae190370968a5830456f8c66683873_800.webp 800w, /images/previews/79cc89a5bc0b6c75f73d942d6d5676365fae190370968a5830456f8c66683873_1600.webp 810w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/22.png" data-original="https://th4uma.github.io/post/risc-v/22.png" style="width: 100%;" /></p>
 <blockquote>
-<p><code>copy_from_user</code> 参数类型错误，报错<code>passing argument 2 of 'copy_from_user' makes integer from pointer without a cast</code></p>
+<p><code>copy_from_user</code>参数类型错误，报错<code>passing argument 2 of 'copy_from_user' makes integer from pointer without a cast</code></p>
 </blockquote>
-<p><strong>原因</strong>：把用户态的 <code>char *</code> 指针直接传给了 <code>copy_from_user</code>，但正常情况下传的应该是用户地址数值形式。用户态指针在内核里是用户虚拟地址，不能直接当普通指针用</p>
-<p><strong>解决方法</strong>：先用 <code>argaddr</code> 把参数取成 <code>uint64_t</code> 地址</p>
+<p><strong>原因</strong>：把用户态的<code>char *</code>指针直接传给了<code>copy_from_user</code>，但正常情况下传的应该是用户地址数值形式。用户态指针在内核里是用户虚拟地址，不能直接当普通指针用</p>
+<p><strong>解决方法</strong>：先用<code>argaddr</code>把参数取成<code>uint64_t</code>地址</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -1995,13 +2001,13 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>然后再调用<code>copy_from_user(buf, addr, len);</code>，内核通过传入的用户虚拟地址和长度，把数据从用户空间复制到内核缓冲区</p>
-<img src="21.png" style="width: 100%;" />
+<img srcset="/images/previews/3c938048acca0a70a0d69764ffc7b0e9f615e7aa7bf58204e254f523ac3e3df9_800.webp 800w, /images/previews/3c938048acca0a70a0d69764ffc7b0e9f615e7aa7bf58204e254f523ac3e3df9_1600.webp 805w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/21.png" data-original="https://th4uma.github.io/post/risc-v/21.png" style="width: 100%;" />
 <blockquote>
 <p>编译完成后报错<code>panic: init exiting</code></p>
 </blockquote>
 <p><strong>原因</strong>：<code>init0.c</code>写错导致第一个用户进程编译错误退出，之后的用户进程无法启动，最终系统崩掉</p>
 <p><strong>解决方法</strong>：排查<code>init0.c</code>，保证逻辑完整</p>
-<img src="23.png" style="width: 100%;" />
+<img srcset="/images/previews/d4a2d57021adab5396cfa98dbbacf5489805115f7d5b5cf37398da606bca09ea_800.webp 791w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/23.png" data-original="https://th4uma.github.io/post/risc-v/23.png" style="width: 100%;" />
 <h2 id="内存与程序">内存与程序
 </h2><h3 id="内存布局">内存布局
 </h3><blockquote>
@@ -2009,18 +2015,18 @@ unicode: "f6d2"
 </blockquote>
 <p>要打印内存区域，首先就要找到保存这个区域的数据结构vma，vma就是描述一段虚拟内存的结构体。每一个进程会被分配到连续地址的虚拟内存空间，其中划分出来多块不同作用的区域，最后用页表来将虚拟地址映射到物理地址，不同进程的物理页可以独立或者共享，虚拟内存解决了物理内存不连续和需要隔离的问题</p>
 <p>一个进程的虚拟内存并非一整块，是分成很多作用不同的段，每一段就是一个<code>vma</code>，比如程序代码、全局变量、堆、栈这一类。vma由链表存储，链表入口是<code>vma_head</code>，上面的一个段也就是一个节点，所有链表都存储在<code>mm_t</code>结构体中</p>
-<img src="45.png" style="width: 40%;" />
+<img src="https://th4uma.github.io/post/risc-v/45.png" data-original="https://th4uma.github.io/post/risc-v/45.png" style="width: 40%;" />
 <h4 id="打印进程内存区域">打印进程内存区域
-</h4><p>在根目录运行 <code>grep</code> 命令查看 <code>vma</code>这个结构体的定义</p>
+</h4><p>在根目录运行<code>grep</code>命令查看<code>vma</code>这个结构体的定义</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">grep -n -A 20 &#34;struct vma {&#34; include/mm/mmap.h
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">grep -n -A <span class="m">20</span> <span class="s2">&#34;struct vma {&#34;</span> include/mm/mmap.h
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>我的目的是找到<code>vma</code>中用于把节点挂在链表上的变量名称，从输出中可以发现，这个变量叫 <code>head</code></p>
+</div><p>我的目的是找到<code>vma</code>中用于把节点挂在链表上的变量名称，从输出中可以发现，这个变量叫<code>head</code></p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -2031,12 +2037,12 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">list_head_t head;
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="35.png" style="width: 100%;" />
+</div><img srcset="/images/previews/42d5704f6432ac8cd9d3d2709a1d817d8839e26dfce3ffbc7898ec5fc65dc77b_800.webp 800w, /images/previews/42d5704f6432ac8cd9d3d2709a1d817d8839e26dfce3ffbc7898ec5fc65dc77b_1600.webp 1076w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/35.png" data-original="https://th4uma.github.io/post/risc-v/35.png" style="width: 100%;" />
 <ul>
 <li><code>addr</code>：按页对齐后这段虚拟内存的起点</li>
 <li><code>raddr</code>：实际映射的起点物理地址</li>
 <li><code>len</code>：按页对齐后这段虚拟内存的总大小</li>
-<li><code>rlen</code>：实际使用的长度，一般小于或等于 <code>len</code></li>
+<li><code>rlen</code>：实际使用的长度，一般小于或等于<code>len</code></li>
 <li><code>offset</code>：文件映射时，从文件哪个位置开始</li>
 <li><code>flags</code>：这段内存的类型</li>
 <li><code>prot</code>：访问权限，标记区域是否可以读写执行</li>
@@ -2044,7 +2050,7 @@ unicode: "f6d2"
 <li><code>head</code>：用于链表的连接</li>
 <li><code>map_file</code>：映射的文件指针，没有文件就是空</li>
 </ul>
-<p>在用于管理内存的代码 <code>mm/mmap.c</code>写入 <code>mmap_print</code> 函数</p>
+<p>在用于管理内存的代码<code>mm/mmap.c</code>写入<code>mmap_print</code>函数</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
@@ -2081,11 +2087,11 @@ unicode: "f6d2"
 <p><code>list_for_each_entry(vma, &amp;mm-&gt;vma_head, head)</code>中的参数含义：</p>
 <ul>
 <li><code>&amp;mm-&gt;vma_head</code>：链表入口</li>
-<li><code>vma</code>：当前遍历到的 vma_t</li>
+<li><code>vma</code>：当前遍历到的vma_t</li>
 <li><code>head</code>：将节点挂入链表的变量，用来找下一个节点</li>
 </ul>
 <h4 id="验证-1">验证
-</h4><p>在 <code>src/kernel/exec.c</code>中这个位置插入函数调用</p>
+</h4><p>在<code>src/kernel/exec.c</code>中这个位置插入函数调用</p>
 <blockquote>
 <p><code>exec</code>的作用是将一个进程中的程序换成新的程序。这个位置是在某个进程执行exec切换程序，初始化好新程序的内存但还没有释放旧内存的时候。放在这里是因为可以完整观察新程序的虚拟内存布局，还不会受到执行程序对内存产生的影响</p>
 </blockquote>
@@ -2116,12 +2122,12 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>重新编译，可以看到成功输出了监控信息。这里看到多段信息，这说明在内核编译完成，进入系统的过程中有多个进程都调用了exec</p>
-<img src="34.png" style="width: 90%;" />
+<img srcset="/images/previews/55c19c14df413ef4020fdabf6983f45a9d8c283bd53333bf441ea216ad137209_800.webp 740w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/34.png" data-original="https://th4uma.github.io/post/risc-v/34.png" style="width: 90%;" />
 <h3 id="程序加载">程序加载
-</h3><p>程序编译后获得的文件就是ELF，比起源代码来说，ELF 文件还记录了程序应该怎么放进内存，包含地址、长度、权限这些内容</p>
-<p>一个 ELF 里面有一个 Program Header Table，里面有很多条 Program Header。每一条 Program Header 描述一个段，也就是一个 Segment。一个 Segment 由多个 Section 组成</p>
+</h3><p>程序编译后获得的文件就是ELF，比起源代码来说，ELF文件还记录了程序应该怎么放进内存，包含地址、长度、权限这些内容</p>
+<p>一个ELF里面有一个Program Header Table，里面有很多条Program Header。每一条Program Header描述一个段，也就是一个Segment。一个Segment由多个Section组成</p>
 <h4 id="elf详解">ELF详解
-</h4><p>编译出来的内核本质上是一个ELF可执行文件，放在<code>build/kernel</code>中。可以用 <code>readelf</code>查看它的基本信息和它应该怎么被加载到内存。<code>-h</code> 就是查看ELF 文件头<code>ELF Header</code>，<code>-l</code> 也就是查看程序加载表<code>Program Headers</code></p>
+</h4><p>编译出来的内核本质上是一个ELF可执行文件，放在<code>build/kernel</code>中。可以用<code>readelf</code>查看它的基本信息和它应该怎么被加载到内存。<code>-h</code>就是查看ELF文件头<code>ELF Header</code>，<code>-l</code>也就是查看程序加载表<code>Program Headers</code></p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -2132,19 +2138,19 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">readelf -lh build/kernel
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="37.png" style="width: 90%;" />
+</div><img srcset="/images/previews/e74494103d633a83883eea4d78c49b2615b2c3fd7976d19013c988ee17defca2_800.webp 800w, /images/previews/e74494103d633a83883eea4d78c49b2615b2c3fd7976d19013c988ee17defca2_1600.webp 960w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/37.png" data-original="https://th4uma.github.io/post/risc-v/37.png" style="width: 90%;" />
 <blockquote>
 <p>ELF Header</p>
 </blockquote>
 <p>ELF Header的作用是存储程序基本参数，主要的如下：</p>
 <ul>
-<li><code>Class: ELF64</code>：文件分类：这是 64 位 ELF 文件</li>
+<li><code>Class: ELF64</code>：文件分类：这是64位ELF文件</li>
 <li><code>Data: little endian</code>：数据存储规律：数据按小端序存储</li>
 <li><code>OS/ABI: UNIX - System V</code>：指定了二进制程序使用的ABI标准，规定了这个可执行程序的运行环境，比如初始参数argc、argv，栈结构，环境变量传递等</li>
 <li><code>Type: EXEC</code>：文件类型：这是可执行文件</li>
-<li><code>Machine: RISC-V</code>：CPU架构：这个程序是给 RISC-V CPU 跑的</li>
+<li><code>Machine: RISC-V</code>：CPU架构：这个程序是给RISC-V CPU跑的</li>
 <li><code>Entry point address: 0x80020000</code>：CPU执行程序的起始地址：一个虚拟地址号</li>
-<li><code>Number of program headers: 1</code>：program headers数量：这个 ELF 里面只有一个LOAD段</li>
+<li><code>Number of program headers: 1</code>：program headers数量：这个ELF里面只有一个LOAD段</li>
 </ul>
 <blockquote>
 <p>Program Header</p>
@@ -2152,19 +2158,19 @@ unicode: "f6d2"
 <p>ELF文件分为很多段Segment，而Program Header的作用就是存储这个程序的所有段参数，也就是和程序加载到内存有关的参数。当程序被加载执行时，这些段会被操作系统从文件系统加载进内存中</p>
 <ul>
 <li><code>Type: LOAD</code>：表示这个段需要被加载进内存</li>
-<li><code>Offset: 0x1000</code>：在 ELF 文件里的起始位置</li>
-<li><code>VirtAddr: 0x80020000</code>：放到虚拟地址 <code>0x80020000</code></li>
-<li><code>PhysAddr: 0x80020000</code>：对应的物理地址是 <code>0x80020000</code></li>
+<li><code>Offset: 0x1000</code>：在ELF文件里的起始位置</li>
+<li><code>VirtAddr: 0x80020000</code>：放到虚拟地址<code>0x80020000</code></li>
+<li><code>PhysAddr: 0x80020000</code>：对应的物理地址是<code>0x80020000</code></li>
 <li><code>FileSiz: 0x54a40</code>：在ELF文件中真实大小</li>
 <li><code>MemSiz: 0x54a40</code>：加载到内存后所占空间</li>
 <li><code>Flags: RWE</code>：这一段可读写执行</li>
 <li><code>Align: 0x1000</code>：按页大小对齐</li>
 </ul>
-<p>图中这段的意思是在 ELF 文件从 <code>0x1000</code> 开始的一段内容，要被加载到内存地址 <code>0x80020000</code>，大小是 <code>0x54a40</code>，权限是可读写执行。按列来看是ELF文件，虚拟内存，物理内存三块，按行来看是地址，大小与参数</p>
+<p>图中这段的意思是在ELF文件从<code>0x1000</code>开始的一段内容，要被加载到内存地址<code>0x80020000</code>，大小是<code>0x54a40</code>，权限是可读写执行。按列来看是ELF文件，虚拟内存，物理内存三块，按行来看是地址，大小与参数</p>
 <p>内核的段比较特殊，只有一个，其他类型的段可能有好几个，比如数据段、代码段，还可以分别指定不同的读写执行权限</p>
 <ul>
-<li><code>PHDR</code>：记录 Program Header 自己在内存中的位置</li>
-<li><code>INTERP</code>：记录动态链接器路径，比如 <code>/lib/ld-linux-riscv64-lp64d.so.1</code></li>
+<li><code>PHDR</code>：记录Program Header自己在内存中的位置</li>
+<li><code>INTERP</code>：记录动态链接器路径，比如<code>/lib/ld-linux-riscv64-lp64d.so.1</code></li>
 <li><code>DYNAMIC</code>：保存动态链接需要的信息，比如依赖库、重定位表、符号表</li>
 <li><code>NOTE</code>：保存一些额外说明信息</li>
 <li><code>TLS</code>：线程局部存储相关信息</li>
@@ -2172,9 +2178,9 @@ unicode: "f6d2"
 <li><code>GNU_RELRO</code>：运行初期可写，重定位完成后改成只读的区域</li>
 </ul>
 <blockquote>
-<p>Section 和 Segment</p>
+<p>Section和Segment</p>
 </blockquote>
-<p>Section 是编译器使用，Segment 是加载器和操作系统执行程序时使用。<code>.text</code>、<code>.rodata</code>、<code>.data</code>、<code>.bss</code> 这些 section 被打包进了同一个 LOAD Segment 里，加载器加载这个 LOAD 段的时候，它们都会一起进内存</p>
+<p>Section是编译器使用，Segment是加载器和操作系统执行程序时使用。<code>.text</code>、<code>.rodata</code>、<code>.data</code>、<code>.bss</code>这些section被打包进了同一个LOAD Segment里，加载器加载这个LOAD段的时候，它们都会一起进内存</p>
 <ul>
 <li><code>.text</code>：代码</li>
 <li><code>.rodata</code>：只读数据，比如字符串常量</li>
@@ -2184,8 +2190,8 @@ unicode: "f6d2"
 <blockquote>
 <p>用户与内核对比</p>
 </blockquote>
-<p>上面查看的是内核 ELF，它比较特殊，一般由 bootloader 加载到固定的内核地址，比如这里的 <code>0x80020000</code>。在操作系统真正运行以后，<code>exec</code> 加载的一般是用户程序 ELF</p>
-<p>为了进行对比，可以自己写一个 helloworld 程序，然后用 <code>gcc</code> 编译，再用 <code>readelf</code> 查看它的 ELF Header 和 Program Header</p>
+<p>上面查看的是内核ELF，它比较特殊，一般由bootloader加载到固定的内核地址，比如这里的<code>0x80020000</code>。在操作系统真正运行以后，<code>exec</code>加载的一般是用户程序ELF</p>
+<p>为了进行对比，可以自己写一个helloworld程序，然后用<code>gcc</code>编译，再用<code>readelf</code>查看它的ELF Header和Program Header</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -2215,9 +2221,9 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">readelf -lh helloworld
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="57.png" style="width: 100%;" />
-<img src="58.png" style="width: 100%;" />
-<p>也可以加上 <code>--static</code> 编译成静态链接程序：</p>
+</div><img srcset="/images/previews/fe6d6808768cbee48bae2f1e42178eeb9eecc2e6192e893994f1f5fb7dc72cf4_800.webp 800w, /images/previews/fe6d6808768cbee48bae2f1e42178eeb9eecc2e6192e893994f1f5fb7dc72cf4_1600.webp 909w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/57.png" data-original="https://th4uma.github.io/post/risc-v/57.png" style="width: 100%;" />
+<img src="https://th4uma.github.io/post/risc-v/58.png" data-original="https://th4uma.github.io/post/risc-v/58.png" style="width: 100%;" />
+<p>也可以加上<code>--static</code>编译成静态链接程序：</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -2228,38 +2234,38 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">readelf -lh helloworld_static
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="60.png" style="width: 100%;" />
-<img src="61.png" style="width: 100%;" />
-<p>可以发现内核 ELF 比普通 Linux 用户程序 ELF 简单很多。内核 ELF 是 RISC-V 架构，固定入口地址，而且只有一个 LOAD 段，helloworld程序虽然很短但运行在 Linux 用户态，运行时涉及的东西更多，相应的也有更多的 Program Header 段</p>
+</div><img srcset="/images/previews/f29c06fbaef83e4327a703127b9da4322fcb290a97dd71afda8f2defe9e0b51c_800.webp 800w, /images/previews/f29c06fbaef83e4327a703127b9da4322fcb290a97dd71afda8f2defe9e0b51c_1600.webp 948w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/60.png" data-original="https://th4uma.github.io/post/risc-v/60.png" style="width: 100%;" />
+<img src="https://th4uma.github.io/post/risc-v/61.png" data-original="https://th4uma.github.io/post/risc-v/61.png" style="width: 100%;" />
+<p>可以发现内核ELF比普通Linux用户程序ELF简单很多。内核ELF是RISC-V架构，固定入口地址，而且只有一个LOAD段，helloworld程序虽然很短但运行在Linux用户态，运行时涉及的东西更多，相应的也有更多的Program Header段</p>
 <h4 id="实现加载">实现加载
 </h4><blockquote>
 <p>这里需要遍历所有Program Header，将LOAD部分加载进内存</p>
 </blockquote>
-<p>程序加载的核心是 <code>exec</code>，内核执行 <code>exec</code> 时会丢弃当前进程原本的vma，然后按照ELF的规则建立新程序的vma，然后继续从ELF header记录的入口地址执行程序</p>
-<p>程序需要用到<code>MAP_FIXED</code>，首先用 <code>grep</code> 确认一下它的定义</p>
+<p>程序加载的核心是<code>exec</code>，内核执行<code>exec</code>时会丢弃当前进程原本的vma，然后按照ELF的规则建立新程序的vma，然后继续从ELF header记录的入口地址执行程序</p>
+<p>程序需要用到<code>MAP_FIXED</code>，首先用<code>grep</code>确认一下它的定义</p>
 <blockquote>
-<p>ELF 的 Program Header 已经写好了段应该放到哪个虚拟地址，<code>MAP_FIXED</code> 的作用就是要求内核不能随便找一块地址映射，而是必须按 <code>ph.vaddr</code> 指定的位置创建 VMA</p>
+<p>ELF的Program Header已经写好了段应该放到哪个虚拟地址，<code>MAP_FIXED</code>的作用就是要求内核不能随便找一块地址映射，而是必须按<code>ph.vaddr</code>指定的位置创建VMA</p>
 </blockquote>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">grep -R &#34;#define MAP_&#34; include
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">grep -R <span class="s2">&#34;#define MAP_&#34;</span> include
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="42.png" style="width: 100%;" />
-<p>查找 <code>struct proghdr</code> 的定义，从而确认Program Header中的字段名</p>
+</div><img srcset="/images/previews/6ed18d7c98682b428741c1d4eaa15bb58eadbcab994ca54eccb869db104d179b_800.webp 800w, /images/previews/6ed18d7c98682b428741c1d4eaa15bb58eadbcab994ca54eccb869db104d179b_1600.webp 1048w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/42.png" data-original="https://th4uma.github.io/post/risc-v/42.png" style="width: 100%;" />
+<p>查找<code>struct proghdr</code>的定义，从而确认Program Header中的字段名</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">grep -n &#34;struct proghdr&#34; -A 30 include/elf.h
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">grep -n <span class="s2">&#34;struct proghdr&#34;</span> -A <span class="m">30</span> include/elf.h
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="41.png" style="width: 100%;" />
-<p>查找 <code>mmap_map</code> 和<code>loadseg</code>的定义</p>
+</div><img srcset="/images/previews/87cc00e576fc36e361ad3dad6790b14e4296e32791bee710afb2875d7fce5b79_800.webp 800w, /images/previews/87cc00e576fc36e361ad3dad6790b14e4296e32791bee710afb2875d7fce5b79_1600.webp 1083w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/41.png" data-original="https://th4uma.github.io/post/risc-v/41.png" style="width: 100%;" />
+<p>查找<code>mmap_map</code>和<code>loadseg</code>的定义</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -2291,7 +2297,7 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">                <span class="kt">int</span> <span class="n">prot</span><span class="p">);</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="38.png" style="width: 100%;" />
+</div><img srcset="/images/previews/0aaeb1a698ce55b4d698f6451ee59a2d5b98e4406e425ae4329804820234a0a9_800.webp 800w, /images/previews/0aaeb1a698ce55b4d698f6451ee59a2d5b98e4406e425ae4329804820234a0a9_1600.webp 1067w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/38.png" data-original="https://th4uma.github.io/post/risc-v/38.png" style="width: 100%;" />
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -2308,8 +2314,8 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">                   <span class="n">uint</span> <span class="n">sz</span><span class="p">);</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="59.png" style="width: 100%;" />
-<p>打开 <code>src/kernel/exec.c</code>，找到 <code>exec</code> 函数中处理 Program Header 的位置，添加下面的代码</p>
+</div><img srcset="/images/previews/f65079a289228b4baeeaeaa80d807264e4fc6a6bd867496d73615babf986cc7c_800.webp 800w, /images/previews/f65079a289228b4baeeaeaa80d807264e4fc6a6bd867496d73615babf986cc7c_1600.webp 951w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/59.png" data-original="https://th4uma.github.io/post/risc-v/59.png" style="width: 100%;" />
+<p>打开<code>src/kernel/exec.c</code>，找到<code>exec</code>函数中处理Program Header的位置，添加下面的代码</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
@@ -2400,8 +2406,8 @@ unicode: "f6d2"
 </span></span></span><span class="line"><span class="cl"><span class="nf">mmap_print</span><span class="p">(</span><span class="n">newmm</span><span class="p">);</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>加载一个 <code>LOAD</code> 段时，内核先根据 <code>ph.vaddr</code> 和 <code>ph.memsz</code> 算出这个段在虚拟内存里要占的范围，并按页对齐创建 VMA；然后用 <code>ph.off</code> 作为 ELF 文件中的读取起点，读取 <code>ph.filesz</code> 大小的内容，放到 <code>ph.vaddr</code> 对应的虚拟地址中</p>
-<p><code>mmap_map</code> 参数：</p>
+</div><p>加载一个<code>LOAD</code>段时，内核先根据<code>ph.vaddr</code>和<code>ph.memsz</code>算出这个段在虚拟内存里要占的范围，并按页对齐创建VMA；然后用<code>ph.off</code>作为ELF文件中的读取起点，读取<code>ph.filesz</code>大小的内容，放到<code>ph.vaddr</code>对应的虚拟地址中</p>
+<p><code>mmap_map</code>参数：</p>
 <ul>
 <li><code>newmm</code>：新程序的地址空间</li>
 <li><code>NULL</code>：这里不直接绑定文件</li>
@@ -2409,36 +2415,36 @@ unicode: "f6d2"
 <li><code>start</code>：按页对齐后的虚拟地址起点</li>
 <li><code>sz</code>：按页对齐后的映射长度</li>
 <li><code>MAP_FIXED</code>：要求映射到指定地址</li>
-<li><code>elf_map_prot(ph.flags)</code>：根据 ELF 段权限设置 VMA 权限</li>
+<li><code>elf_map_prot(ph.flags)</code>：根据ELF段权限设置VMA权限</li>
 </ul>
-<p><code>loadseg</code> 参数：</p>
+<p><code>loadseg</code>参数：</p>
 <ul>
 <li><code>newmm</code>：新程序的地址空间</li>
 <li><code>ph.vaddr</code>：段内容要放到的虚拟地址</li>
-<li><code>ep</code>：当前正在加载的 ELF 文件</li>
-<li><code>ph.off</code>：在 ELF 文件中读取起点</li>
-<li><code>ph.filesz</code>：需要从 ELF 文件中读取的大小</li>
+<li><code>ep</code>：当前正在加载的ELF文件</li>
+<li><code>ph.off</code>：在ELF文件中读取起点</li>
+<li><code>ph.filesz</code>：需要从ELF文件中读取的大小</li>
 </ul>
 <p>重新编译后可以看到打印出来的多组vma，说明成功创建新程序的vma并加载LOAD段</p>
-<img src="43.png" style="width: 90%;" />
+<img srcset="/images/previews/4046deb0da70460845ba0e8b00c45b3522aa7f210ccad97f0365a8a4009fe5d0_800.webp 633w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/43.png" data-original="https://th4uma.github.io/post/risc-v/43.png" style="width: 90%;" />
 <h3 id="踩坑记录-2">踩坑记录
 </h3><blockquote>
 <p>mmap报错<code> 'vma_t' {aka 'struct vma'} has no member named 'link'</code></p>
 </blockquote>
-<p><strong>原因</strong>：将链表遍历中用于连接链表的变量名写成了<code>link</code>，但<code>struct vma</code> 里面找不到这个变量，所以编译失败</p>
-<p><strong>解决方法</strong>：用 <code>grep</code> 查找 <code>struct vma</code> 的定义，可以看到用于连接链表的变量名实际上是 <code>head</code>，改正即可</p>
-<img src="36.png" style="width: 100%;" />
+<p><strong>原因</strong>：将链表遍历中用于连接链表的变量名写成了<code>link</code>，但<code>struct vma</code>里面找不到这个变量，所以编译失败</p>
+<p><strong>解决方法</strong>：用<code>grep</code>查找<code>struct vma</code>的定义，可以看到用于连接链表的变量名实际上是<code>head</code>，改正即可</p>
+<img srcset="/images/previews/74ed6516d2b95523be9bf947c71dcfae4b94c168780f469a54cc984c5f636358_800.webp 800w, /images/previews/74ed6516d2b95523be9bf947c71dcfae4b94c168780f469a54cc984c5f636358_1600.webp 1074w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/36.png" data-original="https://th4uma.github.io/post/risc-v/36.png" style="width: 100%;" />
 <blockquote>
-<p>程序加载代码编译时报错 <code>'struct proghdr' has no member named 'offset'</code></p>
+<p>程序加载代码编译时报错<code>'struct proghdr' has no member named 'offset'</code></p>
 </blockquote>
-<p><strong>原因</strong>：将loadseg中的字段名写成了<code>offset</code>，但<code>struct proghdr</code> 里面找不到这个变量，所以编译失败</p>
-<p><strong>解决方法</strong>：用 <code>grep</code> 查找 <code>struct proghdr</code> 的定义，可以看到用于确定在ELF文件中起始位置的字段名实际上是 <code>off</code>，改正即可</p>
-<img src="39.png" style="width: 100%;" />
+<p><strong>原因</strong>：将loadseg中的字段名写成了<code>offset</code>，但<code>struct proghdr</code>里面找不到这个变量，所以编译失败</p>
+<p><strong>解决方法</strong>：用<code>grep</code>查找<code>struct proghdr</code>的定义，可以看到用于确定在ELF文件中起始位置的字段名实际上是<code>off</code>，改正即可</p>
+<img srcset="/images/previews/3b8e975acd756d4fb4275260cd3f8ed814a3a6fd534cbfcafda10d89962dd4c8_800.webp 800w, /images/previews/3b8e975acd756d4fb4275260cd3f8ed814a3a6fd534cbfcafda10d89962dd4c8_1600.webp 1083w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/39.png" data-original="https://th4uma.github.io/post/risc-v/39.png" style="width: 100%;" />
 <blockquote>
-<p>内核启动时报错 <code>panic: init0 load</code></p>
+<p>内核启动时报错<code>panic: init0 load</code></p>
 </blockquote>
-<p><strong>原因</strong>：创建 VMA 时直接用了 <code>ph.vaddr</code> 和 <code>ph.memsz</code>，没有页对齐。VMA 是按页管理的，如果直接映射原始范围，段的起始地址或结束地址没有刚好在页边界，之后 <code>loadseg</code> 写入段内容时，可能因为部分页没有正确创建导致失败</p>
-<p><strong>解决方法</strong>：创建 VMA 前先对段范围做页对齐。用 <code>PGROUNDDOWN(ph.vaddr)</code> 得到按页向下对齐后的起始地址，用 <code>PGROUNDUP(ph.vaddr + ph.memsz)</code> 得到按页向上对齐后的结束地址，再用对齐后的范围创建 VMA</p>
+<p><strong>原因</strong>：创建VMA时直接用了<code>ph.vaddr</code>和<code>ph.memsz</code>，没有页对齐。VMA是按页管理的，如果直接映射原始范围，段的起始地址或结束地址没有刚好在页边界，之后<code>loadseg</code>写入段内容时，可能因为部分页没有正确创建导致失败</p>
+<p><strong>解决方法</strong>：创建VMA前先对段范围做页对齐。用<code>PGROUNDDOWN(ph.vaddr)</code>得到按页向下对齐后的起始地址，用<code>PGROUNDUP(ph.vaddr + ph.memsz)</code>得到按页向上对齐后的结束地址，再用对齐后的范围创建VMA</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -2451,16 +2457,16 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl"><span class="kt">uint64_t</span> <span class="n">sz</span> <span class="o">=</span> <span class="n">end</span> <span class="o">-</span> <span class="n">start</span><span class="p">;</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>然后使用 <code>start</code> 和 <code>sz</code> 创建映射即可。修改后 VMA 的范围会覆盖当前段涉及到的所有页，<code>loadseg</code> 写入时对应的虚拟地址已经被 VMA 完整覆盖，<code>init0</code> 可以正常加载</p>
-<img src="40.png" style="width: 60%;" />
+</div><p>然后使用<code>start</code>和<code>sz</code>创建映射即可。修改后VMA的范围会覆盖当前段涉及到的所有页，<code>loadseg</code>写入时对应的虚拟地址已经被VMA完整覆盖，<code>init0</code>可以正常加载</p>
+<img srcset="/images/previews/7d7e9e6399b8dd69816a16ad6332a42d7b1c4912d654c0ab8065e390b53cf4f6_800.webp 474w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/40.png" data-original="https://th4uma.github.io/post/risc-v/40.png" style="width: 60%;" />
 <h2 id="进程与线程">进程与线程
 </h2><h3 id="内核线程">内核线程
-</h3><p>内核线程就是运行在内核里的特殊进程，从创建开始就在内核态运行。虽然它叫线程，但和普通进程一样会被调度器调度，也有自己的 PCB 和内核栈。区别在于普通用户进程运行的是用户程序，而内核线程运行的是内核里的函数。类似内核自己创建出来的后台任务，用来完成一些持续的维护工作</p>
+</h3><p>内核线程就是运行在内核里的特殊进程，从创建开始就在内核态运行。虽然它叫线程，但和普通进程一样会被调度器调度，也有自己的PCB和内核栈。区别在于普通用户进程运行的是用户程序，而内核线程运行的是内核里的函数。类似内核自己创建出来的后台任务，用来完成一些持续的维护工作</p>
 <h4 id="读取密码并打印">读取密码并打印
 </h4><blockquote>
-<p>这部分的目标是创建一个内核线程，让它在文件系统初始化完成后，读取文件镜像里的 <code>/password</code> 文件并打印</p>
+<p>这部分的目标是创建一个内核线程，让它在文件系统初始化完成后，读取文件镜像里的<code>/password</code>文件并打印</p>
 </blockquote>
-<p>这里需要使用 <code>kthread_create</code> 创建线程，使用 <code>namee</code> 查找文件目录项，使用 <code>reade</code> 读取文件内容。首先在源码里查找这些函数的定义</p>
+<p>这里需要使用<code>kthread_create</code>创建线程，使用<code>namee</code>查找文件目录项，使用<code>reade</code>读取文件内容。首先在源码里查找这些函数的定义</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -2473,13 +2479,13 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">grep -R <span class="s2">&#34;reade(&#34;</span> -n include src
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="53.png" style="width: 100%;" />
+</div><img srcset="/images/previews/bd99fa0c7d9f9ffa2e501473933df58ba0a491feaf657e32fce46737f62ad640_800.webp 800w, /images/previews/bd99fa0c7d9f9ffa2e501473933df58ba0a491feaf657e32fce46737f62ad640_1600.webp 1080w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/53.png" data-original="https://th4uma.github.io/post/risc-v/53.png" style="width: 100%;" />
 <ul>
-<li><code>kthread_create(char *name, kthread_callback_t callback)</code>：创建一个内核线程。<code>name</code> 是线程名称，<code>callback</code> 是线程启动后执行的函数</li>
-<li><code>namee(entry_t *from, char *path)</code>：根据路径查找文件系统中的目录项。<code>from</code> 表示查找的起始目录，<code>path</code> 表示要查找的路径</li>
-<li><code>reade(entry_t *entry, int user, uint64_t buff, off_t off, int n)</code>：从指定文件目录项中读取内容。<code>entry</code> 是要读取的文件，<code>user</code> 表示目标地址是否是用户态地址，<code>buff</code> 是保存读取结果的缓冲区地址，<code>off</code> 是文件内读取偏移，<code>n</code> 是读取字节数</li>
+<li><code>kthread_create(char *name, kthread_callback_t callback)</code>：创建一个内核线程。<code>name</code>是线程名称，<code>callback</code>是线程启动后执行的函数</li>
+<li><code>namee(entry_t *from, char *path)</code>：根据路径查找文件系统中的目录项。<code>from</code>表示查找的起始目录，<code>path</code>表示要查找的路径</li>
+<li><code>reade(entry_t *entry, int user, uint64_t buff, off_t off, int n)</code>：从指定文件目录项中读取内容。<code>entry</code>是要读取的文件，<code>user</code>表示目标地址是否是用户态地址，<code>buff</code>是保存读取结果的缓冲区地址，<code>off</code>是文件内读取偏移，<code>n</code>是读取字节数</li>
 </ul>
-<p>在 <code>src/mythread.c</code>中写入下面的代码，实现<code>mythread_fn</code>函数</p>
+<p>在<code>src/mythread.c</code>中写入下面的代码，实现<code>mythread_fn</code>函数</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
@@ -2559,7 +2565,7 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><h4 id="创建线程">创建线程
-</h4><p>工作函数写完后，还需要在 <code>mythread_init()</code> 中真正创建线程。在 <code>src/mythread.c</code>增加这个函数</p>
+</h4><p>工作函数写完后，还需要在<code>mythread_init()</code>中真正创建线程。在<code>src/mythread.c</code>增加这个函数</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -2572,9 +2578,9 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>这个函数创建了一个叫 <code>mythread</code> 的内核线程。系统启动过程中调用 <code>mythread_init()</code> 后，这个线程就会进入调度，调度器选中它时，就会开始执行 <code>mythread_fn</code>函数</p>
+</div><p>这个函数创建了一个叫<code>mythread</code>的内核线程。系统启动过程中调用<code>mythread_init()</code>后，这个线程就会进入调度，调度器选中它时，就会开始执行<code>mythread_fn</code>函数</p>
 <h4 id="验证-2">验证
-</h4><p>在 <code>src/main.c</code> 中，调用创建线程函数</p>
+</h4><p>在<code>src/main.c</code>中，调用创建线程函数</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -2589,11 +2595,11 @@ unicode: "f6d2"
 </span></span></span><span class="line"><span class="cl"><span class="nf">mythread_init</span><span class="p">();</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>重新编译运行，可以看到启动过程中就输出了密码。这是因为这条输出是内核线程自己在内核态中用 <code>kprintf</code> 打印出来的，不依赖用户态程序触发。系统启动后，只要线程被创建，而且文件系统已经初始化完成，它就能自己执行读取文件的任务</p>
-<img src="51.png" style="width: 70%;" />
+</div><p>重新编译运行，可以看到启动过程中就输出了密码。这是因为这条输出是内核线程自己在内核态中用<code>kprintf</code>打印出来的，不依赖用户态程序触发。系统启动后，只要线程被创建，而且文件系统已经初始化完成，它就能自己执行读取文件的任务</p>
+<img srcset="/images/previews/00efad117333c6fd44194739fe1dfc619dcfa63b9a4ded03fd973f3f341236e7_800.webp 528w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/51.png" data-original="https://th4uma.github.io/post/risc-v/51.png" style="width: 70%;" />
 <h3 id="yield系统调用">yield系统调用
 </h3><h4 id="原理-1">原理
-</h4><p><code>yield</code> 的作用是让当前进程主动让出CPU。它将当前进程的状态从<code>RUNNING</code>改成<code>RUNNABLE</code>，然后调度器重新选择可运行的进程。而当前进程会重新参与调度，下一次被选中后再运行</p>
+</h4><p><code>yield</code>的作用是让当前进程主动让出CPU。它将当前进程的状态从<code>RUNNING</code>改成<code>RUNNABLE</code>，然后调度器重新选择可运行的进程。而当前进程会重新参与调度，下一次被选中后再运行</p>
 <p><code>yield</code>的实现在<code>src/kernel/sched.c</code>中</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -2618,12 +2624,12 @@ unicode: "f6d2"
 </div><ul>
 <li><code>myproc()</code>：获取当前进程</li>
 <li><code>acquire(&amp;p-&gt;lock)</code>：给当前进程加锁，防止状态修改时出问题</li>
-<li><code>pstate_migrate(p, RUNNABLE)</code>：把当前进程状态改成 <code>RUNNABLE</code></li>
+<li><code>pstate_migrate(p, RUNNABLE)</code>：把当前进程状态改成<code>RUNNABLE</code></li>
 <li><code>sched()</code>：进入调度器，重新选择可运行的进程</li>
 <li><code>release(&amp;p-&gt;lock)</code>：当前进程之后被调度回来后，释放进程锁</li>
 </ul>
 <h4 id="实现调用">实现调用
-</h4><p>系统调用需要先分配一个没有被使用过的 syscall number，打开 <code>entry/syscall.tbl</code>，在尾部添加</p>
+</h4><p>系统调用需要先分配一个没有被使用过的syscall number，打开<code>entry/syscall.tbl</code>，在尾部添加</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -2633,11 +2639,11 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><ul>
-<li><code>124</code> 是系统调用号</li>
-<li><code>sched_yield</code> 是系统调用名称</li>
-<li><code>sys_sched_yield</code> 是内核中真正执行的函数</li>
+<li><code>124</code>是系统调用号</li>
+<li><code>sched_yield</code>是系统调用名称</li>
+<li><code>sys_sched_yield</code>是内核中真正执行的函数</li>
 </ul>
-<p>编辑 <code>src/sys_sched_yield.c</code>，实现 <code>sys_sched_yield</code>。这部分很简单，用户调用<code>sched_yield</code>后，内核直接执行<code>yield</code>即可</p>
+<p>编辑<code>src/sys_sched_yield.c</code>，实现<code>sys_sched_yield</code>。这部分很简单，用户调用<code>sched_yield</code>后，内核直接执行<code>yield</code>即可</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -2668,7 +2674,7 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><h4 id="测试-2">测试
-</h4><p>在 <code>user/src/init0.c</code> 开头部分写入这个测试函数，这个测试会创建 3 个子进程，每个子进程循环 5 次。每轮循环里，子进程都会先调用 <code>sched_yield()</code> 主动让出 CPU，等下次被调度器选中再打印自己的 PID 和当前循环次数</p>
+</h4><p>在<code>user/src/init0.c</code>开头部分写入这个测试函数，这个测试会创建3个子进程，每个子进程循环5次。每轮循环里，子进程都会先调用<code>sched_yield()</code>主动让出CPU，等下次被调度器选中再打印自己的PID和当前循环次数</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
@@ -2735,9 +2741,9 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>重新编译并运行，可以看到如图输出</p>
-<img src="47.png" style="width: 60%;" />
+<img srcset="/images/previews/f49e2200b6392368f9808ad6ffcb3dbe4e0e84b81068218514635eaaeb87c754_800.webp 469w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/47.png" data-original="https://th4uma.github.io/post/risc-v/47.png" style="width: 60%;" />
 <p>输出三个不同PID的<code>Child</code>说明三个子进程都成功输出了，但输出顺序没有规律，并且有些内容被嵌套了，这是因为多个子进程是平行关系，无法预测调度器下一个选择的进程，类似于抢CPU</p>
-<p>如果想让输出有序，就不能让子进程自由竞争 CPU。可以创建一个子进程后立刻 <code>wait</code>，等这个子进程全部输出结束后，再创建下一个子进程，这样输出顺序就会固定</p>
+<p>如果想让输出有序，就不能让子进程自由竞争CPU。可以创建一个子进程后立刻<code>wait</code>，等这个子进程全部输出结束后，再创建下一个子进程，这样输出顺序就会固定</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
@@ -2768,12 +2774,12 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="46.png" style="width: 60%;" />
+</div><img srcset="/images/previews/2e36181c4a104d28970d12310786d5dd2ce093d271bbe58cd9344001a92dc4a9_800.webp 457w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/46.png" data-original="https://th4uma.github.io/post/risc-v/46.png" style="width: 60%;" />
 <h3 id="进程时间片">进程时间片
-</h3><p>原本OS的进程调度是基于时间片轮转来调度的。时钟中断后内核会让当前进程立刻yield让出 CPU，然后调度器选择下一个进程，一个进程每次只能执行一个时间片</p>
+</h3><p>原本OS的进程调度是基于时间片轮转来调度的。时钟中断后内核会让当前进程立刻yield让出CPU，然后调度器选择下一个进程，一个进程每次只能执行一个时间片</p>
 <p>而这里要做的是让一个进程可以连续执行多个时间片，只有剩余的时间片用完时才触发调度</p>
-<h4 id="pcb-增加字段">PCB 增加字段
-</h4><p>时间片属于进程运行状态的一部分，所以需要保存在 PCB 中。打开 <code>include/kernel/proc.h</code>，找到 <code>struct proc</code> 结构体，最后一行添加<code>time_slice</code>字段，用来记录当前进程还剩多少时间片</p>
+<h4 id="pcb增加字段-1">PCB增加字段
+</h4><p>时间片属于进程运行状态的一部分，所以需要保存在PCB中。打开<code>include/kernel/proc.h</code>，找到<code>struct proc</code>结构体，最后一行添加<code>time_slice</code>字段，用来记录当前进程还剩多少时间片</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -2790,7 +2796,7 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl"><span class="p">};</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>再定义3作为默认时间片数量，也就是一个进程被调度器选中后，最多可以连续经历 3 次时钟中断</p>
+</div><p>再定义3作为默认时间片数量，也就是一个进程被调度器选中后，最多可以连续经历3次时钟中断</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -2801,9 +2807,9 @@ unicode: "f6d2"
 </div>
 </div><h4 id="时钟中断">时钟中断
 </h4><blockquote>
-<p>时间片是在时钟中断里消耗的，所以需要修改 <code>src/kernel/irq.c</code></p>
+<p>时间片是在时钟中断里消耗的，所以需要修改<code>src/kernel/irq.c</code></p>
 </blockquote>
-<p>原来的逻辑是每次时钟中断都直接让出 CPU</p>
+<p>原来的逻辑是每次时钟中断都直接让出CPU</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
@@ -2834,7 +2840,7 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">        <span class="p">}</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>改成这样的程序，这样每次时钟中断时当前进程不会立刻调用 <code>yield()</code>，而是剩余时间片减一，只有减少到0后才会让出CPU</p>
+</div><p>改成这样的程序，这样每次时钟中断时当前进程不会立刻调用<code>yield()</code>，而是剩余时间片减一，只有减少到0后才会让出CPU</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
@@ -2876,7 +2882,7 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><h4 id="初始化时间片">初始化时间片
-</h4><p>时间片用完后，进程会通过 <code>yield()</code> 回到调度器。调度器的实现在 <code>src/kernel/sched.c</code> 的 <code>scheduler</code> 中，可以在进程被选中后，真正被切换之前初始化时间片，这样在它被调度时，又可以继续运行多个时钟中断周期</p>
+</h4><p>时间片用完后，进程会通过<code>yield()</code>回到调度器。调度器的实现在<code>src/kernel/sched.c</code>的<code>scheduler</code>中，可以在进程被选中后，真正被切换之前初始化时间片，这样在它被调度时，又可以继续运行多个时钟中断周期</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
@@ -2909,10 +2915,10 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl"><span class="nf">switchkvm</span><span class="p">();</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>重新编译运行后可以看到输出了结果，<code>time_slice</code>是一直在减少的，说明每一次时钟中断，时间片就减少1。减少到0后就输出了<code>yield</code>，说明这个进程在时间片用完后让出了 CPU</p>
-<img src="50.png" style="width: 50%;" />
+</div><p>重新编译运行后可以看到输出了结果，<code>time_slice</code>是一直在减少的，说明每一次时钟中断，时间片就减少1。减少到0后就输出了<code>yield</code>，说明这个进程在时间片用完后让出了CPU</p>
+<img srcset="/images/previews/01815a8dd326540b5062bf846f2181085a1b2ec8cca10be9d848c8c09683ea08_800.webp 392w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/50.png" data-original="https://th4uma.github.io/post/risc-v/50.png" style="width: 50%;" />
 <h4 id="时间片主动让出">时间片主动让出
-</h4><p>进程让出 CPU 有两种情况，一种是时间片用完，在时钟中断中调用 <code>yield()</code>，另一种是进程主动调用 <code>yield()</code>比如 <code>sched_yield()</code> 。为了区分这两种情况，可以在 PCB 中增加一个字段记录让出原因</p>
+</h4><p>进程让出CPU有两种情况，一种是时间片用完，在时钟中断中调用<code>yield()</code>，另一种是进程主动调用<code>yield()</code>比如<code>sched_yield()</code> 。为了区分这两种情况，可以在PCB中增加一个字段记录让出原因</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -2934,7 +2940,7 @@ unicode: "f6d2"
 </span></span></span><span class="line"><span class="cl"><span class="cp">#define YIELD_TIMESLICE 1
 </span></span></span></code></pre></td></tr></table>
 </div>
-</div><p>在 <code>src/kernel/irq.c</code> 中，时间片用完时，把原因标记为时间片耗尽</p>
+</div><p>在<code>src/kernel/irq.c</code>中，时间片用完时，把原因标记为时间片耗尽</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -2949,7 +2955,7 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>然后在 <code>src/kernel/sched.c</code> 的 <code>scheduler</code> 中， <code>swtch</code> 返回后判断原因。打印完成后再把 <code>yield_reason</code> 初始化成 <code>YIELD_VOLUNTARY</code>，避免影响下一次判断</p>
+</div><p>然后在<code>src/kernel/sched.c</code>的<code>scheduler</code>中， <code>swtch</code>返回后判断原因。打印完成后再把<code>yield_reason</code>初始化成<code>YIELD_VOLUNTARY</code>，避免影响下一次判断</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
@@ -2982,11 +2988,11 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl"><span class="n">c</span><span class="o">-&gt;</span><span class="n">proc</span> <span class="o">=</span> <span class="nb">NULL</span><span class="p">;</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>这里的 <code>p</code> 是调度器刚刚切换过去运行的进程。<code>swtch</code> 前的 <code>p</code> 是将要运行的进程，<code>swtch</code> 返回后的 <code>p</code> 是刚刚运行完并让出 CPU 的同一个进程。<code>swtch</code> 返回后控制权回到了调度器，所以此时可以通过 <code>p-&gt;yield_reason</code> 判断它刚才为什么让出 CPU</p>
-<p>这样如果进程因为 <code>time_slice</code> 减到 0 被切走，就会打印时间片耗尽，如果没有被标记为 <code>YIELD_TIMESLICE</code>，就说明是其他情况导致的让出</p>
-<img src="62.png" style="width: 40%;" />
-<p>内核<code>main</code>中有一个叫做<code>scavenger</code>的内核线程，它会做出主动让出调度器的动作。运行它之后，输出中会更容易看到主动让出的提示，因为它会主动调用 <code>yield()</code></p>
-<p>在 <code>src/main.c</code> 中，把这一行注释去掉</p>
+</div><p>这里的<code>p</code>是调度器刚刚切换过去运行的进程。<code>swtch</code>前的<code>p</code>是将要运行的进程，<code>swtch</code>返回后的<code>p</code>是刚刚运行完并让出CPU的同一个进程。<code>swtch</code>返回后控制权回到了调度器，所以此时可以通过<code>p-&gt;yield_reason</code>判断它刚才为什么让出CPU</p>
+<p>这样如果进程因为<code>time_slice</code>减到0被切走，就会打印时间片耗尽，如果没有被标记为<code>YIELD_TIMESLICE</code>，就说明是其他情况导致的让出</p>
+<img srcset="/images/previews/33793f1dd1e1ca5a996b9d788a647ac419e2733780b0ec567fd7d90499224d38_800.webp 401w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/62.png" data-original="https://th4uma.github.io/post/risc-v/62.png" style="width: 40%;" />
+<p>内核<code>main</code>中有一个叫做<code>scavenger</code>的内核线程，它会做出主动让出调度器的动作。运行它之后，输出中会更容易看到主动让出的提示，因为它会主动调用<code>yield()</code></p>
+<p>在<code>src/main.c</code>中，把这一行注释去掉</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -2996,14 +3002,14 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>重新编译运行，发现输出中不停出现<code>yield voluntarily</code>，说明这个线程会循环调用yield</p>
-<img src="63.png" style="width: 30%;" />
+<img srcset="/images/previews/3fd5ec526494d117fab713367550fa0baff405ce76b9cfa2197fe84ea50c9c90_800.webp 261w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/63.png" data-original="https://th4uma.github.io/post/risc-v/63.png" style="width: 30%;" />
 <h3 id="时钟中断-1">时钟中断
-</h3><p>时钟中断就是硬件定时器周期性打断 CPU，让内核重新获得控制权，从而实现进程切换和时间片消耗。如果没有时钟中断，一个进程只要不主动 <code>yield</code>，就可能一直占用 CPU</p>
+</h3><p>时钟中断就是硬件定时器周期性打断CPU，让内核重新获得控制权，从而实现进程切换和时间片消耗。如果没有时钟中断，一个进程只要不主动<code>yield</code>，就可能一直占用CPU</p>
 <h4 id="中断入口">中断入口
-</h4><p>中断和异常的入口在 <code>src/kernel/trap.c</code>，有两个入口函数：</p>
+</h4><p>中断和异常的入口在<code>src/kernel/trap.c</code>，有两个入口函数：</p>
 <ul>
-<li><code>usertrap()</code>：处理来自用户态的 trap</li>
-<li><code>kerneltrap()</code>：处理来自内核态的 trap</li>
+<li><code>usertrap()</code>：处理来自用户态的trap</li>
+<li><code>kerneltrap()</code>：处理来自内核态的trap</li>
 </ul>
 <p>这两个函数的判断逻辑如下：</p>
 <div class="highlight"><div class="chroma">
@@ -3025,9 +3031,9 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>最主要的一句是<code>handle_irq(scause) == -1</code>：</p>
-<p><code>scause</code> 是记录陷入原因的寄存器。最高位为 1 表示发生了中断，剩余部分保存中断编号。时钟中断进入这里后，会继续交给 <code>handle_irq()</code> 判断类型。返回 <code>-1</code> 表示中断没有被正常处理，跳转到 <code>kill</code></p>
+<p><code>scause</code>是记录陷入原因的寄存器。最高位为1表示发生了中断，剩余部分保存中断编号。时钟中断进入这里后，会继续交给<code>handle_irq()</code>判断类型。返回<code>-1</code>表示中断没有被正常处理，跳转到<code>kill</code></p>
 <h4 id="识别时钟中断">识别时钟中断
-</h4><p>在 <code>include/riscv.h</code> 中定义对应的宏：</p>
+</h4><p>在<code>include/riscv.h</code>中定义对应的宏：</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
@@ -3062,7 +3068,7 @@ unicode: "f6d2"
 </span></span></span><span class="line"><span class="cl"><span class="cp">    case INTR_TIMER:
 </span></span></span></code></pre></td></tr></table>
 </div>
-</div><p>时钟中断在 <code>scause</code> 中的值为 <code>INTERRUPT + 5</code></p>
+</div><p>时钟中断在<code>scause</code>中的值为<code>INTERRUPT + 5</code></p>
 <ul>
 <li>
 <p><code>INTERRUPT</code>： 表示最高位的中断标记</p>
@@ -3073,7 +3079,7 @@ unicode: "f6d2"
 </ul>
 <p>这一段表示原代码<code>when_clock</code>，在编译前会变成<code>case (INTERRUPT + 5)</code></p>
 <h4 id="中断处理">中断处理
-</h4><p><code>handle_irq()</code> 中已经写好了时钟中断的处理过程。这里只需要在 <code>include/riscv.h</code> 中实现<code>when_clock</code>，让它能在时钟中断时调用<code>yield()</code>：</p>
+</h4><p><code>handle_irq()</code>中已经写好了时钟中断的处理过程。这里只需要在<code>include/riscv.h</code>中实现<code>when_clock</code>，让它能在时钟中断时调用<code>yield()</code>：</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
@@ -3116,19 +3122,19 @@ unicode: "f6d2"
 </div>
 </div><h4 id="验证-3">验证
 </h4><p>重新编译运行，可以看到一直循环输出clock，说明时钟中断是周期性无限发生的</p>
-<img src="64.png" style="width: 20%;" />
+<img src="https://th4uma.github.io/post/risc-v/64.png" data-original="https://th4uma.github.io/post/risc-v/64.png" style="width: 20%;" />
 <h3 id="踩坑记录-3">踩坑记录
 </h3><blockquote>
-<p>编译时报错 <code>implicit declaration of function 'test_yield'</code></p>
+<p>编译时报错<code>implicit declaration of function 'test_yield'</code></p>
 </blockquote>
-<p><strong>原因</strong>：在 <code>user/src/init0.c</code> 的 <code>main()</code> 中调用了 <code>test_yield()</code>，但在调用前没有声明或定义这个函数</p>
-<p><strong>解决方法</strong>：将 <code>test_yield()</code> 函数在 <code>main()</code> 之前定义</p>
-<img src="48.png" style="width: 100%;" />
+<p><strong>原因</strong>：在<code>user/src/init0.c</code>的<code>main()</code>中调用了<code>test_yield()</code>，但在调用前没有声明或定义这个函数</p>
+<p><strong>解决方法</strong>：将<code>test_yield()</code>函数在<code>main()</code>之前定义</p>
+<img srcset="/images/previews/ce13ea2ce8a26525904f26a89eb0f7484840bcf7df6f20575512c6bb636e6efc_800.webp 800w, /images/previews/ce13ea2ce8a26525904f26a89eb0f7484840bcf7df6f20575512c6bb636e6efc_1600.webp 1068w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/48.png" data-original="https://th4uma.github.io/post/risc-v/48.png" style="width: 100%;" />
 <blockquote>
-<p>编译时报错 <code>TIME_SLICE_DEFAULT undeclared</code></p>
+<p>编译时报错<code>TIME_SLICE_DEFAULT undeclared</code></p>
 </blockquote>
-<p><strong>原因</strong>：在 <code>sched.c</code> 中使用了 <code>TIME_SLICE_DEFAULT</code>，但没有在任何地方定义它。编译器找不到 <code>TIME_SLICE_DEFAULT</code> 所以直接报错</p>
-<p><strong>解决方法</strong>：在 <code>include/kernel/proc.h</code> 中定义默认时间片数量。这个文件是公共头文件，<code>irq.c</code> 和 <code>sched.c</code>都包含了它，因此可以使用其中定义的宏</p>
+<p><strong>原因</strong>：在<code>sched.c</code>中使用了<code>TIME_SLICE_DEFAULT</code>，但没有在任何地方定义它。编译器找不到<code>TIME_SLICE_DEFAULT</code>所以直接报错</p>
+<p><strong>解决方法</strong>：在<code>include/kernel/proc.h</code>中定义默认时间片数量。这个文件是公共头文件，<code>irq.c</code>和<code>sched.c</code>都包含了它，因此可以使用其中定义的宏</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -3137,13 +3143,13 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">#define TIME_SLICE_DEFAULT 3
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="49.png" style="width: 100%;" />
+</div><img srcset="/images/previews/d9548060bc30e92405988aea77499cd4e68c92ceee47b4dd48d7decd35798557_800.webp 800w, /images/previews/d9548060bc30e92405988aea77499cd4e68c92ceee47b4dd48d7decd35798557_1600.webp 1047w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/49.png" data-original="https://th4uma.github.io/post/risc-v/49.png" style="width: 100%;" />
 <h2 id="文件系统">文件系统
 </h2><h3 id="磁盘块缓存">磁盘块缓存
 </h3><p>磁盘访问速度比内存慢很多，所以文件系统会在内存中维护一组块缓存，读取磁盘块时，先在缓存里查找。如果目标块已经存在，就直接返回缓存，否则再选择一个空闲缓存块回收，用它去缓存新的磁盘块</p>
-<p>这里使用 LRU 链表管理缓存块，LRU的淘汰特性是<strong>Least Recently Used</strong>，也就是<strong>最近最少使用</strong>。链表头表示最近使用过的缓存，链表尾表示最久没有使用的缓存。释放一个缓存块时，如果它已经没有外部引用，就把它移动到链表头。缓存未命中时，从链表尾部向前找 <code>refcnt == 0</code> 的块进行回收</p>
+<p>这里使用LRU链表管理缓存块，LRU的淘汰特性是<strong>Least Recently Used</strong>，也就是<strong>最近最少使用</strong>。链表头表示最近使用过的缓存，链表尾表示最久没有使用的缓存。释放一个缓存块时，如果它已经没有外部引用，就把它移动到链表头。缓存未命中时，从链表尾部向前找<code>refcnt == 0</code>的块进行回收</p>
 <h4 id="lru链表初始化">LRU链表初始化
-</h4><p>具体实现在 <code>src/fs/bio.c</code>的<code>bcache_init</code>函数中</p>
+</h4><p>具体实现在<code>src/fs/bio.c</code>的<code>bcache_init</code>函数中</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
@@ -3180,7 +3186,7 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>这段就是初始化一个缓存池。<code>bcache.buf</code> 是包含 <code>NBUF</code> 个缓存对象的数组，LRU 链表负责排列这些缓存的使用顺序。初始化结束后，所有缓存都处于可使用状态，此时没有缓存真正读入磁盘数据，LRU 顺序也没有实际意义，后续使用和释放缓存时才会调整顺序</p>
+</div><p>这段就是初始化一个缓存池。<code>bcache.buf</code>是包含<code>NBUF</code>个缓存对象的数组，LRU链表负责排列这些缓存的使用顺序。初始化结束后，所有缓存都处于可使用状态，此时没有缓存真正读入磁盘数据，LRU顺序也没有实际意义，后续使用和释放缓存时才会调整顺序</p>
 <h4 id="lru缓存获取">LRU缓存获取
 </h4><p>在<code>src/fs/bio.c</code>中写入<code>bget</code>。传入磁盘设备号与想读取的磁盘块号，实现命中与回收逻辑。一个磁盘块由设备号和块号共同确定，所以两个值都相同才表示命中</p>
 <div class="highlight"><div class="chroma">
@@ -3281,14 +3287,14 @@ unicode: "f6d2"
 <p>锁分为全局锁与睡眠锁：</p>
 <ul>
 <li>
-<p><code>bcache.lock</code> 是全局锁，负责保护缓存链表和引用计数。只在查找缓存和修改 <code>refcnt</code> 时使用，防止多个进程同时修改链表。找到目标缓存并增加 <code>refcnt</code> 后，就可以释放它，让其他进程继续访问缓存链表</p>
+<p><code>bcache.lock</code>是全局锁，负责保护缓存链表和引用计数。只在查找缓存和修改<code>refcnt</code>时使用，防止多个进程同时修改链表。找到目标缓存并增加<code>refcnt</code>后，就可以释放它，让其他进程继续访问缓存链表</p>
 </li>
 <li>
-<p><code>b-&gt;lock</code> 是当前缓存自己的锁，用来保护当前缓存块中的具体内容 <code>b-&gt;data</code>，保证同一时间只有一个调用者修改它。获取睡眠锁可能需要等待，所以必须先释放全局锁，避免等待期间锁住整个缓存系统</p>
+<p><code>b-&gt;lock</code>是当前缓存自己的锁，用来保护当前缓存块中的具体内容<code>b-&gt;data</code>，保证同一时间只有一个调用者修改它。获取睡眠锁可能需要等待，所以必须先释放全局锁，避免等待期间锁住整个缓存系统</p>
 </li>
 </ul>
 <h4 id="lru缓存释放">LRU缓存释放
-</h4><p>当上层访问完块缓存后，用 <code>brelse</code>来释放这个块缓存。函数会先同步这个块缓存与磁盘的内容，然后归还块缓存的引用，当引用为0时，块缓存就成为了可被淘汰的状态</p>
+</h4><p>当上层访问完块缓存后，用<code>brelse</code>来释放这个块缓存。函数会先同步这个块缓存与磁盘的内容，然后归还块缓存的引用，当引用为0时，块缓存就成为了可被淘汰的状态</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
@@ -3343,7 +3349,7 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>当 <code>refcnt</code> 减到 0 时，说明这个缓存块当前已经没有外部引用。它刚刚被使用完，所以属于最近使用过的块，需要从原来的位置删除，再移动到 LRU 链表头部。这样链表尾部就会逐渐保留最久没有被使用的缓存块。之后缓存未命中时，从尾部反向遍历，就能优先回收最近最少使用的块</p>
+</div><p>当<code>refcnt</code>减到0时，说明这个缓存块当前已经没有外部引用。它刚刚被使用完，所以属于最近使用过的块，需要从原来的位置删除，再移动到LRU链表头部。这样链表尾部就会逐渐保留最久没有被使用的缓存块。之后缓存未命中时，从尾部反向遍历，就能优先回收最近最少使用的块</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -3357,16 +3363,16 @@ unicode: "f6d2"
 </div><blockquote>
 <p>思考：缓存未命中时，回收最尾部当前未被引用的块，那么替换后新的缓存块就在链表最尾部。假如连续两次发生未命中，第二次未命中时，就会替换第一次未命中替换来的缓存块，可它并不是最久未使用的块</p>
 <p>原因：发生替换就说明这个新缓存块要被使用了。使用完成后，<code>brelse</code>会把它移动到链表头，而不是我最开始理解的保留在链表尾部。因此刚替换的缓存不会立即再次被回收。我忽略了使用的过程</p>
-<p>替换的具体流程：更新块信息、 <code>refcnt=1</code> 、<code>bread</code> 从磁盘读入数据、<strong>使用缓存</strong>、 <code>refcnt=0</code>、移到头部</p>
+<p>替换的具体流程：更新块信息、 <code>refcnt=1</code> 、<code>bread</code>从磁盘读入数据、<strong>使用缓存</strong>、 <code>refcnt=0</code>、移到头部</p>
 </blockquote>
 <h4 id="验证-4">验证
 </h4><p>系统启动和读取文件时会触发块缓存的读写，这里能看到缓存块的命中与移动，说明实现成功</p>
-<img src="56.png" style="width: 50%;" />
+<img srcset="/images/previews/ccb78cacac2d662fcf58c51e19d86b76328335c2a6fdcc2d927363e54bdf5086_800.webp 422w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/56.png" data-original="https://th4uma.github.io/post/risc-v/56.png" style="width: 50%;" />
 <h3 id="fat32簇链">FAT32簇链
-</h3><p>FAT32 是一种显式链式分配文件系统。它会把分区空间划分为多个簇。一个簇由多个扇区组成，是 FAT32 分配存储空间的基本单位。文件内容不一定连续存放在磁盘上，而是按簇存储，一个文件可能占用多个簇</p>
-<p>簇之间的连接关系保存在 FAT 表中。每个簇在 FAT 表中都有一个对应表项，表项里保存的是下一个簇号。只要从文件起始簇开始，不断读取 FAT 表中的后继簇号，就可以沿着簇链找到整个文件的数据</p>
+</h3><p>FAT32是一种显式链式分配文件系统。它会把分区空间划分为多个簇。一个簇由多个扇区组成，是FAT32分配存储空间的基本单位。文件内容不一定连续存放在磁盘上，而是按簇存储，一个文件可能占用多个簇</p>
+<p>簇之间的连接关系保存在FAT表中。每个簇在FAT表中都有一个对应表项，表项里保存的是下一个簇号。只要从文件起始簇开始，不断读取FAT表中的后继簇号，就可以沿着簇链找到整个文件的数据</p>
 <h4 id="函数实现-1">函数实现
-</h4><p>在 <code>src/fs/fat32.c</code>中实现<code>fat_next_cluster</code>，它的作用是给定当前簇号 <code>cclus</code>，返回它在 FAT 表中记录的下一个簇号</p>
+</h4><p>在<code>src/fs/fat32.c</code>中实现<code>fat_next_cluster</code>，它的作用是给定当前簇号<code>cclus</code>，返回它在FAT表中记录的下一个簇号</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
@@ -3407,7 +3413,7 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>FAT 表很大，被分开放在多个扇区中。<code>clus2fatsec(fat, cclus)</code> 用来找到记录当前簇号的那部分 FAT 表所属的扇区。<code>bread</code> 把这个扇区读入内存，<code>buf</code> 指向读出的内容</p>
+</div><p>FAT表很大，被分开放在多个扇区中。<code>clus2fatsec(fat, cclus)</code>用来找到记录当前簇号的那部分FAT表所属的扇区。<code>bread</code>把这个扇区读入内存，<code>buf</code>指向读出的内容</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -3416,7 +3422,7 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="kt">blk_buf_t</span> <span class="o">*</span><span class="n">buf</span> <span class="o">=</span> <span class="nf">bread</span><span class="p">(</span><span class="n">fat</span><span class="o">-&gt;</span><span class="n">dev</span><span class="p">,</span> <span class="nf">clus2fatsec</span><span class="p">(</span><span class="n">fat</span><span class="p">,</span> <span class="n">cclus</span><span class="p">));</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><code>buf-&gt;data</code> 指向刚刚读入内存的整个 FAT 扇区开头，<code>clus2offset(fat, cclus)</code>计算出FAT表项位于该扇区的第几个字节。FAT32 中每个表项占 4 字节，所以找到偏移后，把这个位置的数据按 <code>uint32_t</code> 读取出来，就得到了下一个簇号</p>
+</div><p><code>buf-&gt;data</code>指向刚刚读入内存的整个FAT扇区开头，<code>clus2offset(fat, cclus)</code>计算出FAT表项位于该扇区的第几个字节。FAT32中每个表项占4字节，所以找到偏移后，把这个位置的数据按<code>uint32_t</code>读取出来，就得到了下一个簇号</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -3425,12 +3431,12 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-c" data-lang="c"><span class="line"><span class="cl"><span class="n">answer</span> <span class="o">=</span> <span class="o">*</span><span class="p">(</span><span class="kt">uint32_t</span> <span class="o">*</span><span class="p">)(</span><span class="n">buf</span><span class="o">-&gt;</span><span class="n">data</span> <span class="o">+</span> <span class="nf">clus2offset</span><span class="p">(</span><span class="n">fat</span><span class="p">,</span> <span class="n">cclus</span><span class="p">));</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>FAT32 的表项虽然占 32 位，但簇号只使用低 28 位。因此通过<code>answer &amp;= 0x0FFFFFFF;</code>，把高 4 位清除</p>
+</div><p>FAT32的表项虽然占32位，但簇号只使用低28位。因此通过<code>answer &amp;= 0x0FFFFFFF;</code>，把高4位清除</p>
 <h4 id="验证-5">验证
-</h4><p>重新编译运行后，可以看到系统在读取文件时不断打印当前簇号和后继簇号，后面启动 shell 时也能看到类似输出。这说明系统在加载用户程序时已经正常使用了簇链追踪功能</p>
-<img src="55.png" style="width: 50%;" />
+</h4><p>重新编译运行后，可以看到系统在读取文件时不断打印当前簇号和后继簇号，后面启动shell时也能看到类似输出。这说明系统在加载用户程序时已经正常使用了簇链追踪功能</p>
+<img srcset="/images/previews/47d6a153a8984bb571928a2ca944d86f384b5ccbb16bfead7736d3f2fca5a326_800.webp 449w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/55.png" data-original="https://th4uma.github.io/post/risc-v/55.png" style="width: 50%;" />
 <h3 id="fat32下的文件检索">FAT32下的文件检索
-</h3><p>平时打开文件时，会传入一个文件名，比如 <code>test.txt</code>。文件系统会根据这个名字在目录中找到对应的目录项，之后再读取内容。FAT32 的目录项比较特殊，会涉及短文件名和长文件名，这里的框架已经把这些细节封装到函数里，所以只需要处理文件查找的逻辑即可</p>
+</h3><p>平时打开文件时，会传入一个文件名，比如<code>test.txt</code>。文件系统会根据这个名字在目录中找到对应的目录项，之后再读取内容。FAT32的目录项比较特殊，会涉及短文件名和长文件名，这里的框架已经把这些细节封装到函数里，所以只需要处理文件查找的逻辑即可</p>
 <p>具体方法是遍历当前目录中的每一个逻辑目录项，拿到它的文件名，然后和目标文件名比较。如果名字相同，就把这个目录项保存下来，同时记录它在目录中的偏移位置</p>
 <h4 id="逻辑">逻辑
 </h4><p>首先在<code>src/fs/fat32.c</code>中查看入口函数，作用是在指定目录簇下寻找名为<code>name</code>的目录项</p>
@@ -3448,15 +3454,15 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl"><span class="p">}</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>这个函数需要输出两份信息，同时还要用返回值表示成功或失败。C 函数只能直接返回一个值，所以这里采用指针输出</p>
+</div><p>这个函数需要输出两份信息，同时还要用返回值表示成功或失败。C函数只能直接返回一个值，所以这里采用指针输出</p>
 <ul>
-<li><code>fat</code>： FAT32 文件系统对象，里面保存簇大小和 FAT 表位置等</li>
+<li><code>fat</code>： FAT32文件系统对象，里面保存簇大小和FAT表位置等</li>
 <li><code>dir_clus</code>：要遍历的目录簇起始簇号</li>
 <li><code>cname</code>：需要查找的目标文件名</li>
 <li><code>ret</code>：目录项的输出地址</li>
 <li><code>offset</code>：目录项位置的输出地址</li>
 </ul>
-<p><code>fat_travs_logical_dir</code> 负责遍历目录，同时屏蔽 FAT32 长短目录项的细节。它每遍历到一个逻辑目录项，就会调用一次 <code>lookup_handler</code>，所以需要在 <code>lookup_handler</code> 中判断当前文件名是不是目标</p>
+<p><code>fat_travs_logical_dir</code>负责遍历目录，同时屏蔽FAT32长短目录项的细节。它每遍历到一个逻辑目录项，就会调用一次<code>lookup_handler</code>，所以需要在<code>lookup_handler</code>中判断当前文件名是不是目标</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -3478,13 +3484,13 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><ul>
-<li><code>fat</code> ：FAT32 文件系统对象</li>
+<li><code>fat</code> ：FAT32文件系统对象</li>
 <li><code>dir_clus</code> ：要遍历目录的起始簇号</li>
 <li><code>dir_offset</code> ：遍历开始的位置</li>
 <li><code>handler</code> ：判断每个目录项的函数</li>
-<li><code>state</code> ：传递给 <code>handler</code> 的状态信息</li>
+<li><code>state</code> ：传递给<code>handler</code>的状态信息</li>
 </ul>
-<p><code>DEFINE_LOOKUP_HELPER</code> 负责创建一个结构体，用来保存<code>handler</code>所需的状态信息</p>
+<p><code>DEFINE_LOOKUP_HELPER</code>负责创建一个结构体，用来保存<code>handler</code>所需的状态信息</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -3510,7 +3516,7 @@ unicode: "f6d2"
 </ul>
 <p>后两个参数是用于输出的，也就是在<code>handler</code>中匹配到了对应的目录项后，需要将相关信息赋值给这些字段中指针所指向的位置</p>
 <h4 id="函数实现-2">函数实现
-</h4><p>接下来，<code>fat_dirlookup</code>会将<code>helper</code>状态信息与<code>lookup_handler</code>等信息传递给<code>fat_travs_logical_dir</code>用于遍历。在 <code>src/fs/fat32.c</code>中，写入<code>lookup_handler</code>的逻辑</p>
+</h4><p>接下来，<code>fat_dirlookup</code>会将<code>helper</code>状态信息与<code>lookup_handler</code>等信息传递给<code>fat_travs_logical_dir</code>用于遍历。在<code>src/fs/fat32.c</code>中，写入<code>lookup_handler</code>的逻辑</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
@@ -3568,31 +3574,31 @@ unicode: "f6d2"
 <li><code>name</code> ：当前遍历到的文件名</li>
 <li><code>helper-&gt;name</code> ：目标文件名</li>
 </ul>
-<p>比较长度用了 <code>strlen(helper-&gt;name) + 1</code>，是为了把字符串结尾的 <code>\0</code> 也比较进去。如果只比较目标文件名长度，可能会出现前缀误判。比如目标是 <code>abc</code>，当前文件名是 <code>abcd</code>，前三个字符相同，但这两个文件名并不一样。把 <code>\0</code> 一起比较后，<code>abc</code> 的第四个字符是字符串结束符，<code>abcd</code> 的第四个字符是 <code>d</code>，就不会被误判成同一个文件</p>
+<p>比较长度用了<code>strlen(helper-&gt;name) + 1</code>，是为了把字符串结尾的<code>\0</code>也比较进去。如果只比较目标文件名长度，可能会出现前缀误判。比如目标是<code>abc</code>，当前文件名是<code>abcd</code>，前三个字符相同，但这两个文件名并不一样。把<code>\0</code>一起比较后，<code>abc</code>的第四个字符是字符串结束符，<code>abcd</code>的第四个字符是<code>d</code>，就不会被误判成同一个文件</p>
 <h4 id="验证-6">验证
-</h4><p>重新编译运行，可以看到，<code>lookup_handler</code> 会从目录开头逐项比较当前文件名和目标文件名。找到 <code>sh</code> 后返回 <code>FR_OK</code>。最后系统正常进入 shell</p>
-<img src="54.png" style="width: 70%;" />
+</h4><p>重新编译运行，可以看到，<code>lookup_handler</code>会从目录开头逐项比较当前文件名和目标文件名。找到<code>sh</code>后返回<code>FR_OK</code>。最后系统正常进入shell</p>
+<img srcset="/images/previews/6da538cbd0abb5052f1b73b76f5c1146d6ea3c2297315e7368f6648a89771fc2_800.webp 569w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/54.png" data-original="https://th4uma.github.io/post/risc-v/54.png" style="width: 70%;" />
 <h2 id="进程间通信">进程间通信
 </h2><h3 id="管道通信">管道通信
-</h3><p>普通进程之间的地址空间是隔离的，一个进程不能直接访问另一个进程的变量。而管道就是内核提供的一块缓冲区，用来让两个进程之间传递数据。管道是单向传输，有读端和写端，进程可以通过 <code>write</code> 往写端写入数据，通过 <code>read</code> 从读端读取数据</p>
+</h3><p>普通进程之间的地址空间是隔离的，一个进程不能直接访问另一个进程的变量。而管道就是内核提供的一块缓冲区，用来让两个进程之间传递数据。管道是单向传输，有读端和写端，进程可以通过<code>write</code>往写端写入数据，通过<code>read</code>从读端读取数据</p>
 <p>这里要做的是父进程从输入读取一个字符串，通过管道发给子进程。子进程把字符串转成全小写后，再通过另一个管道传回父进程，最后父进程进行输出</p>
 <h4 id="原理-2">原理
 </h4><p>首先在<code>src/fs/pipe.c</code>中查看创建管道的函数<code>pipe</code>的实现</p>
 <ul>
-<li><code>pipealloc</code>：创建管道，分配读写端。用户态中的 <code>fd[0]</code> 对应读端，<code>fd[1]</code> 对应写端</li>
-<li><code>piperead</code>：从管道读取数据。管道有数据时直接读，管道为空但写端还开着时阻塞等待，管道为空且写端关闭时返回 0</li>
+<li><code>pipealloc</code>：创建管道，分配读写端。用户态中的<code>fd[0]</code>对应读端，<code>fd[1]</code>对应写端</li>
+<li><code>piperead</code>：从管道读取数据。管道有数据时直接读，管道为空但写端还开着时阻塞等待，管道为空且写端关闭时返回0</li>
 <li><code>pipewrite</code>：向管道写入数据。缓冲区没满时正常写入，缓冲区满但读端还在时阻塞等待，读端关闭后继续写入会返回错误</li>
 <li><code>pipeclose</code>：关闭管道的一端。关闭写端会唤醒等待读取的进程，关闭读端会唤醒等待写入的进程。读端和写端都关闭后，管道占用的内存会被释放</li>
-<li><code>__pipe_empty</code>：判断管道是否为空，条件是 <code>nread == nwrite</code></li>
-<li><code>__pipe_full</code>：判断管道是否已满，条件是 <code>nwrite == nread + PIPESIZE</code></li>
-<li><code>pipe_empty</code> 和 <code>pipe_full</code>：带加锁保护的空满管道判断函数，避免并发访问时状态不一致</li>
+<li><code>__pipe_empty</code>：判断管道是否为空，条件是<code>nread == nwrite</code></li>
+<li><code>__pipe_full</code>：判断管道是否已满，条件是<code>nwrite == nread + PIPESIZE</code></li>
+<li><code>pipe_empty</code>和<code>pipe_full</code>：带加锁保护的空满管道判断函数，避免并发访问时状态不一致</li>
 </ul>
-<p>管道内部可以理解成一个环形缓冲区。<code>nread</code> 记录已经读出的字节数，<code>nwrite</code> 记录已经写入的字节数，实际访问数组时通过 <code>% PIPESIZE</code> 回到对应位置</p>
+<p>管道内部可以理解成一个环形缓冲区。<code>nread</code>记录已经读出的字节数，<code>nwrite</code>记录已经写入的字节数，实际访问数组时通过<code>% PIPESIZE</code>回到对应位置</p>
 <h4 id="函数实现-3">函数实现
 </h4><blockquote>
 <p>管道是单向的，为了实现双向通信，这里创建了两个管道。管道的输入与输出句柄都会返回给当前的进程，为了让另一个进程可以访问，这里使用了<code>fork()</code></p>
 </blockquote>
-<p>在 <code>user/src</code> 下新建 <code>pipe_test.c</code></p>
+<p>在<code>user/src</code>下新建<code>pipe_test.c</code></p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
@@ -3732,11 +3738,11 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>输入一串16个字母的序列<code>ABCDefghIJKLmnop</code>，如果传输成功，可以看到下面的输出</p>
-<img src="52.png" style="width: 60%;" />
+<img srcset="/images/previews/96a4117ef6a6f82958b221e85019da25dd9043fbc58483c4e880e166428110ed_800.webp 439w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/risc-v/52.png" data-original="https://th4uma.github.io/post/risc-v/52.png" style="width: 60%;" />
 <p>这里的转换结果是由子进程通过管道传回父进程的。父进程只负责读取输入、发送接收数据、打印结果</p>
 <blockquote>
-<p>shell 里的 <code>|</code> 也是用管道实现的。比如<code>ls | grep test</code>，这个命令的意思是<code>ls</code> 列出当前目录下的文件和目录，然后把输出结果交给 <code>grep test</code> 继续处理，<code>grep test</code> 从这些内容中筛选出包含 <code>test</code> 的行</p>
-<p>shell 会先创建一个管道，再创建两个子进程。一个子进程执行 <code>ls</code>，另一个子进程执行 <code>grep test</code>。通过 <code>dup</code> 把 <code>ls</code> 的输出改到管道写端，把 <code>grep</code> 的输入改到管道读端。这样 <code>ls</code> 输出的内容通过管道传给<code>grep</code> ，就实现了前一个程序的输出作为后一个程序的输入</p>
+<p>shell里的<code>|</code>也是用管道实现的。比如<code>ls | grep test</code>，这个命令的意思是<code>ls</code>列出当前目录下的文件和目录，然后把输出结果交给<code>grep test</code>继续处理，<code>grep test</code>从这些内容中筛选出包含<code>test</code>的行</p>
+<p>shell会先创建一个管道，再创建两个子进程。一个子进程执行<code>ls</code>，另一个子进程执行<code>grep test</code>。通过<code>dup</code>把<code>ls</code>的输出改到管道写端，把<code>grep</code>的输入改到管道读端。这样<code>ls</code>输出的内容通过管道传给<code>grep</code> ，就实现了前一个程序的输出作为后一个程序的输入</p>
 </blockquote>
 <h2 id="知识结构">知识结构
 </h2><h3 id="名词解释">名词解释
@@ -3758,7 +3764,7 @@ unicode: "f6d2"
 <li><code>阻塞态</code>：进程正在等待某个事件，暂时无法继续运行</li>
 <li><code>互斥</code>：同一时间只允许一个执行任务访问共享数据，防止内容被同时修改</li>
 <li><code>调度队列</code>：保存等待运行的进程，调度器会从中选择下一个进程</li>
-<li><code>调度</code>：内核决定接下来让哪个进程使用 CPU。虽然CPU一个核心同一时刻只能运行一个进程，但由于切换的足够快，从而看起来是同时运行</li>
+<li><code>调度</code>：内核决定接下来让哪个进程使用CPU。虽然CPU一个核心同一时刻只能运行一个进程，但由于切换的足够快，从而看起来是同时运行</li>
 <li><code>调度器</code>：内核中负责选择下一个运行进程的代码</li>
 <li><code>时间片</code>：一个进程每次可以连续使用CPU的时间，时间片用完后会重新进行调度</li>
 <li><code>yield</code>：进程主动让出CPU，让调度器选择其他进程运行</li>
@@ -3823,10 +3829,10 @@ unicode: "f6d2"
 <h4 id="程序构建">程序构建
 </h4><ul>
 <li><code>字段</code>：结构体中用来保存某一项数据的成员</li>
-<li><code>uint64_t</code>：64位无符号整数，在 64 位系统里，经常用来存地址、寄存器值、指针内存数据，因为 64 位地址本身就是一个 64 位数字
+<li><code>uint64_t</code>：64位无符号整数，在64位系统里，经常用来存地址、寄存器值、指针内存数据，因为64位地址本身就是一个64位数字
 <ul>
 <li><code>uint</code> = unsigned int</li>
-<li><code>64</code> = 64 位</li>
+<li><code>64</code> = 64位</li>
 <li><code>_t</code> = type</li>
 </ul>
 </li>
@@ -3869,10 +3875,10 @@ unicode: "f6d2"
 <p><code>内核线程创建流程</code>：调用内核线程创建函数 &gt; 分配PCB和内核栈 &gt; 设置入口函数 &gt; 设置为就绪态 &gt; 加入调度队列 &gt; 等待调度器运行</p>
 </li>
 <li>
-<p><code>系统调用流程</code>：用户程序调用 syscall &gt; 参数与 syscall 编号写入寄存器 &gt; trap &gt; CPU 陷入内核态 &gt; 保存上下文到 trapframe &gt; 内核根据 syscall 编号找到对应处理函数 &gt; 解析参数并执行系统调用 &gt; 返回值写入寄存器 &gt; 恢复上下文 &gt; 返回用户态继续执行</p>
+<p><code>系统调用流程</code>：用户程序调用syscall &gt; 参数与syscall编号写入寄存器 &gt; trap &gt; CPU陷入内核态 &gt; 保存上下文到trapframe &gt; 内核根据syscall编号找到对应处理函数 &gt; 解析参数并执行系统调用 &gt; 返回值写入寄存器 &gt; 恢复上下文 &gt; 返回用户态继续执行</p>
 </li>
 <li>
-<p><code>程序加载流程</code>：调用 exec &gt; 读取 ELF &gt; 遍历 Program Header &gt; 找到 PT_LOAD 段 &gt; mmap_map 创建 VMA &gt; loadseg 加载段内容 &gt; 设置入口地址 &gt; 进入新程序执行</p>
+<p><code>程序加载流程</code>：调用exec &gt; 读取ELF &gt; 遍历Program Header &gt; 找到PT_LOAD段 &gt; mmap_map创建VMA &gt; loadseg加载段内容 &gt; 设置入口地址 &gt; 进入新程序执行</p>
 </li>
 <li>
 <p><code>FAT32 路径查找流程</code>：从根目录或当前目录开始 &gt; 取出一段文件名 &gt; 遍历目录项 &gt; 比较文件名 &gt; 找到后进入下一级目录 &gt; 重复直到找到目标文件</p>
@@ -3904,77 +3910,99 @@ unicode: "f6d2"
 <li><code>用户程序</code>：
 <ul>
 <li>常见位置：<code>user/src</code></li>
-<li>常见方法：编写用户程序 &gt; 构建生成 ELF &gt; 在 <code>init0</code> 或 shell 中运行 &gt; 需要内核功能时通过系统调用进入内核</li>
+<li>常见方法：编写用户程序 &gt; 构建生成ELF &gt; 在<code>init0</code>或shell中运行 &gt; 需要内核功能时通过系统调用进入内核</li>
 </ul>
 </li>
 <li><code>系统调用</code>：
 <ul>
-<li>常见位置：<code>entry/syscall.tbl</code>、<code>src/kernel/syscall.c</code>、具体的 <code>src/sys_xxx.c</code>、<code>src/Makefile</code></li>
-<li>常见方法：分配 syscall number &gt; 在 <code>syscall.tbl</code> 注册 &gt; 实现 <code>sys_xxx</code> &gt; 加入内核构建 &gt; 用户态准备参数并执行 <code>ecall</code> &gt; 内核根据调用号找到对应函数</li>
+<li>常见位置：<code>entry/syscall.tbl</code>、<code>src/kernel/syscall.c</code>、具体的<code>src/sys_xxx.c</code>、<code>src/Makefile</code></li>
+<li>常见方法：分配syscall number &gt; 在<code>syscall.tbl</code>注册 &gt; 实现<code>sys_xxx</code> &gt; 加入内核构建 &gt; 用户态准备参数并执行<code>ecall</code> &gt; 内核根据调用号找到对应函数</li>
 </ul>
 </li>
 <li><code>进程</code>：
 <ul>
 <li>常见位置：<code>include/kernel/proc.h</code>、<code>src/kernel/proc.c</code>、<code>src/kernel/clone.c</code></li>
-<li>常见方法：PCB 保存进程状态 &gt; 创建进程时初始化或继承字段 &gt; 调度器根据状态选择进程 &gt; 进程退出后回收相关资源</li>
+<li>常见方法：PCB保存进程状态 &gt; 创建进程时初始化或继承字段 &gt; 调度器根据状态选择进程 &gt; 进程退出后回收相关资源</li>
 </ul>
 </li>
 <li><code>内核线程</code>：
 <ul>
 <li>常见位置：<code>src/mythread.c</code>、<code>src/main.c</code></li>
-<li>常见方法：编写内核线程执行函数 &gt; 使用 <code>kthread_create</code> 创建线程 &gt; 设置为可调度状态 &gt; 调度器选中后在内核态执行</li>
+<li>常见方法：编写内核线程执行函数 &gt; 使用<code>kthread_create</code>创建线程 &gt; 设置为可调度状态 &gt; 调度器选中后在内核态执行</li>
 </ul>
 </li>
 <li><code>进程调度</code>：
 <ul>
 <li>常见位置：<code>src/kernel/sched.c</code>、<code>src/kernel/irq.c</code>、<code>include/kernel/proc.h</code></li>
-<li>常见方法：PCB 保存调度状态 &gt; 时钟中断更新剩余时间片 &gt; 时间片耗尽或进程主动 <code>yield</code> &gt; 回到调度器 &gt; 选择新的可运行进程并切换上下文</li>
+<li>常见方法：PCB保存调度状态 &gt; 时钟中断更新剩余时间片 &gt; 时间片耗尽或进程主动<code>yield</code> &gt; 回到调度器 &gt; 选择新的可运行进程并切换上下文</li>
 </ul>
 </li>
 <li><code>异常与中断</code>：
 <ul>
 <li>常见位置：<code>src/kernel/trap.c</code>、<code>src/kernel/irq.c</code>、<code>src/kernel/pagefault.c</code>、<code>include/riscv.h</code></li>
-<li>常见方法：CPU 发生 trap &gt; 读取 <code>scause</code> 判断原因 &gt; 中断交给 <code>handle_irq</code> &gt; page fault 交给 <code>handle_pagefault</code> &gt; 处理完成后恢复上下文继续执行</li>
+<li>常见方法：CPU发生trap &gt; 读取<code>scause</code>判断原因 &gt; 中断交给<code>handle_irq</code> &gt; page fault交给<code>handle_pagefault</code> &gt; 处理完成后恢复上下文继续执行</li>
 </ul>
 </li>
 <li><code>虚拟内存</code>：
 <ul>
 <li>常见位置：<code>include/mm/mmap.h</code>、<code>mm/mmap.c</code>、<code>mm/vm.h</code></li>
-<li>常见方法：VMA 描述虚拟内存区域 &gt; 链表管理一个进程的多个 VMA &gt; 建立虚拟地址到物理内存的映射 &gt; 使用 <code>copy_from_user</code> 和 <code>copy_to_user</code> 在用户空间与内核空间传递数据</li>
+<li>常见方法：VMA描述虚拟内存区域 &gt; 链表管理一个进程的多个VMA &gt; 建立虚拟地址到物理内存的映射 &gt; 使用<code>copy_from_user</code>和<code>copy_to_user</code>在用户空间与内核空间传递数据</li>
 </ul>
 </li>
 <li><code>程序加载</code>：
 <ul>
 <li>常见位置：<code>src/kernel/exec.c</code>、<code>include/elf.h</code>、<code>mm/mmap.c</code></li>
-<li>常见方法：<code>exec</code> 读取 ELF Header &gt; 遍历 Program Header &gt; 找到 <code>PT_LOAD</code> &gt; 根据 <code>vaddr</code> 和 <code>memsz</code> 创建 VMA &gt; 根据 <code>off</code> 和 <code>filesz</code> 读取段内容 &gt; 设置程序入口和用户栈 &gt; 进入新程序执行</li>
+<li>常见方法：<code>exec</code>读取ELF Header &gt; 遍历Program Header &gt; 找到<code>PT_LOAD</code> &gt; 根据<code>vaddr</code>和<code>memsz</code>创建VMA &gt; 根据<code>off</code>和<code>filesz</code>读取段内容 &gt; 设置程序入口和用户栈 &gt; 进入新程序执行</li>
 </ul>
 </li>
 <li><code>磁盘块缓存</code>：
 <ul>
 <li>常见位置：<code>src/fs/bio.c</code></li>
-<li>常见方法：<code>bget</code> 查找缓存 &gt; 命中时增加 <code>refcnt</code> &gt; 未命中时回收 LRU 尾部缓存 &gt; <code>bread</code> 读取数据 &gt; 使用完成后 <code>brelse</code> 归还缓存并更新 LRU</li>
+<li>常见方法：<code>bget</code>查找缓存 &gt; 命中时增加<code>refcnt</code> &gt; 未命中时回收LRU尾部缓存 &gt; <code>bread</code>读取数据 &gt; 使用完成后<code>brelse</code>归还缓存并更新LRU</li>
 </ul>
 </li>
 <li><code>FAT32 文件系统</code>：
 <ul>
 <li>常见位置：<code>src/fs/fat32.c</code>、<code>src/fs/bio.c</code></li>
-<li>常见方法：根据簇号定位 FAT 表项 &gt; 得到下一簇组成簇链 &gt; 遍历目录中的逻辑目录项 &gt; 比较文件名找到目标 &gt; 沿簇链读取文件内容</li>
+<li>常见方法：根据簇号定位FAT表项 &gt; 得到下一簇组成簇链 &gt; 遍历目录中的逻辑目录项 &gt; 比较文件名找到目标 &gt; 沿簇链读取文件内容</li>
 </ul>
 </li>
 <li><code>管道</code>：
 <ul>
 <li>常见位置：<code>src/fs/pipe.c</code></li>
-<li>常见方法：创建管道和读写端 &gt; <code>write</code> 写入数据 &gt; <code>read</code> 读取数据 &gt; 空或满时根据另一端状态决定阻塞或返回 &gt; 两端关闭后释放管道</li>
+<li>常见方法：创建管道和读写端 &gt; <code>write</code>写入数据 &gt; <code>read</code>读取数据 &gt; 空或满时根据另一端状态决定阻塞或返回 &gt; 两端关闭后释放管道</li>
 </ul>
 </li>
 <li><code>调试工具</code>：
 <ul>
 <li>常见工具：<code>kprintf</code>、GDB、<code>objdump</code>、<code>readelf</code>、<code>addr2line</code></li>
-<li>常见方法：<code>kprintf</code> 打印状态 &gt; GDB 查看寄存器和调用栈 &gt; <code>objdump</code> 反汇编 &gt; <code>readelf</code> 查看 ELF &gt; <code>addr2line</code> 根据地址定位源码</li>
+<li>常见方法：<code>kprintf</code>打印状态 &gt; GDB查看寄存器和调用栈 &gt; <code>objdump</code>反汇编 &gt; <code>readelf</code>查看ELF &gt; <code>addr2line</code>根据地址定位源码</li>
 </ul>
 </li>
 </ul>
 
+    <script>
+    
+    {
+        const content = document.currentScript.parentElement;
+        content.addEventListener('click', event => {
+            if (event.target.closest('img[data-original]')) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+            }
+        }, true);
+        content.addEventListener('dblclick', event => {
+            const image = event.target.closest('img[data-original]');
+            if (!image) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            const sources = image.closest('picture')?.querySelectorAll('source[data-original]') || [];
+            const source = Array.from(sources).find(source => source.srcset.split(',').some(candidate =>
+                new URL(candidate.trim().split(/\s+/)[0], document.baseURI).href === image.currentSrc));
+            window.open(source?.dataset.original || image.dataset.original, '_blank', 'noopener');
+        }, true);
+    }
+    </script>
 </section>
 
 
@@ -4265,7 +4293,7 @@ unicode: "f6d2"
       共发表文章 
       <span class="number-highlight">35</span> 
       篇 ，总计 
-      <span class="number-highlight">172.77</span> 
+      <span class="number-highlight">178.52</span> 
       k 字
   </div>
   <div>
@@ -4428,17 +4456,8 @@ if (busuanziValue) {
     }
   </script>
 
-<script>
-    (function () {
-        const customFont = document.createElement('link');
-        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
 
-        customFont.type = "text/css";
-        customFont.rel = "stylesheet";
 
-        document.head.appendChild(customFont);
-    }());
-</script>
 <div id="particles-js" aria-hidden="true"></div>
 <div id="jsi-flying-fish-container"></div>
 
@@ -4474,9 +4493,9 @@ if (busuanziValue) {
 </style>
 
 
-<script src="/js/renderer.js?v=1795796717"></script>
+<script src="/js/renderer.js?v=1795943585"></script>
 
-<script defer src="/js/codex-bg-motion.js?v=1795796717"></script>
+<script defer src="/js/codex-bg-motion.js?v=1795943585"></script>
 
 
 <script>
@@ -4568,14 +4587,17 @@ if (busuanziValue) {
 
 
 <style>
+ 
 @font-face {
   font-family: 'songti';
-  src: url('/font/songti.ttf') format('opentype');
+  src: url('/font/songti.woff2') format('woff2');
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Ubuntu-R';
-  src: url('/font/Ubuntu-R.ttf') format('opentype');
+  src: url('/font/Ubuntu-R.ttf') format('truetype');
+  font-display: swap;
 }
 
 :root {

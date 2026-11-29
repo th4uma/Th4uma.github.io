@@ -13,7 +13,7 @@
         <pubDate>Tue, 17 Feb 2026 23:35:02 +0800</pubDate>
         
         <guid>https://th4uma.github.io/post/streaming/</guid>
-        <description>&lt;img src="https://th4uma.github.io/images/cover/st1.jpg" alt="Featured image of post Sunshine&#43;Moonlight远程串流" /&gt;&lt;h2 id=&#34;前言&#34;&gt;前言
+        <description>&lt;img src="https://th4uma.github.io/images/previews/50eaa8d6f95c1a187c5ff4717286281408bd84b1ea1f966e523346fa86536a62_800.webp" alt="Featured image of post Sunshine&#43;Moonlight远程串流" /&gt;&lt;h2 id=&#34;前言&#34;&gt;前言
 &lt;/h2&gt;&lt;p&gt;平时上课我喜欢带上笔记本学习，但笔记本的续航只能撑四节课，而且很沉，再带上电源的话，电脑包就完全成了一个累赘，而平板就是一个好选择。在工作室时有时学累了想打游戏，由于笔记本性能不足，就需要连接寝室里的台式来玩&lt;/p&gt;
 &lt;p&gt;因此在不改变目前设备位置与数量的情况下，我需要串流来实现我的需求&lt;/p&gt;
 &lt;h2 id=&#34;准备&#34;&gt;准备
@@ -42,7 +42,7 @@
 &lt;/h2&gt;&lt;blockquote&gt;
 &lt;p&gt;WOL（Wake on LAN）可以通过网络控制电脑开机，这样就解决了电脑关机情况下在外无法随时串流的问题&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;&lt;strong&gt;前提条件：&lt;/strong&gt; 主板和网卡必须支持 WOL，需要使用有线网卡&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;前提条件：&lt;/strong&gt; 主板和网卡必须支持WOL，需要使用有线网卡&lt;/p&gt;
 &lt;h3 id=&#34;主机端设置&#34;&gt;主机端设置
 &lt;/h3&gt;&lt;p&gt;开机进入BIOS，进入高级模式，将&lt;code&gt;由PCI-E设备唤醒&lt;/code&gt;设置为&lt;code&gt;开启&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;WOL需要网卡待机供电，因此将ErP设置为&lt;code&gt;关闭&lt;/code&gt;&lt;/p&gt;

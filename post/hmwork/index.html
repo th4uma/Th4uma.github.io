@@ -10,10 +10,10 @@
 <meta property='og:description' content="课程实验报告">
 <meta property='og:url' content='https://th4uma.github.io/post/hmwork/'>
 <meta property='og:site_name' content='Thaumazein&#39;s Shelter'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-10-30T13:48:02&#43;08:00'/><meta property='article:modified_time' content='2026-10-30T13:48:02&#43;08:00'/><meta property='og:image' content='https://th4uma.github.io/post/hmwork/cover.png' />
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-10-30T13:48:02&#43;08:00'/><meta property='article:modified_time' content='2026-10-30T13:48:02&#43;08:00'/><meta property='og:image' content='https://th4uma.github.io/images/previews/362c651ceb31467560862d55b7b76667c6af14acd52a7def71b148ab81b00371_800.webp' />
 <meta name="twitter:title" content="网络安全基础实验记录">
 <meta name="twitter:description" content="课程实验报告"><meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content='https://th4uma.github.io/post/hmwork/cover.png' />
+    <meta name="twitter:image" content='https://th4uma.github.io/images/previews/362c651ceb31467560862d55b7b76667c6af14acd52a7def71b148ab81b00371_800.webp' />
     <link rel="shortcut icon" href="/favicon.ico" />
 
     </head>
@@ -333,15 +333,15 @@ unicode: "f6d2"
             <main class="main full-width">
     <article class="has-image main-article">
     <header class="article-header">
+        
+        
         <div class="article-image">
-            <a href="/post/hmwork/">
-                <img src="/post/hmwork/cover_hu_9ef5dea4ccdb8a85.png"
-                        srcset="/post/hmwork/cover_hu_9ef5dea4ccdb8a85.png 800w, /post/hmwork/cover_hu_7ecf8bbb93b36cf7.png 1600w"
-                        width="800" 
-                        height="533" 
-                        loading="lazy"
-                        alt="Featured image of post 网络安全基础实验记录" />
-                
+            <a href="https://th4uma.github.io/post/hmwork/cover.png"
+                onclick="event.preventDefault()" ondblclick="event.preventDefault();window.open(this.href,'_blank','noopener')">
+                <img src="/images/previews/362c651ceb31467560862d55b7b76667c6af14acd52a7def71b148ab81b00371_800.webp" data-original="https://th4uma.github.io/post/hmwork/cover.png"
+                    srcset="/images/previews/362c651ceb31467560862d55b7b76667c6af14acd52a7def71b148ab81b00371_800.webp 800w, /images/previews/362c651ceb31467560862d55b7b76667c6af14acd52a7def71b148ab81b00371_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px"
+                    width="1600" height="1066"
+                    loading="lazy" alt="Featured image of post 网络安全基础实验记录">
             </a>
         </div>
     
@@ -419,6 +419,8 @@ unicode: "f6d2"
     <section class="article-content">
     
     
+    
+    
     <h2 id="ld_preload劫持动态链接函数"><code>LD_PRELOAD</code>劫持动态链接函数
 </h2><blockquote>
 <p>程序使用库函数时，可以采用静态链接或动态链接两种方式。静态链接会在编译阶段将所需的库代码链接进可执行文件，动态链接是在程序运行时加载共享库。动态链接器有<code>LD_PRELOAD</code>和<code>LD_LIBRARY_PATH</code>两个环境变量，其中<code>LD_LIBRARY_PATH</code>可以增加共享库的搜索目录，<code>LD_PRELOAD</code>可以指定优先加载的共享库，让程序优先使用其中实现的同名函数</p>
@@ -483,7 +485,7 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>直接执行<code>./mytest</code>，程序会执行系统函数<code>sleep</code>，程序等待一秒</p>
-<img src="5.png" style="width: 100%;" />
+<img srcset="/images/previews/601a1711fc2c289235838766fc6db4398f67fd130ddd1b876e052a084439eafd_800.webp 800w, /images/previews/601a1711fc2c289235838766fc6db4398f67fd130ddd1b876e052a084439eafd_1600.webp 910w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/hmwork/5.png" data-original="https://th4uma.github.io/post/hmwork/5.png" style="width: 100%;" />
 <h3 id="劫持程序">劫持程序
 </h3><p>通过<code>LD_PRELOAD</code>指定自定义库</p>
 <div class="highlight"><div class="chroma">
@@ -495,7 +497,7 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>此时程序输出<code>I am not sleeping!</code>，说明动态链接器优先加载了自定义库中的<code>sleep()</code>函数，替代了原本的实现</p>
-<img src="6.png" style="width: 100%;" />
+<img srcset="/images/previews/2c73904b6efdba42349667dd5be79efc351ce1aba06a638931053784175dca72_800.webp 800w, /images/previews/2c73904b6efdba42349667dd5be79efc351ce1aba06a638931053784175dca72_1600.webp 886w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/hmwork/6.png" data-original="https://th4uma.github.io/post/hmwork/6.png" style="width: 100%;" />
 <h2 id="利用path环境变量劫持set-uid程序">利用<code>PATH</code>环境变量劫持Set-UID程序
 </h2><blockquote>
 <p>Set-UID是Linux可执行文件上的一种特殊权限。进程的真实用户ID和有效用户ID分别记为<code>RUID</code>和<code>EUID</code>，保存的用户ID记为<code>SUID</code>。普通用户执行设置了Set-UID位的程序时，进程的有效用户ID会变为文件属主的用户ID，而真实用户ID仍然保留启动程序的用户身份。因此，普通用户执行<code>root</code>的Set-UID程序时，可以获得<code>root</code>的有效身份</p>
@@ -536,7 +538,7 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>正常执行<code>./vul</code>，程序会通过<code>PATH</code>查找并执行系统中的<code>cal</code>，显示日历</p>
-<img src="7.png" style="width: 40%;" />
+<img srcset="/images/previews/04466f5c4270171021538e5f580e5fe037bac739ea72846a258d0974389dfb3f_800.webp 300w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/hmwork/7.png" data-original="https://th4uma.github.io/post/hmwork/7.png" style="width: 40%;" />
 <h3 id="劫持程序-1">劫持程序
 </h3><p>自己编写一个<code>cal.c</code>，让程序启动Shell</p>
 <div class="highlight"><div class="chroma">
@@ -574,13 +576,13 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">./vul
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="8.png" style="width: 100%;" />
+</div><img src="https://th4uma.github.io/post/hmwork/8.png" data-original="https://th4uma.github.io/post/hmwork/8.png" style="width: 100%;" />
 <blockquote>
 <p><code>PATH</code>是Linux中用于指定命令搜索目录的环境变量。当Shell执行一个没有指定绝对路径的外部命令时，会按照<code>PATH</code>中的目录顺序查找对应的可执行文件</p>
 </blockquote>
 <p>执行<code>./vul</code>后，程序通过<code>PATH</code>优先找到自定义的<code>cal</code>程序，并执行命令启动了一个Shell</p>
 <p>进入Shell后执行<code>id</code>，可以看到<code>uid=1000(th4uma)</code>，但<code>euid=0(root)</code>，说明进程获得了<code>root</code>的有效身份，成功实现提权获得具有root权限的Shell</p>
-<img src="9.png" style="width: 100%;" />
+<img src="https://th4uma.github.io/post/hmwork/9.png" data-original="https://th4uma.github.io/post/hmwork/9.png" style="width: 100%;" />
 <h2 id="利用shellshock攻击set-uid程序">利用Shellshock攻击Set-UID程序
 </h2><blockquote>
 <p>Bash支持定义Shell函数，可以通过<code>export -f</code>将函数导出到环境变量，使子进程启动时也能获得父进程中定义的函数。Shellshock漏洞可能将函数定义后面的额外内容也作为命令执行</p>
@@ -612,7 +614,7 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">/opt/bash-4.0/bin/bash --version
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><img src="1.png" style="width: 100%;" />进入旧版Bash</p>
+</div><p><img srcset="/images/previews/9bc223b6478bdf4e08ee4b2c00b42dfbc96196db1b9a838cc2c34e4fb3ac458f_800.webp 700w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/hmwork/1.png" data-original="https://th4uma.github.io/post/hmwork/1.png" style="width: 100%;" />进入旧版Bash</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -639,7 +641,7 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl"><span class="nb">echo</span> <span class="nv">$$</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="2.png" style="width: 70%;" />
+</div><img srcset="/images/previews/3b886eb50856b1a3cba4fbef0edcd34278b98183ae6df55768beebc52d2ad51c_800.webp 532w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/hmwork/2.png" data-original="https://th4uma.github.io/post/hmwork/2.png" style="width: 70%;" />
 <p>在函数定义后添加额外命令</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -666,7 +668,7 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div></blockquote>
-<img src="3.png" style="width: 100%;" />
+<img srcset="/images/previews/1ce24563353072440d9d8f9e49c3e9b284146137a8c040b8f8f213a5e94f1592_800.webp 699w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/hmwork/3.png" data-original="https://th4uma.github.io/post/hmwork/3.png" style="width: 100%;" />
 <p>可以看到输出了<code>hacked</code>。这个漏洞的原理是<code>bash</code>解析函数定义后，没有停止继续解析后面的内容，然后将特殊字符串解析成了命令并直接执行</p>
 <h3 id="获得提权shell">获得提权shell
 </h3><p>接下来利用这个漏洞提权，获得具有<code>root</code>权限的Shell。编写<code>vul.c</code>，准备Set-UID程序</p>
@@ -723,7 +725,7 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">id
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="4.png" style="width: 100%;" />
+</div><img srcset="/images/previews/a968faeb1cea12e2b35f18d8f1c746ded2c51f0c753133f6d36c7e4ad8891535_800.webp 720w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/hmwork/4.png" data-original="https://th4uma.github.io/post/hmwork/4.png" style="width: 100%;" />
 <p>结果中的<code>root</code>身份来自启动Bash的Set-UID程序。Shellshock使Bash执行了本不该执行的内容，然后<code>system(&quot;/bin/sh -l&quot;)</code>启动了一个shell，它被shellshock攻击后直接解析 <code>/bin/sh;</code>，又启动了一个继承<code>root</code>身份的Shell</p>
 <h2 id="竞态条件漏洞">竞态条件漏洞
 </h2><blockquote>
@@ -925,7 +927,7 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">bash target_process.sh
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="10.png" style="width: 70%;" />
+</div><img srcset="/images/previews/1a9da67cf5947b08d6ef3286644313829af58fe862baac352bff44f0b977ef42_800.webp 457w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/hmwork/10.png" data-original="https://th4uma.github.io/post/hmwork/10.png" style="width: 70%;" />
 <p>此时两个脚本并发运行，攻击程序不断替换符号链接，目标脚本则反复执行漏洞程序，循环几次后命中条件，显示文件被修改</p>
 <p>查看<code>/etc/passwd</code>并尝试切换到新账户</p>
 <div class="highlight"><div class="chroma">
@@ -941,16 +943,16 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>可以发现已经成功获得了<code>root</code>权限</p>
-<img src="11.png" style="width: 100%;" />
+<img srcset="/images/previews/d7237ad28fc9cb9932b276df0e3a266a6c96cbb27db5f9857af574edefaa7f36_800.webp 717w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/hmwork/11.png" data-original="https://th4uma.github.io/post/hmwork/11.png" style="width: 100%;" />
 <h2 id="sql注入漏洞">SQL注入漏洞
 </h2><h3 id="准备">准备
 </h3><p>首先配置好phpEnv，然后打开<a class="link" href="http://localhost/phpmyadmin/"  target="_blank" rel="noopener"
     >phpMyAdmin</a>，用户名和密码都是<code>root</code>，进行登录</p>
-<img src="12.png" style="width: 60%;" />
+<img srcset="/images/previews/f4f0900c23b5f88efddea7d8948fa4e688f6faee31d36d513ca1eccf5d3716bc_800.webp 615w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/hmwork/12.png" data-original="https://th4uma.github.io/post/hmwork/12.png" style="width: 60%;" />
 <p>新建<code>empmanage</code>数据库</p>
-<img src="18.png" style="width: 100%;" />
+<img srcset="/images/previews/65f9bf7657fe86f84260111f1b380828154c39b58f3eb0730922a3155a229f27_800.webp 800w, /images/previews/65f9bf7657fe86f84260111f1b380828154c39b58f3eb0730922a3155a229f27_1600.webp 1063w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/hmwork/18.png" data-original="https://th4uma.github.io/post/hmwork/18.png" style="width: 100%;" />
 <p>导入实验数据，成功后数据库中会出现<code>admin</code>和<code>emp</code></p>
-<img src="19.png" style="width: 100%;" />
+<img srcset="/images/previews/11e302841ba058771a489e76408bfb0820348e8fd4700ebebc85fc5f2cda8cfb_800.webp 800w, /images/previews/11e302841ba058771a489e76408bfb0820348e8fd4700ebebc85fc5f2cda8cfb_1600.webp 985w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/hmwork/19.png" data-original="https://th4uma.github.io/post/hmwork/19.png" style="width: 100%;" />
 <p>访问<code>http://localhost:8080/Web/login01.php</code>来到登录界面</p>
 <h3 id="代码分析">代码分析
 </h3><p><code>login01.php</code>是登录界面的前端</p>
@@ -1159,7 +1161,7 @@ unicode: "f6d2"
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><p>输入用户名<code>'or 1 or'</code>，随便输入一个密码，登录成功</p>
-<img src="20.png" style="width: 100%;" />
+<img srcset="/images/previews/e37ba97c343cc2cbdb5c70bf2d3cf637979eb3dfd91905df8d6b53bc1e507fbe_800.webp 800w, /images/previews/e37ba97c343cc2cbdb5c70bf2d3cf637979eb3dfd91905df8d6b53bc1e507fbe_1600.webp 1085w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/hmwork/20.png" data-original="https://th4uma.github.io/post/hmwork/20.png" style="width: 100%;" />
 <h2 id="文件上传漏洞">文件上传漏洞
 </h2><h3 id="代码分析-1">代码分析
 </h3><p><code>upload.php</code>是<code>post</code>请求模板，先向<code>index.php</code>发请求，<code>index.php</code>再根据<code>fp</code>参数加载<code>test3.php</code>，请求中包含文件名和文件类型</p>
@@ -1240,15 +1242,15 @@ unicode: "f6d2"
 <p>这里存在一个漏洞，<code>$_FILES['file']['type']</code>只获取并检查了上传请求中的文件类型，没有校验文件名和限制扩展名，假如请求被修改，就可能导致非jpeg格式文件被上传</p>
 <h3 id="漏洞实现">漏洞实现
 </h3><p>关闭Burp Suite的代理&gt;拦截，打开它的浏览器，在其中访问<code>localhost:8080/upload/upload.php</code>进入上传文件界面</p>
-<img src="13.png" style="width: 100%;" />
+<img srcset="/images/previews/f2b3e095b6ade070be774a5601ee62ffc502b6e939090e06eca82f9764f69ccc_800.webp 800w, /images/previews/f2b3e095b6ade070be774a5601ee62ffc502b6e939090e06eca82f9764f69ccc_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/hmwork/13.png" data-original="https://th4uma.github.io/post/hmwork/13.png" style="width: 100%;" />
 <p>开启拦截，上传目标文件，可以看到这时便拦截到了request包</p>
-<img src="14.png" style="width: 100%;" />
+<img srcset="/images/previews/e5107421ca4b8abec29d66fc3832956fa86a32c3f0e9f913ed43617f6afe0ec3_800.webp 800w, /images/previews/e5107421ca4b8abec29d66fc3832956fa86a32c3f0e9f913ed43617f6afe0ec3_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/hmwork/14.png" data-original="https://th4uma.github.io/post/hmwork/14.png" style="width: 100%;" />
 <p>分析请求包，重点在<code>Content-Type: application/octet-stream</code>，也就是请求原本的格式是通用二进制数据</p>
-<img src="15.png" style="width: 100%;" />
+<img srcset="/images/previews/a5e0e52106f64cb4989af3adc3e55633042a8014bc4131ba28858af421710ce3_800.webp 800w, /images/previews/a5e0e52106f64cb4989af3adc3e55633042a8014bc4131ba28858af421710ce3_1600.webp 832w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/hmwork/15.png" data-original="https://th4uma.github.io/post/hmwork/15.png" style="width: 100%;" />
 <p>将类型改成<code>image/jpeg</code>，再转发请求，可以看到文件上传成功</p>
-<img src="16.png" style="width: 80%;" />
+<img srcset="/images/previews/37dbf904031dce6aedeb7d0e62512a0fa9e28205b151688da594b800266c7cd4_800.webp 623w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/hmwork/16.png" data-original="https://th4uma.github.io/post/hmwork/16.png" style="width: 80%;" />
 <p>成功访问到php探针界面</p>
-<img src="17.png" style="width: 100%;" />
+<img src="https://th4uma.github.io/post/hmwork/17.png" data-original="https://th4uma.github.io/post/hmwork/17.png" style="width: 100%;" />
 <h2 id="dos网络命令">DOS网络命令
 </h2><p>查看当前主机使用的DNS服务器地址</p>
 <div class="highlight"><div class="chroma">
@@ -1259,7 +1261,7 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-bat" data-lang="bat"><span class="line"><span class="cl">ipconfig /all
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><img src="C:%5cUsers%5c25219%5cAppData%5cRoaming%5cTypora%5ctypora-user-images%5cimage-20261126173737396.png"
+</div><p><img src="C:%5cUsers%5c25219%5cAppData%5cRoaming%5cTypora%5ctypora-user-images%5cimage-20261126173737396.png" data-original="c:\Users\25219\AppData\Roaming\Typora\typora-user-images\image-20261126173737396.png"
 	
 	
 	
@@ -1328,6 +1330,28 @@ unicode: "f6d2"
 <p>由此可以判断，登录过程采用了TLS加密传输，抓包无法直接获取提交的用户名和密码。</p>
 <p>![屏幕截图 2026-11-27 005938](D:\Users\25219\Pictures\Screenshots\屏幕截图 2026-11-27 005938.png)</p>
 
+    <script>
+    
+    {
+        const content = document.currentScript.parentElement;
+        content.addEventListener('click', event => {
+            if (event.target.closest('img[data-original]')) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+            }
+        }, true);
+        content.addEventListener('dblclick', event => {
+            const image = event.target.closest('img[data-original]');
+            if (!image) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            const sources = image.closest('picture')?.querySelectorAll('source[data-original]') || [];
+            const source = Array.from(sources).find(source => source.srcset.split(',').some(candidate =>
+                new URL(candidate.trim().split(/\s+/)[0], document.baseURI).href === image.currentSrc));
+            window.open(source?.dataset.original || image.dataset.original, '_blank', 'noopener');
+        }, true);
+    }
+    </script>
 </section>
 
 
@@ -1405,7 +1429,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/cover.png" loading="lazy" data-key="" data-hash="/cover.png"/>
+                    <img src="https://th4uma.github.io/cover.png" loading="lazy" data-key="" data-hash="https://th4uma.github.io/cover.png"/>
                 
             </div>
         
@@ -1423,13 +1447,8 @@ unicode: "f6d2"
         
         
             <div class="article-image">
-                <img src="/post/dcs935l/cover.a34d336de299f8648d24db344de7255b_hu_de4e7d1bb2f84bb4.png" 
-                        width="250" 
-                        height="150" 
-                        loading="lazy"
-                        alt="Featured image of post CVE-2025-10779 DCS-935L摄像头栈溢出漏洞分析"
-                        
-                        data-hash="md5-o00zbeKZ&#43;GSNJNs0TeclWw==">
+                
+                    <img src="/images/previews/cfb2f4df50677172a0a4f3c9b5dd62a5560cd0516c045d32f148706dfe046196_800.webp" loading="lazy" data-key="" data-hash="/images/previews/cfb2f4df50677172a0a4f3c9b5dd62a5560cd0516c045d32f148706dfe046196_800.webp"/>
                 
             </div>
         
@@ -1448,7 +1467,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/hg532.jpg" loading="lazy" data-key="" data-hash="/images/cover/hg532.jpg"/>
+                    <img src="/images/previews/a6fa20fb4b28145791df28babf15e3f7794848d672c25149818ee7b592c39854_800.webp" loading="lazy" data-key="" data-hash="/images/previews/a6fa20fb4b28145791df28babf15e3f7794848d672c25149818ee7b592c39854_800.webp"/>
                 
             </div>
         
@@ -1467,7 +1486,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/iot.jpg" loading="lazy" data-key="" data-hash="/images/cover/iot.jpg"/>
+                    <img src="/images/previews/559785f8dde052c32dc89740e0c399fd695647f03586537a2af2347a487726b0_800.webp" loading="lazy" data-key="" data-hash="/images/previews/559785f8dde052c32dc89740e0c399fd695647f03586537a2af2347a487726b0_800.webp"/>
                 
             </div>
         
@@ -1486,7 +1505,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/firewall1.jpg" loading="lazy" data-key="" data-hash="/images/cover/firewall1.jpg"/>
+                    <img src="/images/previews/0dfee89992753c74042ed81b5728b389a5da6e5cd2f1998c4fcdfacd26733498_800.webp" loading="lazy" data-key="" data-hash="/images/previews/0dfee89992753c74042ed81b5728b389a5da6e5cd2f1998c4fcdfacd26733498_800.webp"/>
                 
             </div>
         
@@ -1727,7 +1746,7 @@ unicode: "f6d2"
       共发表文章 
       <span class="number-highlight">35</span> 
       篇 ，总计 
-      <span class="number-highlight">172.77</span> 
+      <span class="number-highlight">178.52</span> 
       k 字
   </div>
   <div>
@@ -1890,17 +1909,8 @@ if (busuanziValue) {
     }
   </script>
 
-<script>
-    (function () {
-        const customFont = document.createElement('link');
-        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
 
-        customFont.type = "text/css";
-        customFont.rel = "stylesheet";
 
-        document.head.appendChild(customFont);
-    }());
-</script>
 <div id="particles-js" aria-hidden="true"></div>
 <div id="jsi-flying-fish-container"></div>
 
@@ -1936,9 +1946,9 @@ if (busuanziValue) {
 </style>
 
 
-<script src="/js/renderer.js?v=1795796717"></script>
+<script src="/js/renderer.js?v=1795943582"></script>
 
-<script defer src="/js/codex-bg-motion.js?v=1795796717"></script>
+<script defer src="/js/codex-bg-motion.js?v=1795943582"></script>
 
 
 <script>
@@ -2030,14 +2040,17 @@ if (busuanziValue) {
 
 
 <style>
+ 
 @font-face {
   font-family: 'songti';
-  src: url('/font/songti.ttf') format('opentype');
+  src: url('/font/songti.woff2') format('woff2');
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Ubuntu-R';
-  src: url('/font/Ubuntu-R.ttf') format('opentype');
+  src: url('/font/Ubuntu-R.ttf') format('truetype');
+  font-display: swap;
 }
 
 :root {

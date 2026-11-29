@@ -10,10 +10,10 @@
 <meta property='og:description' content="跟着教程学习基础">
 <meta property='og:url' content='https://th4uma.github.io/post/dcs935l/'>
 <meta property='og:site_name' content='Thaumazein&#39;s Shelter'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-08-26T12:48:02&#43;08:00'/><meta property='article:modified_time' content='2026-08-26T12:48:02&#43;08:00'/><meta property='og:image' content='https://th4uma.github.io/post/dcs935l/cover.png' />
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-08-26T12:48:02&#43;08:00'/><meta property='article:modified_time' content='2026-08-26T12:48:02&#43;08:00'/><meta property='og:image' content='https://th4uma.github.io/images/previews/cfb2f4df50677172a0a4f3c9b5dd62a5560cd0516c045d32f148706dfe046196_800.webp' />
 <meta name="twitter:title" content="CVE-2025-10779 DCS-935L摄像头栈溢出漏洞分析">
 <meta name="twitter:description" content="跟着教程学习基础"><meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content='https://th4uma.github.io/post/dcs935l/cover.png' />
+    <meta name="twitter:image" content='https://th4uma.github.io/images/previews/cfb2f4df50677172a0a4f3c9b5dd62a5560cd0516c045d32f148706dfe046196_800.webp' />
     <link rel="shortcut icon" href="/favicon.ico" />
 
     </head>
@@ -314,15 +314,15 @@ unicode: "f6d2"
             <main class="main full-width">
     <article class="has-image main-article">
     <header class="article-header">
+        
+        
         <div class="article-image">
-            <a href="/post/dcs935l/">
-                <img src="/post/dcs935l/cover_hu_9e2a3bec99781a52.png"
-                        srcset="/post/dcs935l/cover_hu_9e2a3bec99781a52.png 800w, /post/dcs935l/cover_hu_e1750a6bb05ab073.png 1600w"
-                        width="800" 
-                        height="533" 
-                        loading="lazy"
-                        alt="Featured image of post CVE-2025-10779 DCS-935L摄像头栈溢出漏洞分析" />
-                
+            <a href="https://th4uma.github.io/post/dcs935l/cover.png"
+                onclick="event.preventDefault()" ondblclick="event.preventDefault();window.open(this.href,'_blank','noopener')">
+                <img src="/images/previews/cfb2f4df50677172a0a4f3c9b5dd62a5560cd0516c045d32f148706dfe046196_800.webp" data-original="https://th4uma.github.io/post/dcs935l/cover.png"
+                    srcset="/images/previews/cfb2f4df50677172a0a4f3c9b5dd62a5560cd0516c045d32f148706dfe046196_800.webp 800w, /images/previews/cfb2f4df50677172a0a4f3c9b5dd62a5560cd0516c045d32f148706dfe046196_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px"
+                    width="1600" height="1067"
+                    loading="lazy" alt="Featured image of post CVE-2025-10779 DCS-935L摄像头栈溢出漏洞分析">
             </a>
         </div>
     
@@ -408,6 +408,8 @@ unicode: "f6d2"
     <section class="article-content">
     
     
+    
+    
     <p>这篇文章主要是参考<a class="link" href="https://www.bilibili.com/video/BV19VAUzUEL6/?spm_id_from=333.337.search-card.all.click&amp;vd_source=38b3680952ba912cbee44397df0b531e"  target="_blank" rel="noopener"
     >二进制安全 摄像头0day漏洞挖掘入门第一课_哔哩哔哩_bilibili</a>进行学习时记录的笔记，同时参考<a class="link" href="https://bbs.kanxue.com/thread-290519.htm"  target="_blank" rel="noopener"
     >D-Link 摄像头栈溢出漏洞复现-IoT安全-看雪安全社区</a></p>
@@ -427,9 +429,9 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>得到一个文件夹，其中包含如下文件，固件分析一般在<code>squashfs-root</code>下进行</p>
-<img src="1.png" style="width: 70%;" />
+<img srcset="/images/previews/cfcc905b3569ead7d6bdd720137c92b87f4c85fba337d34b6d4527ca63b65966_800.webp 674w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dcs935l/1.png" data-original="https://th4uma.github.io/post/dcs935l/1.png" style="width: 70%;" />
 <p>下一步需要查找web服务相关的程序，关键词如<code>html</code>、<code>.php</code>、<code>.aspx</code>、<code>favicon.ico</code>、<code>web</code>、<code>http</code>等和<code>web</code>相关的关键词。这里查到有一个名称是<code>web</code>的文件夹，里面有<code>favicon.ico</code>和一些<code>.asp</code>文件，推测这就是目标文件夹</p>
-<img src="2.png" style="width: 70%;" />
+<img srcset="/images/previews/6db2c8cf24eb2631a955ab515a476064e505ada7b1f220e0f2ba970e868efe10_800.webp 704w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dcs935l/2.png" data-original="https://th4uma.github.io/post/dcs935l/2.png" style="width: 70%;" />
 <p><code>web</code>目录下有一个<code>httpd</code>文件，以<code>d</code>为后缀说明这是<code>http</code>服务的服务端。还有一个文件夹名称是<code>cgi-bin</code>，推测设备采用的是<code>cgi</code>协议。<code>cgi</code>的特点就是将用户传入的参数设置为环境变量，然后用<code>getenv()</code>来获取环境变量</p>
 <p><code>cgi-bin</code>中可以看到<code>hnap</code>文件夹，<code>hnap</code>是一个D-Link、TP-Link等厂商设备中常见的Web协议。文件夹中包含<code>hnap_service</code>，这就是这次的分析目标</p>
 <blockquote>
@@ -438,17 +440,17 @@ unicode: "f6d2"
 <h2 id="逆向分析">逆向分析
 </h2><h3 id="寻找溢出点">寻找溢出点
 </h3><p>用<code>ida</code>打开目标文件，自动识别架构是<code>mips</code>大端序，主界面可以按空格切换流程图与汇编。这里首先在左侧找到<code>main</code>函数，然后<code>f5</code>进行反编译。注意到伪代码中多次引用了<code>getenv</code>函数，这也说明了这个代码确实和<code>cgi</code>有关</p>
-<img src="3.png" style="width:40%;" />
+<img src="https://th4uma.github.io/post/dcs935l/3.png" data-original="https://th4uma.github.io/post/dcs935l/3.png" style="width:40%;" />
 <p>这次的目标是栈溢出漏洞，所以全局搜索相关函数<code>sprintf</code>和<code>strcpy</code>，然后按<code>x</code>查看调用情况</p>
-<img src="4.png" style="width: 48%;" />
-<img src="5.png" style="width: 49%;" />
+<img src="https://th4uma.github.io/post/dcs935l/4.png" data-original="https://th4uma.github.io/post/dcs935l/4.png" style="width: 48%;" />
+<img srcset="/images/previews/078da37ae92be49e4a4381591d61107713bdf1f1b0c2cd155a5053cbd58cb659_800.webp 442w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dcs935l/5.png" data-original="https://th4uma.github.io/post/dcs935l/5.png" style="width: 49%;" />
 <blockquote>
 <p><code>strcpy(a,b)</code>意思就是用<code>strcpy</code>函数将<code>b</code>的内容复制到<code>a</code>中。因此在<code>strcpy(栈上有限字符串,用户输入)</code>中，如果用户输入字符串的长度超过栈可容纳上限，超出部分也一同被复制，这就导致了溢出</p>
 </blockquote>
 <p>挨个查看调用，通过伪代码寻找有可能出现栈溢出的位置。注意到<code>sub_402280</code>函数中有这样的一句<code>strcpy(v28, v12);</code>，查看定义<code>char v28[256]; // [sp+64h] [-40Ch] BYREF</code>，<code>v12 = getenv(&quot;HNAP_AUTH&quot;);</code>，分别是256字节大小的字符串和用户输入，刚好符合栈溢出可能产生的条件。这时如果<code>HNAP_AUTH</code>大等于<code>256</code>字节，就会产生溢出</p>
-<img src="6.png" style="width: 70%;" />
+<img src="https://th4uma.github.io/post/dcs935l/6.png" data-original="https://th4uma.github.io/post/dcs935l/6.png" style="width: 70%;" />
 <p>发现溢出点后，可以对其进行标记，也就是将本地变量名改成便于识别的形式，右键重命名。我这里分别改了函数名和记录用户输入的变量名</p>
-<img src="7.png" style="width: 60%;" />
+<img src="https://th4uma.github.io/post/dcs935l/7.png" data-original="https://th4uma.github.io/post/dcs935l/7.png" style="width: 60%;" />
 <h3 id="判断溢出条件">判断溢出条件
 </h3><p>对目标函数按<code>x</code>来到调用处，发现是<code>main</code>函数，在调用这一行打一个断点，随后分析其中的<code>if</code>判断逻辑，找出进入这一行的条件。这部分一共有4个<code>if</code>：</p>
 <ul>
@@ -469,7 +471,7 @@ unicode: "f6d2"
 <p>当<code>v11&lt;0x20000</code>时会进入正确逻辑，<code>v10 = getenv(&quot;CONTENT_LENGTH&quot;);      v11 = atoi(v10);</code>，<code>atoi</code>函数的功能是将字符串转换为整数，也就是传入的<code>CONTENT_LENGTH</code>转换成整数后需要小于<code>0x20000</code></p>
 </li>
 </ul>
-<img src="8.png" style="width: 85%;" />
+<img srcset="/images/previews/0787790912ed0a88d32b174132a304ea1ce8609ba097ebdf05ba30e707cd83d7_800.webp 716w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dcs935l/8.png" data-original="https://th4uma.github.io/post/dcs935l/8.png" style="width: 85%;" />
 <p>重新回到DANGER_ITEM中，分析如何来到产生栈溢出的这一行：</p>
 <ul>
 <li>
@@ -485,7 +487,7 @@ unicode: "f6d2"
 <p><code>DANGER_IVAR = getenv(&quot;HNAP_AUTH&quot;);     v13 = getenv(&quot;COOKIE&quot;);</code>，也就是需要<code>COOKIE</code>和<code>HNAP_AUTH</code>都存在，才可以进行到下一步。同时由于<code>snprintf(v28, 0x80u, &quot;%s&quot;, v15);     v16 = strstr(v28, &quot;uid=&quot;);</code>，需要在<code>COOKIE</code>中加上<code>&quot;uid=&quot;</code></p>
 </li>
 </ul>
-<img src="9.png" style="width: 80%;" />
+<img srcset="/images/previews/fc7d32eeb338d2c543f8d0b44ac40f44e8ed4c0b7659ff28250a820139a85cb1_800.webp 677w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dcs935l/9.png" data-original="https://th4uma.github.io/post/dcs935l/9.png" style="width: 80%;" />
 <p>这时我们已经大致判断出危险函数被调用并产生栈溢出的条件：</p>
 <ul>
 <li><code>REQUEST_METHOD=&quot;POST&quot;</code></li>
@@ -507,7 +509,7 @@ unicode: "f6d2"
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">cp /usr/bin/qemu-mips-static ./ 
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">cp /usr/bin/qemu-mips-static ./ 
 </span></span><span class="line"><span class="cl">sudo chroot . ./bin/sh 
 </span></span></code></pre></td></tr></table>
 </div>
@@ -517,10 +519,10 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">./qemu-mips-static /web/cgi-bin/hnap/hnap_service
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">./qemu-mips-static /web/cgi-bin/hnap/hnap_service
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="10.png" style="width: 90%;" />
+</div><img srcset="/images/previews/6697c76b927c1a41e5a2c1e75bef4b068321a37b09e02e5adfc5b61ed599a6a8_800.webp 800w, /images/previews/6697c76b927c1a41e5a2c1e75bef4b068321a37b09e02e5adfc5b61ed599a6a8_1600.webp 804w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dcs935l/10.png" data-original="https://th4uma.github.io/post/dcs935l/10.png" style="width: 90%;" />
 <p>尝试修改第一个参数，可以看到输出<code>HNAP REQUEST</code>后退出</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -530,7 +532,7 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="k">export</span> <span class="n">REQUEST_METHOD</span><span class="o">=</span><span class="s2">&#34;POST&#34;</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="11.png" style="width: 60%;" />
+</div><img srcset="/images/previews/97284617b5a6fe4e03dac41477fcb0e3855c4c6580a8b3dc58e6e49bd76c4027_800.webp 528w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dcs935l/11.png" data-original="https://th4uma.github.io/post/dcs935l/11.png" style="width: 60%;" />
 <p>修改全部所需参数，发现程序停滞了，随意输入一个字符后出现段错误</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -544,30 +546,30 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl"><span class="k">export</span> <span class="n">COOKIE</span><span class="o">=</span><span class="s2">&#34;uid=&#34;</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="12.png" style="width: 80%;" />
+</div><img srcset="/images/previews/206c11b866cb1536aab7fbc73971c71acebbf83907da0812401b687761a34d2d_800.webp 673w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dcs935l/12.png" data-original="https://th4uma.github.io/post/dcs935l/12.png" style="width: 80%;" />
 <p>这时需要启动一个<code>gdb</code>调试端口进行排查。在程序中有这一句<code>fread(v25, 1u, v11, stdin);</code>意思是程序从<code>stdin</code>中读取<code>CONTENT_LENGTH</code>个字节。创建<code>stdin.txt</code>，其中写入任意字符作为<code>stdin</code>，输入下面的命令后终端暂停，等待<code>ida</code>连接</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">./qemu-mips-static -g 1234 /web/cgi-bin/hnap/hnap_service &lt; /stdin.txt
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">./qemu-mips-static -g <span class="m">1234</span> /web/cgi-bin/hnap/hnap_service &lt; /stdin.txt
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>新开一个终端，通过<code>ifconfig</code>查看<code>ip</code>地址为<code>192.168.78.134</code></p>
-<img src="13.png" style="width: 90%;" />
+<img srcset="/images/previews/b8dee8e982b6ca04aafda5b145dec412fae2d41a8206c51f190079d684ac857d_800.webp 775w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dcs935l/13.png" data-original="https://th4uma.github.io/post/dcs935l/13.png" style="width: 90%;" />
 <p>打开<code>ida</code>，选择<code>debugger</code>开启<code>gdb</code>调试，然后选择<code>process options</code>，填入刚刚的<code>ip</code>和端口</p>
-<img src="14.png" style="width: 50%;" />
-<img src="24.png" style="width: 80%;" />
+<img src="https://th4uma.github.io/post/dcs935l/14.png" data-original="https://th4uma.github.io/post/dcs935l/14.png" style="width: 50%;" />
+<img src="https://th4uma.github.io/post/dcs935l/24.png" data-original="https://th4uma.github.io/post/dcs935l/24.png" style="width: 80%;" />
 <p>按<code>f9</code>运行，确认弹窗后来到这个界面说明成功接入调试器</p>
-<img src="15.png" style="width: 100%;" />
+<img src="https://th4uma.github.io/post/dcs935l/15.png" data-original="https://th4uma.github.io/post/dcs935l/15.png" style="width: 100%;" />
 <p>我先前在程序中打过断点，进入后按一次<code>f9</code>，程序执行后停在第一个断点处，然后按<code>f5</code>就可以查看伪代码，暗紫色就是程序停住的地方，分析完一句便按<code>f9</code>继续</p>
-<img src="16.png" style="width: 100%;" />
+<img srcset="/images/previews/ef2ec9c233dacbe54fd176566da1f3931cebae19cc10e19d6c988e5bc0088be6_800.webp 800w, /images/previews/ef2ec9c233dacbe54fd176566da1f3931cebae19cc10e19d6c988e5bc0088be6_1600.webp 1063w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dcs935l/16.png" data-original="https://th4uma.github.io/post/dcs935l/16.png" style="width: 100%;" />
 <h3 id="错误排查">错误排查
 </h3><p>程序运行到<code>v12 = fopen(&quot;/tmp/.hnap_in.xml&quot;, &quot;wb&quot;);</code>时产生了异常。这一句是创建<code>.hnap_in.xml</code>，但前提条件是父目录存在，可是检查固件目录后发现根本没有<code>tmp</code>文件夹，这可能由于正常启动会自动创建这个目录，而这里直接开始调试，跳过了创建步骤。因此手动进行创建，然后继续调试</p>
-<img src="17.png" style="width: 100%;" />
+<img src="https://th4uma.github.io/post/dcs935l/17.png" data-original="https://th4uma.github.io/post/dcs935l/17.png" style="width: 100%;" />
 <p>重新运行后成功进入了<code>DANGER_ITEM</code>，但依旧报错，定位到了这一句<code>v6 = ixmlGetElementByTag(v5, &quot;soap:Body&quot;);</code>，意思是在<code>v5</code>对应的<code>xml</code>中查找<code>soap:Body</code></p>
-<img src="18.png" style="width: 60%;" />
+<img src="https://th4uma.github.io/post/dcs935l/18.png" data-original="https://th4uma.github.io/post/dcs935l/18.png" style="width: 60%;" />
 <p>向上追溯，发现这里的xml也同时是上一个报错中的<code>.hnap_in.xml</code>，因此重点分析目标函数被调用前的这一段</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -618,9 +620,9 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>重新调试后可以看到成功来到产生溢出这一句</p>
-<img src="20.png" style="width: 100%;" />
+<img src="https://th4uma.github.io/post/dcs935l/20.png" data-original="https://th4uma.github.io/post/dcs935l/20.png" style="width: 100%;" />
 <p>返回如下</p>
-<img src="22.png" style="width: 100%;" />
+<img srcset="/images/previews/e8f463ba818f4ab872235f1cbaa9ca70fc2ba457b781c6c18e348d41b9b9e1ab_800.webp 800w, /images/previews/e8f463ba818f4ab872235f1cbaa9ca70fc2ba457b781c6c18e348d41b9b9e1ab_1600.webp 983w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dcs935l/22.png" data-original="https://th4uma.github.io/post/dcs935l/22.png" style="width: 100%;" />
 <h2 id="验证">验证
 </h2><h3 id="成功溢出">成功溢出
 </h3><p>开启调试</p>
@@ -629,16 +631,16 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">./qemu-mips-static -g 1234 /web/cgi-bin/hnap/hnap_service &lt; /stdin.txt
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">./qemu-mips-static -g <span class="m">1234</span> /web/cgi-bin/hnap/hnap_service &lt; /stdin.txt
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>运行到<code>DANGER_IVAR</code>被赋值后，终端输出了<code>HNAP_AUTH</code>的值</p>
-<img src="19.png" style="width: 100%;" />
+<img src="https://th4uma.github.io/post/dcs935l/19.png" data-original="https://th4uma.github.io/post/dcs935l/19.png" style="width: 100%;" />
 <p>最终来到<code>strcpy(v28, DANGER_IVAR);</code>，成功产生了栈溢出</p>
-<img src="21.png" style="width: 80%;" />
+<img srcset="/images/previews/dc94d0c309cdc462ef58b437341cda19875a4467519446a6a828cc525fb99e8a_800.webp 696w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dcs935l/21.png" data-original="https://th4uma.github.io/post/dcs935l/21.png" style="width: 80%;" />
 <h3 id="分割错误修正">分割错误修正
 </h3><p>这里注意到产生溢出后继续执行，会产生报错，指向<code>2B43D76C</code></p>
-<img src="23.png" style="width: 80%;" />
+<img srcset="/images/previews/1aebabc5b77f6f631130ceb154b52b75163df9825047d8b7e8da8726189592df_800.webp 623w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dcs935l/23.png" data-original="https://th4uma.github.io/post/dcs935l/23.png" style="width: 80%;" />
 <p>在溢出这一句之后有<code>v19 = strtok(v28, &quot; &quot;);</code>，也就是将字符串以空格分割，字符串中原本是空格的第一个位置会被替换成<code>\x00</code>，然后将前半部分的内容赋值给<code>v19</code>。后面还有<code>v20 = strtok(0, &quot; &quot;);</code>，也就是接着上一句的位置再分割一次，将后半部分的内容赋值给<code>v20</code>。为了防止报错，实现时应该在<code>HNAP_AUTH</code>的值中加上一个空格</p>
 <p><strong>因此最终确认产生溢出，并保证程序正常执行需要如下条件成立</strong>：</p>
 <ul>
@@ -734,23 +736,23 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>进入<code>main</code>函数，关联伪代码与汇编，首先打开汇编<code>IDA View-A</code>与伪代码<code>Pseudocode-A</code>，拖动成主界面的两栏，在<code>Pseudocode-A</code>中左键并如图选择关联，就能将伪代码与汇编对应</p>
-<img src="27.png" style="width: 90%;" />
+<img src="https://th4uma.github.io/post/dcs935l/27.png" data-original="https://th4uma.github.io/post/dcs935l/27.png" style="width: 90%;" />
 <p><code>return</code>的时候<code>ra</code>与<code>pc</code>寄存器会产生变化，这里便重点分析<code>return</code>语句，在<code>ra</code>寄存器的汇编处打几个断点</p>
-<img src="28.png" style="width: 100%;" />
+<img src="https://th4uma.github.io/post/dcs935l/28.png" data-original="https://th4uma.github.io/post/dcs935l/28.png" style="width: 100%;" />
 <p>运行程序后进行调试，可以看到程序由于<code>6A61616C</code>地址非法而报错，</p>
-<img src="25.png" style="width: 100%;" />
+<img src="https://th4uma.github.io/post/dcs935l/25.png" data-original="https://th4uma.github.io/post/dcs935l/25.png" style="width: 100%;" />
 <p>右上角<code>general registers</code>中也能看到<code>ra</code>和<code>pc</code>寄存器都变成了<code>6A61616C</code></p>
-<img src="29.png" style="width: 40%;" />
+<img src="https://th4uma.github.io/post/dcs935l/29.png" data-original="https://th4uma.github.io/post/dcs935l/29.png" style="width: 40%;" />
 <p>这个十六进制转成字符串也就是<code>jaal</code>，在<code>HNAP_AUTH</code>中定位，得知是在第<code>1137</code>字节</p>
-<img src="26.png" style="width: 100%;" />
+<img src="https://th4uma.github.io/post/dcs935l/26.png" data-original="https://th4uma.github.io/post/dcs935l/26.png" style="width: 100%;" />
 <p>为了进行验证，我将<code>jaal</code>的部分替换成了<code>t4t4</code>并重新进行调试，发现寄存器的值果然变成了<code>0x74347434</code>，也就是说这时已经可以控制返回地址，将目标地址放在第<code>1137</code>到<code>1140</code>字节就可以劫持程序执行流</p>
-<img src="30.png" style="width: 40%;" />
+<img src="https://th4uma.github.io/post/dcs935l/30.png" data-original="https://th4uma.github.io/post/dcs935l/30.png" style="width: 40%;" />
 <h3 id="ra劫持目标">RA劫持目标
 </h3><blockquote>
 <p>成功控制<code>ra</code>寄存器后，如果能将程序执行流劫持到<code>system()</code>函数，然后修改<code>a0</code>寄存器的值，便可以执行任意指令</p>
 </blockquote>
 <p>为了不打乱程序的执行流，首先尝试在<code>main</code>函数中寻找<code>system()</code>，可以看到<code>system(&amp;v32);</code>这一句可以进行控制，记录它对应汇编开头的地址<code>0x004033E8</code></p>
-<img src="31.png" style="width: 100%;" />
+<img src="https://th4uma.github.io/post/dcs935l/31.png" data-original="https://th4uma.github.io/post/dcs935l/31.png" style="width: 100%;" />
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -768,17 +770,17 @@ unicode: "f6d2"
 </div><p><code>mips</code>中有延迟槽机制，也就是位于分支或跳转指令，如<code>jalr</code>与<code>jr</code>指令后一句的指令，无论分支是否发生，这条指令都必然执行，也就是<code>move    $a0, $s0</code>的执行顺序在<code>jalr    $t9 ; system</code>之前。这时目标就变成了控制<code>s0</code>寄存器，并让<code>s0</code>寄存器指向想作为命令执行的字符串</p>
 <h3 id="控制并劫持s0寄存器">控制并劫持S0寄存器
 </h3><p><code>s0</code>寄存器也可以通过溢出来控制。重新进行调试，发现它对应<code>0x7A61616C</code>，也就是<code>zaal</code>，位于第<code>1101</code>到第<code>1104</code>字节处</p>
-<img src="32.png" style="width: 60%;" />
+<img src="https://th4uma.github.io/post/dcs935l/32.png" data-original="https://th4uma.github.io/post/dcs935l/32.png" style="width: 60%;" />
 <p>关于目标的命令字符串，可以通过环境变量与标准输入来传入。它必须保存在不会改变的内存地址中，才能被直接命中，但当前环境采用了栈随机，每次程序运行时栈的起始地址都不同，这就导致通过环境变量传入的地址会无法命中</p>
 <p>为了验证标准输入是不是保存在固定的内存空间，这里将<code>soap_body</code>的子节点与文本改成特殊标记值<code>&lt;soap:Body&gt;&lt;MARKTAG&gt;MARKTEXT&lt;/MARKTAG&gt;&lt;/soap:Body&gt;</code></p>
 <p>启动调试后让程序运行到返回处并停在这里，然后选择<code>search&gt;sequence of bytes</code>，填入字符串的<code>hex</code>值，也就是<code>ascii</code>码的十六进制进行搜索</p>
-<img src="33.png" style="width: 50%;" />
+<img src="https://th4uma.github.io/post/dcs935l/33.png" data-original="https://th4uma.github.io/post/dcs935l/33.png" style="width: 50%;" />
 <p>成功搜索到<code>MARKTEXT</code>，地址<code>0x00431240</code></p>
-<img src="34.png" style="width: 40%;" />
+<img src="https://th4uma.github.io/post/dcs935l/34.png" data-original="https://th4uma.github.io/post/dcs935l/34.png" style="width: 40%;" />
 <p>为了确认这个地址的类型，这里打开程序段界面</p>
-<img src="35.png" style="width: 90%;" />
+<img srcset="/images/previews/512134fe30c135ef3aa3df4954a102b9797b0411c08c22d144a5be6ce178c935_800.webp 800w, /images/previews/512134fe30c135ef3aa3df4954a102b9797b0411c08c22d144a5be6ce178c935_1600.webp 1019w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dcs935l/35.png" data-original="https://th4uma.github.io/post/dcs935l/35.png" style="width: 90%;" />
 <p>可以看到内存起始地址是<code>0x00430EAC</code>，也就是说目标地址在内存的开头部分，这便确认了这个地址大概率不会发生变动</p>
-<img src="36.png" style="width: 100%;" />
+<img src="https://th4uma.github.io/post/dcs935l/36.png" data-original="https://th4uma.github.io/post/dcs935l/36.png" style="width: 100%;" />
 <h3 id="异常覆盖问题排查">异常覆盖问题排查
 </h3><blockquote>
 <p>至此流程便明了了，首先根据上面找到的偏移位置，将ra部分填入<code>0x004033E8</code>，将<code>s0</code>部分填入<code>0x00431240</code>，将<code>MARKTEXT</code>部分改成<code>ls</code>。程序执行后来到<code>system()</code>，再由<code>s0</code>将<code>ls</code>参数传给函数，最终实现<code>system(ls)</code></p>
@@ -811,7 +813,7 @@ unicode: "f6d2"
 <li><code>$ra = 0x61616161</code></li>
 <li><code>$pc = 0x61616160</code></li>
 </ul>
-<img src="37.png" style="width: 100%;" />
+<img srcset="/images/previews/38684c2f80221f2619d5f7faa02d5c3d28e4b5b2f8519576f02551c0f77c6252_800.webp 800w, /images/previews/38684c2f80221f2619d5f7faa02d5c3d28e4b5b2f8519576f02551c0f77c6252_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dcs935l/37.png" data-original="https://th4uma.github.io/post/dcs935l/37.png" style="width: 100%;" />
 <blockquote>
 <p>分析代码后得出结论：<code>HNAP_AUTH</code> 被复制了两次</p>
 </blockquote>
@@ -875,7 +877,7 @@ unicode: "f6d2"
 </ul>
 <p>计算偏移时，<code>HNAP_AUTH = cyclic(2000) + b&quot;  aaa&quot;</code>，空格位于<code>2000</code>字节后，<code>2000</code>个字节远大于<code>1136</code>，因此<code>strtok</code>得到的字符串仍然是完整的 <code>cyclic(2000)</code>，两次会依次写入同一片寄存器区域。第一次<code>v28</code>写入的会被第二次<code>v26</code>写入的覆盖，得到的自然是<code>v26</code>计算出来的偏移</p>
 <p>后续改成了<code>b&quot;a&quot; * 1100 + b&quot; \x43\x12\x40&quot; + b&quot;b&quot; * 32 + b&quot; \x40\x33\xe8&quot;</code> ，这里的空格在第<code>1100</code>字节，第一次<code>v28</code>写入时两个地址分别在<code>v28 + 1100</code>和<code>v28+1136</code>，原本的目标位置则是<code>aaaa</code>。<code>strcpy(v26, v19)</code> 后，<code>v26</code>只剩下<code>1100</code>个<code>a</code>，写入后会在结尾再写一个 <code>\x00</code>，而结尾第<code>1101</code>字节正是<code>s0</code>的开头，因此<code>s0</code>变成了<code>0x00616161</code></p>
-<p>正确思路是让初始的 <code>strcpy(v28, HNAP_AUTH)</code>负责写<code>$s0</code>和<code>$ra</code>，并让后续 <code>strcpy(v26, v19)</code> 在到达保存寄存器前停止，也就是将偏移改成<code>v28</code>对应的偏移</p>
+<p>正确思路是让初始的 <code>strcpy(v28, HNAP_AUTH)</code>负责写<code>$s0</code>和<code>$ra</code>，并让后续<code>strcpy(v26, v19)</code>在到达保存寄存器前停止，也就是将偏移改成<code>v28</code>对应的偏移</p>
 <h3 id="实现栈溢出rce">实现栈溢出RCE
 </h3><p>poc如下：</p>
 <div class="highlight"><div class="chroma">
@@ -952,8 +954,30 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl"><span class="p">)</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="38.png" style="width: 100%;" />
+</div><img src="https://th4uma.github.io/post/dcs935l/38.png" data-original="https://th4uma.github.io/post/dcs935l/38.png" style="width: 100%;" />
 
+    <script>
+    
+    {
+        const content = document.currentScript.parentElement;
+        content.addEventListener('click', event => {
+            if (event.target.closest('img[data-original]')) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+            }
+        }, true);
+        content.addEventListener('dblclick', event => {
+            const image = event.target.closest('img[data-original]');
+            if (!image) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            const sources = image.closest('picture')?.querySelectorAll('source[data-original]') || [];
+            const source = Array.from(sources).find(source => source.srcset.split(',').some(candidate =>
+                new URL(candidate.trim().split(/\s+/)[0], document.baseURI).href === image.currentSrc));
+            window.open(source?.dataset.original || image.dataset.original, '_blank', 'noopener');
+        }, true);
+    }
+    </script>
 </section>
 
 
@@ -1031,7 +1055,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/hg532.jpg" loading="lazy" data-key="" data-hash="/images/cover/hg532.jpg"/>
+                    <img src="/images/previews/a6fa20fb4b28145791df28babf15e3f7794848d672c25149818ee7b592c39854_800.webp" loading="lazy" data-key="" data-hash="/images/previews/a6fa20fb4b28145791df28babf15e3f7794848d672c25149818ee7b592c39854_800.webp"/>
                 
             </div>
         
@@ -1050,7 +1074,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/cover.png" loading="lazy" data-key="" data-hash="/cover.png"/>
+                    <img src="https://th4uma.github.io/cover.png" loading="lazy" data-key="" data-hash="https://th4uma.github.io/cover.png"/>
                 
             </div>
         
@@ -1069,7 +1093,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/iot.jpg" loading="lazy" data-key="" data-hash="/images/cover/iot.jpg"/>
+                    <img src="/images/previews/559785f8dde052c32dc89740e0c399fd695647f03586537a2af2347a487726b0_800.webp" loading="lazy" data-key="" data-hash="/images/previews/559785f8dde052c32dc89740e0c399fd695647f03586537a2af2347a487726b0_800.webp"/>
                 
             </div>
         
@@ -1088,7 +1112,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/esp0.jpg" loading="lazy" data-key="" data-hash="/images/cover/esp0.jpg"/>
+                    <img src="/images/previews/c5ec7f0e2385282fab6835311f848b30b0b21dbf975351f69379a71a3fae5abf_800.webp" loading="lazy" data-key="" data-hash="/images/previews/c5ec7f0e2385282fab6835311f848b30b0b21dbf975351f69379a71a3fae5abf_800.webp"/>
                 
             </div>
         
@@ -1106,13 +1130,8 @@ unicode: "f6d2"
         
         
             <div class="article-image">
-                <img src="/post/hmwork/cover.a861fdb1e7703f9b1fd98f50fe3845a8_hu_2cf827a8da44a0bd.png" 
-                        width="250" 
-                        height="150" 
-                        loading="lazy"
-                        alt="Featured image of post 网络安全基础实验记录"
-                        
-                        data-hash="md5-qGH9sedwP5sf2Y9Q/jhFqA==">
+                
+                    <img src="/images/previews/362c651ceb31467560862d55b7b76667c6af14acd52a7def71b148ab81b00371_800.webp" loading="lazy" data-key="" data-hash="/images/previews/362c651ceb31467560862d55b7b76667c6af14acd52a7def71b148ab81b00371_800.webp"/>
                 
             </div>
         
@@ -1353,7 +1372,7 @@ unicode: "f6d2"
       共发表文章 
       <span class="number-highlight">35</span> 
       篇 ，总计 
-      <span class="number-highlight">172.77</span> 
+      <span class="number-highlight">178.52</span> 
       k 字
   </div>
   <div>
@@ -1516,17 +1535,8 @@ if (busuanziValue) {
     }
   </script>
 
-<script>
-    (function () {
-        const customFont = document.createElement('link');
-        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
 
-        customFont.type = "text/css";
-        customFont.rel = "stylesheet";
 
-        document.head.appendChild(customFont);
-    }());
-</script>
 <div id="particles-js" aria-hidden="true"></div>
 <div id="jsi-flying-fish-container"></div>
 
@@ -1562,9 +1572,9 @@ if (busuanziValue) {
 </style>
 
 
-<script src="/js/renderer.js?v=1795796714"></script>
+<script src="/js/renderer.js?v=1795943580"></script>
 
-<script defer src="/js/codex-bg-motion.js?v=1795796714"></script>
+<script defer src="/js/codex-bg-motion.js?v=1795943580"></script>
 
 
 <script>
@@ -1656,14 +1666,17 @@ if (busuanziValue) {
 
 
 <style>
+ 
 @font-face {
   font-family: 'songti';
-  src: url('/font/songti.ttf') format('opentype');
+  src: url('/font/songti.woff2') format('woff2');
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Ubuntu-R';
-  src: url('/font/Ubuntu-R.ttf') format('opentype');
+  src: url('/font/Ubuntu-R.ttf') format('truetype');
+  font-display: swap;
 }
 
 :root {

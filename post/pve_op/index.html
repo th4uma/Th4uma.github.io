@@ -10,10 +10,10 @@
 <meta property='og:description' content="在虚拟化环境中部署软路由">
 <meta property='og:url' content='https://th4uma.github.io/post/pve_op/'>
 <meta property='og:site_name' content='Thaumazein&#39;s Shelter'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2025-12-08T12:03:02&#43;08:00'/><meta property='article:modified_time' content='2025-12-08T12:03:02&#43;08:00'/><meta property='og:image' content='https://th4uma.github.io/images/cover/op.jpg' />
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2025-12-08T12:03:02&#43;08:00'/><meta property='article:modified_time' content='2025-12-08T12:03:02&#43;08:00'/><meta property='og:image' content='https://th4uma.github.io/images/previews/49c9625b71e14eff37e6192b1265139a70dd93f147c64098dc31d8f8f6b0eaf4_800.webp' />
 <meta name="twitter:title" content="OpenWrt 在 ProxmoxVE 上的安装和基本配置">
 <meta name="twitter:description" content="在虚拟化环境中部署软路由"><meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content='https://th4uma.github.io/images/cover/op.jpg' />
+    <meta name="twitter:image" content='https://th4uma.github.io/images/previews/49c9625b71e14eff37e6192b1265139a70dd93f147c64098dc31d8f8f6b0eaf4_800.webp' />
     <link rel="shortcut icon" href="/favicon.ico" />
 
     </head>
@@ -279,9 +279,9 @@ unicode: "f6d2"
         <li><a href="#虚拟网络拓扑">虚拟网络拓扑</a></li>
         <li><a href="#启动">启动</a></li>
         <li><a href="#更改默认lan-ip">更改默认LAN IP</a></li>
-        <li><a href="#pve-管理地址迁移">PVE 管理地址迁移</a></li>
+        <li><a href="#pve管理地址迁移">PVE管理地址迁移</a></li>
         <li><a href="#设置lan口和wan口">设置LAN口和WAN口</a></li>
-        <li><a href="#设置时区和-ntp">设置时区和 NTP</a></li>
+        <li><a href="#设置时区和ntp">设置时区和NTP</a></li>
       </ol>
     </li>
     <li><a href="#软件包管理配置">软件包管理配置</a>
@@ -318,11 +318,15 @@ unicode: "f6d2"
             <main class="main full-width">
     <article class="has-image main-article">
     <header class="article-header">
+        
+        
         <div class="article-image">
-            <a href="/post/pve_op/">
-                
-                    <img src="/images/cover/op.jpg" loading="lazy" alt="Featured image of post OpenWrt 在 ProxmoxVE 上的安装和基本配置" />
-                
+            <a href="https://th4uma.github.io/images/cover/op.jpg"
+                onclick="event.preventDefault()" ondblclick="event.preventDefault();window.open(this.href,'_blank','noopener')">
+                <img src="/images/previews/49c9625b71e14eff37e6192b1265139a70dd93f147c64098dc31d8f8f6b0eaf4_800.webp" data-original="https://th4uma.github.io/images/cover/op.jpg"
+                    srcset="/images/previews/49c9625b71e14eff37e6192b1265139a70dd93f147c64098dc31d8f8f6b0eaf4_800.webp 800w, /images/previews/49c9625b71e14eff37e6192b1265139a70dd93f147c64098dc31d8f8f6b0eaf4_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px"
+                    width="1600" height="1066"
+                    loading="lazy" alt="Featured image of post OpenWrt 在 ProxmoxVE 上的安装和基本配置">
             </a>
         </div>
     
@@ -404,6 +408,8 @@ unicode: "f6d2"
     <section class="article-content">
     
     
+    
+    
     <h2 id="准备">准备
 </h2><ul>
 <li>
@@ -418,22 +424,22 @@ unicode: "f6d2"
 <p>打开PVE系统管理界面右侧<code>pve&gt;local(pve)&gt;ISO镜像&gt;上传</code>，选择刚刚下载好的img文件，记住保存路径</p>
 </li>
 </ul>
-<img src="aio27.png" style="width: 100%;" />
-<img src="aio28.png" style="width: 100%;" />
+<img srcset="/images/previews/546e43d03027709bbb6e72f465113ceec40f5001655808e0afd847a4ee28fa9c_800.webp 800w, /images/previews/546e43d03027709bbb6e72f465113ceec40f5001655808e0afd847a4ee28fa9c_1600.webp 1166w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/aio27.png" data-original="https://th4uma.github.io/post/pve_op/aio27.png" style="width: 100%;" />
+<img srcset="/images/previews/2eea4af880e4119290306c31a4c1701f47bea8834dedb7a11b2e070183db92bf_800.webp 800w, /images/previews/2eea4af880e4119290306c31a4c1701f47bea8834dedb7a11b2e070183db92bf_1600.webp 990w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/aio28.png" data-original="https://th4uma.github.io/post/pve_op/aio28.png" style="width: 100%;" />
 <h2 id="在pve中创建虚拟机">在PVE中创建虚拟机
 </h2><p>在PVE系统管理界面，右上角点击新建虚拟机，然后按照下图进行设置</p>
-<img src="aio20.png" style="width: 90%;" />
+<img srcset="/images/previews/ed5439acc1610fa1a3a12cbbd3427024c7b22d04ed4138fe25085372d17e870d_800.webp 800w, /images/previews/ed5439acc1610fa1a3a12cbbd3427024c7b22d04ed4138fe25085372d17e870d_1600.webp 892w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/aio20.png" data-original="https://th4uma.github.io/post/pve_op/aio20.png" style="width: 90%;" />
 <p>选择不使用任何介质</p>
-<img src="aio21.png" style="width: 100%;" />
-<img src="aio22.png" style="width: 100%;" />
+<img srcset="/images/previews/7d1b0d8ba1473f1b6ac0277c4acd9d9077503e816e376042b3c963a9fba077ed_800.webp 800w, /images/previews/7d1b0d8ba1473f1b6ac0277c4acd9d9077503e816e376042b3c963a9fba077ed_1600.webp 896w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/aio21.png" data-original="https://th4uma.github.io/post/pve_op/aio21.png" style="width: 100%;" />
+<img srcset="/images/previews/c31bbeffbd0ebd0bd247c37b4d91d7a2a9b4539d976c98c07915cb0859e24e1f_800.webp 800w, /images/previews/c31bbeffbd0ebd0bd247c37b4d91d7a2a9b4539d976c98c07915cb0859e24e1f_1600.webp 893w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/aio22.png" data-original="https://th4uma.github.io/post/pve_op/aio22.png" style="width: 100%;" />
 <p>删除虚拟机默认生成的磁盘</p>
-<img src="aio23.png" style="width: 100%;" />
+<img srcset="/images/previews/bd08a3bb02f3b0873f9e61e9904caad7f6e498ef62476a6a8cce27d5f193a0df_800.webp 800w, /images/previews/bd08a3bb02f3b0873f9e61e9904caad7f6e498ef62476a6a8cce27d5f193a0df_1600.webp 893w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/aio23.png" data-original="https://th4uma.github.io/post/pve_op/aio23.png" style="width: 100%;" />
 <p>填写CPU核心数</p>
-<img src="aio24.png" style="width: 100%;" />
+<img srcset="/images/previews/cd25af4139b58a14d0ee8ff6947755cde13a98db521b775243b78439157d9163_800.webp 800w, /images/previews/cd25af4139b58a14d0ee8ff6947755cde13a98db521b775243b78439157d9163_1600.webp 895w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/aio24.png" data-original="https://th4uma.github.io/post/pve_op/aio24.png" style="width: 100%;" />
 <p>内存1到2GB即可</p>
-<img src="aio25.png" style="width: 100%;" />
+<img srcset="/images/previews/f8c798733f5b0e54cfd31e891f153e0e9a4466a4465d102c0e1657ef6a88caac_800.webp 800w, /images/previews/f8c798733f5b0e54cfd31e891f153e0e9a4466a4465d102c0e1657ef6a88caac_1600.webp 887w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/aio25.png" data-original="https://th4uma.github.io/post/pve_op/aio25.png" style="width: 100%;" />
 <p>此处模型选择VirtIO，Linux的支持更好</p>
-<img src="aio26.png" style="width: 100%;" />
+<img srcset="/images/previews/a85fed01ffdc15b08c74e519142a1c18468599b745fd2bdda2be0e9a691d8b1f_800.webp 800w, /images/previews/a85fed01ffdc15b08c74e519142a1c18468599b745fd2bdda2be0e9a691d8b1f_1600.webp 897w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/aio26.png" data-original="https://th4uma.github.io/post/pve_op/aio26.png" style="width: 100%;" />
 <p>然后打开宿主机命令行，输入以下命令导入磁盘：</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -444,43 +450,43 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>出现成功提示说明磁盘添加成功</p>
-<img src="aio29.png" style="width: 100%;" />
+<img src="https://th4uma.github.io/post/pve_op/aio29.png" data-original="https://th4uma.github.io/post/pve_op/aio29.png" style="width: 100%;" />
 <p>进入<code>pve&gt;100&gt;硬件&gt;未使用的磁盘0</code>，点击添加</p>
-<img src="aio29a.png" style="width: 80%;" />
+<img srcset="/images/previews/e6bb9c8e9e5aeefd85d2d2c9c276b94ba1cf443185597d472b4fd22326f23ced_800.webp 743w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/aio29a.png" data-original="https://th4uma.github.io/post/pve_op/aio29a.png" style="width: 80%;" />
 <p>选中硬盘，选择<code>磁盘操作&gt;调整大小</code>，将大小设置为<code>5GB</code></p>
-<img src="aio29b.png" style="width: 90%;" />
+<img srcset="/images/previews/67ef4ec4d06e42268db2a0e1b8f8942228fba8925809ce1fdc29a213fb01041f_800.webp 800w, /images/previews/67ef4ec4d06e42268db2a0e1b8f8942228fba8925809ce1fdc29a213fb01041f_1600.webp 886w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/aio29b.png" data-original="https://th4uma.github.io/post/pve_op/aio29b.png" style="width: 90%;" />
 <h2 id="网络配置">网络配置
 </h2><h3 id="虚拟网络拓扑">虚拟网络拓扑
 </h3><blockquote>
-<p>在路由器中，WAN口连接上游网络，LAN口提供局域网服务。在 PVE 虚拟机中运行 OpenWrt 时，需要先为虚拟机分配物理网卡，让 OpenWrt 识别并设置对应的WAN或LAN口，从而形成完整网络</p>
+<p>在路由器中，WAN口连接上游网络，LAN口提供局域网服务。在PVE虚拟机中运行OpenWrt时，需要先为虚拟机分配物理网卡，让OpenWrt识别并设置对应的WAN或LAN口，从而形成完整网络</p>
 </blockquote>
 <p>进入<code>pve&gt;系统&gt;网络&gt;创建&gt;Linux Bridge</code>，然后选择好桥接端口，依次添加所有网口后，重启PVE</p>
-<img src="aio31.png" style="width: 100%;" />
+<img srcset="/images/previews/50c6c6f239d4fc1bb3e17b006d7bd5b601ec5d7c17bf19a76f503223b71fc7be_800.webp 800w, /images/previews/50c6c6f239d4fc1bb3e17b006d7bd5b601ec5d7c17bf19a76f503223b71fc7be_1600.webp 1488w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/aio31.png" data-original="https://th4uma.github.io/post/pve_op/aio31.png" style="width: 100%;" />
 <p>进入<code>pve&gt;100&gt;硬件&gt;添加&gt;网络设备</code>，将刚刚设置好的接口全部添加</p>
-<img src="aio30.png" style="width: 100%;" />
+<img srcset="/images/previews/765909b31ceaef46a484f4a2ceaeadd5d238064cd35b14648014ef7b94637946_800.webp 800w, /images/previews/765909b31ceaef46a484f4a2ceaeadd5d238064cd35b14648014ef7b94637946_1600.webp 1109w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/aio30.png" data-original="https://th4uma.github.io/post/pve_op/aio30.png" style="width: 100%;" />
 <h3 id="启动">启动
 </h3><p>在<code>pve&gt;100&gt;选项&gt;引导顺序</code>中，将scsi0设置到第一位并启用</p>
-<img src="aio32.png" style="width: 80%;" />
+<img srcset="/images/previews/c80184b3171a9155a84f72855db32fde5d6e0c1916ab6b45533368e06509743c_800.webp 796w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/aio32.png" data-original="https://th4uma.github.io/post/pve_op/aio32.png" style="width: 80%;" />
 <p>将<code>开机自启动</code>设为是</p>
-<img src="aio35.png" style="width: 100%;" />
+<img srcset="/images/previews/2f0f943dca9f9c6f2ce0d820035403b900f99df9f178ea4d37f0a45712e953a7_800.webp 800w, /images/previews/2f0f943dca9f9c6f2ce0d820035403b900f99df9f178ea4d37f0a45712e953a7_1600.webp 1219w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/aio35.png" data-original="https://th4uma.github.io/post/pve_op/aio35.png" style="width: 100%;" />
 <p>右上角启动虚拟机，进入控制台，等一会显示<code>please press enter</code>后按回车，显示如下画面就说明启动成功</p>
-<img src="aio33.png" style="width: 70%;" />
+<img srcset="/images/previews/2feadfc7a43bb0732a4a6c9404e88699cb06fa070ab5de1bad1addb24da8dc3c_800.webp 800w, /images/previews/2feadfc7a43bb0732a4a6c9404e88699cb06fa070ab5de1bad1addb24da8dc3c_1600.webp 846w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/aio33.png" data-original="https://th4uma.github.io/post/pve_op/aio33.png" style="width: 70%;" />
 <h3 id="更改默认lan-ip">更改默认LAN IP
 </h3><blockquote>
-<p>OpenWrt 默认使用 <strong>192.168.1.1</strong> 并开启 DHCP，直接接入原有网络往往会与光猫或旧主路由冲突。因为我准备让 OpenWrt 成为新的主路由，所以只需在首次启动后把 LAN 地址改成计划使用的网段。完成修改并重启后，就可以安全接入主网络，不会再出现地址或 DHCP 冲突</p>
+<p>OpenWrt默认使用 <strong>192.168.1.1</strong> 并开启DHCP，直接接入原有网络往往会与光猫或旧主路由冲突。因为我准备让OpenWrt成为新的主路由，所以只需在首次启动后把LAN地址改成计划使用的网段。完成修改并重启后，就可以安全接入主网络，不会再出现地址或DHCP冲突</p>
 </blockquote>
 <p>输入<code>vi /etc/config/network</code>，进入vi编辑画面后按<code>i</code>进入编辑状态，对LAN IP进行修改，我这里改成了<code>192.168.10.1</code></p>
-<img src="aio34.png" style="width: 50%;" />
+<img srcset="/images/previews/cd1c9c1c35834e4db680e4f76958ae65530c29eb4c76f74b9f9f85c81e8f5e46_800.webp 496w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/aio34.png" data-original="https://th4uma.github.io/post/pve_op/aio34.png" style="width: 50%;" />
 <p>修改完毕后，按ESC键退出编辑模式，这时输入<code>:wq</code> ，然后enter保存，最后输入<code>reboot</code>重启</p>
 <p>浏览器访问设置的IP进入OpenWrt管理界面，输入密码登录，<a class="link" href="/post/aio/#%e9%99%84%e7%ae%a1%e7%90%86%e7%95%8c%e9%9d%a2%e6%97%a0%e6%b3%95%e8%bf%9b%e5%85%a5%e7%9a%84%e8%a7%a3%e5%86%b3%e6%96%b9%e6%b3%95" >若无法访问可尝试此方法</a></p>
-<img src="aio37.png" style="width: 100%;" />
-<h3 id="pve-管理地址迁移">PVE 管理地址迁移
+<img srcset="/images/previews/f95d0927dc5e621c14dad4a713421f46b1f851c771c9826a12df147b49923666_800.webp 800w, /images/previews/f95d0927dc5e621c14dad4a713421f46b1f851c771c9826a12df147b49923666_1600.webp 1292w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/aio37.png" data-original="https://th4uma.github.io/post/pve_op/aio37.png" style="width: 100%;" />
+<h3 id="pve管理地址迁移">PVE管理地址迁移
 </h3><blockquote>
-<p>PVE 的管理口和 OpenWrt 的 LAN 默认不在同一个网段，设备进入 LAN 后就访问不到 PVE。把 PVE 管理 IP 改到 LAN 网段，任何 LAN 口就都能同时管理 PVE 和 OpenWrt</p>
-<p><strong>注意：在修改 vmbr0 前，必须确认 OpenWrt LAN 已经绑定到 vmbr0，否则 PVE 会直接从网络消失</strong></p>
+<p>PVE的管理口和OpenWrt的LAN默认不在同一个网段，设备进入LAN后就访问不到PVE。把PVE管理IP改到LAN网段，任何LAN口就都能同时管理PVE和OpenWrt</p>
+<p><strong>注意：在修改vmbr0前，必须确认OpenWrt LAN已经绑定到vmbr0，否则PVE会直接从网络消失</strong></p>
 </blockquote>
 <p>进入<code>pve&gt;系统&gt;网络&gt;vmbr0</code>，做如图修改，此时新的管理地址变成了<code>https://192.168.10.99:8006/</code>，当你可以同时进入OpenWRT和PVE的管理界面时，说明设置成功</p>
-<img src="op1.png" style="width: 80%;" />
+<img srcset="/images/previews/fa7af41d5231bc71b131a88330f292bdcd76abad487f959d3971ab80583ec135_800.webp 741w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/op1.png" data-original="https://th4uma.github.io/post/pve_op/op1.png" style="width: 80%;" />
 <h3 id="设置lan口和wan口">设置LAN口和WAN口
 </h3><blockquote>
 <p><strong>注意</strong>：OpenWRT中显示的网口编号不等于物理网口编号，具体编号需要看映射情况，推荐做一个下表来直观显示映射情况</p>
@@ -527,13 +533,13 @@ unicode: "f6d2"
 	</tbody>
 </table></div>
 <p>进入OpenWrt管理界面，<code>network&gt;interfaces&gt;wan&gt;edit</code>，然后将device改成需要的WAN口，右下角保存</p>
-<img src="op2.png" style="width: 100%;" />
+<img srcset="/images/previews/07854a0d2880cfdf15d233f2a3215187509876f50894f74cbaa7e25dd1239110_800.webp 800w, /images/previews/07854a0d2880cfdf15d233f2a3215187509876f50894f74cbaa7e25dd1239110_1600.webp 1121w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/op2.png" data-original="https://th4uma.github.io/post/pve_op/op2.png" style="width: 100%;" />
 <p>进入<code>devices&gt;br-lan&gt;configure</code>，勾选需要的LAN口，右下角保存，然后点击<code>Save &amp; Apply</code></p>
-<img src="op3.png" style="width: 100%;" />
+<img srcset="/images/previews/3412f595f8d15738c09fdb8df89dac15dd166f7d54a92dddda4c791d8d8e4fc6_800.webp 800w, /images/previews/3412f595f8d15738c09fdb8df89dac15dd166f7d54a92dddda4c791d8d8e4fc6_1600.webp 1117w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/op3.png" data-original="https://th4uma.github.io/post/pve_op/op3.png" style="width: 100%;" />
 <p>用网线将WAN口连接到光猫或者上级路由器，WAN这里显示IP地址说明配置完成，这时候就可以上网了</p>
-<img src="op7.png" style="width: 100%;" />
-<h3 id="设置时区和-ntp">设置时区和 NTP
-</h3><p>在<code>系统&gt;常规设置</code>里把时区改成 <code>Asia/Shanghai</code></p>
+<img srcset="/images/previews/6fa4703d31ba5196e0134cee436d773d8ecf92a4ddca593f08aed5f61270b0ea_800.webp 800w, /images/previews/6fa4703d31ba5196e0134cee436d773d8ecf92a4ddca593f08aed5f61270b0ea_1600.webp 1218w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/op7.png" data-original="https://th4uma.github.io/post/pve_op/op7.png" style="width: 100%;" />
+<h3 id="设置时区和ntp">设置时区和NTP
+</h3><p>在<code>系统&gt;常规设置</code>里把时区改成<code>Asia/Shanghai</code></p>
 <p>在<code>系统&gt;时间同步</code>里删除默认的NTP服务器，换成速度更快的</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -553,7 +559,7 @@ unicode: "f6d2"
 <p>OpenWrt官方服务器在国外，直连更新安装会比较慢，所以要先更换国内源</p>
 </blockquote>
 <p>进入OpenWrt管理界面，<code>system&gt;software&gt;configure opkg</code></p>
-<img src="op4.png" style="width: 80%;" />
+<img src="https://th4uma.github.io/post/pve_op/op4.png" data-original="https://th4uma.github.io/post/pve_op/op4.png" style="width: 80%;" />
 <p>将<code>/etc/opkg/distfeeds.conf</code>中的地址，将网址中的<code>downloads.openwrt.org</code>全部替换成<code>mirrors.tuna.tsinghua.edu.cn/openwrt</code>，点击Save保存，我的版本修改好是这样的</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -580,14 +586,14 @@ unicode: "f6d2"
 <p>OpenWrt每次重启后可用插件列表都会清空，要安装或者更新插件需要手动更新</p>
 </blockquote>
 <p>点击software界面的<code>Update lists…</code></p>
-<img src="op5.png" style="width: 100%;" />
+<img srcset="/images/previews/8c1a4233dbbe9a3c44743031e686c08494ac725736f4592dcc8edd1454230fac_800.webp 800w, /images/previews/8c1a4233dbbe9a3c44743031e686c08494ac725736f4592dcc8edd1454230fac_1600.webp 1232w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/op5.png" data-original="https://th4uma.github.io/post/pve_op/op5.png" style="width: 100%;" />
 <p>更新成功</p>
-<img src="op6.png" style="width: 60%;" />
+<img src="https://th4uma.github.io/post/pve_op/op6.png" data-original="https://th4uma.github.io/post/pve_op/op6.png" style="width: 60%;" />
 <h3 id="安装中文插件">安装中文插件
 </h3><p>在插件过滤框里面输入<code>zh-cn</code>筛选中文界面插件，然后点击下载</p>
-<img src="op8.png" style="width: 100%;" />
+<img srcset="/images/previews/4ae75e83d377c486ec48232461a89f18210d2dc2de9b04194b5e90962a1f12e5_800.webp 800w, /images/previews/4ae75e83d377c486ec48232461a89f18210d2dc2de9b04194b5e90962a1f12e5_1600.webp 1197w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/op8.png" data-original="https://th4uma.github.io/post/pve_op/op8.png" style="width: 100%;" />
 <p>安装好后刷新，页面就变成了中文，此时再输入<code>zh-cn</code>筛选会看到更多中文插件</p>
-<img src="op9.png" style="width: 100%;" />
+<img srcset="/images/previews/f1fd836fa68bb3a85e2d5a0d2990380d2e2985b9df60589f983a35f8ec08bd14_800.webp 800w, /images/previews/f1fd836fa68bb3a85e2d5a0d2990380d2e2985b9df60589f983a35f8ec08bd14_1600.webp 1208w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/op9.png" data-original="https://th4uma.github.io/post/pve_op/op9.png" style="width: 100%;" />
 <h2 id="扩容">扩容
 </h2><blockquote>
 <p>OpenWrt默认只会分配100M空间用于安装插件，所以需要给空间扩容</p>
@@ -616,19 +622,19 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>重启完成后再次进入网页管理页面，打开系统下拉菜单，会多出来一个挂载点选项说明安装成功</p>
-<img src="op10.png" style="width: 50%;" />
+<img srcset="/images/previews/94b66b5da7c7486c7a5382cd0299cd58945b50c59b577e3a36f5696d0a464ce8_800.webp 517w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/op10.png" data-original="https://th4uma.github.io/post/pve_op/op10.png" style="width: 50%;" />
 <h3 id="配置扩容分区">配置扩容分区
 </h3><p>控制台输入<code>cfdisk</code>进入下方界面，选择<code>Free space</code>，下方选中<code>New</code>后回车，输入<code>5G</code>回车</p>
-<img src="op11.png" style="width: 100%;" />
+<img srcset="/images/previews/8f60e47133c4e88398fef1a1b1cc10727fc736c61489f61f2915be19928b7cc3_800.webp 800w, /images/previews/8f60e47133c4e88398fef1a1b1cc10727fc736c61489f61f2915be19928b7cc3_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/op11.png" data-original="https://th4uma.github.io/post/pve_op/op11.png" style="width: 100%;" />
 <p>可以发现新分出了一块5G大小的空间<code>/dev/sda3</code>，选中后下方选择<code>write</code>回车，输入<code>yes</code>确定，然后选择<code>Quit</code>退出。</p>
-<img src="op12.png" style="width: 100%;" />
+<img srcset="/images/previews/93e4bf07eb67b6ce47106f23d94e62fddb20596831c243ab9630f0f467e13506_800.webp 800w, /images/previews/93e4bf07eb67b6ce47106f23d94e62fddb20596831c243ab9630f0f467e13506_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/op12.png" data-original="https://th4uma.github.io/post/pve_op/op12.png" style="width: 100%;" />
 <p>输入<code>mkfs.ext4 /dev/sda3</code>，用ext4的文件系统格式对该区域格式化</p>
-<img src="op13.png" style="width: 80%;" />
+<img srcset="/images/previews/daf8f8eced73559d457ebf68d8c0a0ca30a410cecced6e56c6dffc0677e63312_800.webp 709w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/op13.png" data-original="https://th4uma.github.io/post/pve_op/op13.png" style="width: 80%;" />
 <h3 id="复制根目录">复制根目录
 </h3><p>回到网页管理页面，进入<code>系统&gt;挂载点</code>，点击<code>挂载已连接的设备</code>刷新硬盘信息，然后下拉到<code>挂载点</code>，可以看到<code>/dev/sda3</code>出现在最下方</p>
-<img src="op14.png" style="width: 100%;" />
+<img srcset="/images/previews/003c3ede16397424c5fb5cd5d7b6e21f1e159ec0b6dc4b0a8242571ffba959c4_800.webp 800w, /images/previews/003c3ede16397424c5fb5cd5d7b6e21f1e159ec0b6dc4b0a8242571ffba959c4_1600.webp 1186w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/op14.png" data-original="https://th4uma.github.io/post/pve_op/op14.png" style="width: 100%;" />
 <p>点击<code>编辑</code>，勾选<code>启用</code>，挂载点选择<code>作为根文件系统使用</code>，复制根目录准备中的内容并将中间的<code>/dev/sda1</code>改成自己的分区路径，我的是<code>/dev/sda3</code>。点击保存，再点击右下角保存并应用</p>
-<img src="op15.png" style="width: 100%;" />
+<img srcset="/images/previews/7087796a94683e976c61b219f6c1bcee230bbade908ec9190b74152199d77e9a_800.webp 800w, /images/previews/7087796a94683e976c61b219f6c1bcee230bbade908ec9190b74152199d77e9a_1600.webp 1123w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/op15.png" data-original="https://th4uma.github.io/post/pve_op/op15.png" style="width: 100%;" />
 <p>回到命令行，将修改完成的内容复制进去，这个操作是将原来根目录的文件全都复制到新的分区，然后重启</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -651,7 +657,7 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>在网页管理页面，进入<code>系统&gt;软件包</code>，可以看到磁盘空间变成了4.84GiB，扩容成功</p>
-<img src="op16.png" style="width: 100%;" />
+<img srcset="/images/previews/fefa6a8253d34c1f84d35e19c58382e5472d76ddbb40e15660c34931b4721226_800.webp 800w, /images/previews/fefa6a8253d34c1f84d35e19c58382e5472d76ddbb40e15660c34931b4721226_1600.webp 1179w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/op16.png" data-original="https://th4uma.github.io/post/pve_op/op16.png" style="width: 100%;" />
 <blockquote>
 <p>基础配置完成后，可以根据需求安装各类插件，详见<a class="link" href="https://th4uma.github.io/post/op_add"  target="_blank" rel="noopener"
     >OpenWrt插件推荐与配置</a></p>
@@ -660,17 +666,17 @@ unicode: "f6d2"
 </h2><p>我学校的校园网是深澜认证，连接网络后会自动跳转到网页认证界面，输入学号和密码就可以上网。而认证失效的情况，大概一学期只会出现几次，所以我不需要安装自动认证脚本，只需要修改wan口的MAC地址为认证成功电脑的MAC地址即可</p>
 <h3 id="修改mac地址">修改MAC地址
 </h3><p><code>网络&gt;设备&gt;wan口</code>，点击配置，把MAC地址改成电脑的MAC</p>
-<img src="op40.png" style="width: 40%;" />
+<img srcset="/images/previews/2a22a8e1156bc3519b9dd195b060be727bfed62c17553dc339653943cfb74a56_800.webp 313w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/op40.png" data-original="https://th4uma.github.io/post/pve_op/op40.png" style="width: 40%;" />
 <h3 id="禁用ipv6">禁用IPv6
 </h3><p>由于校园网不支持IPv6，如果不禁用，会无法访问支持IPv6的网站</p>
 <p>在<code>网络&gt;接口</code>中，删除<code>WAN6</code>这个接口</p>
-<img src="op41.png" style="width: 90%;" />
-<p>在<code>LAN&gt;编辑&gt;DHCP服务器&gt;IPv6设置</code>中，将<code>RA 服务</code>，<code>DHCPv6 服务</code> ，<code>NDP 代理</code> 选择 <code>已禁用</code></p>
-<img src="op42.png" style="width: 90%;" />
-<p>然后点击<code>高级设置</code>，把 <code>IPv6 分配长度</code>选择<code>已禁用</code>，最后保存并应用</p>
-<img src="op43.png" style="width: 70%;" />
+<img srcset="/images/previews/fdd1ebfac77fab5e09068e149ec942ce93058e416189f5cd34d7b496e281a22a_800.webp 800w, /images/previews/fdd1ebfac77fab5e09068e149ec942ce93058e416189f5cd34d7b496e281a22a_1600.webp 851w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/op41.png" data-original="https://th4uma.github.io/post/pve_op/op41.png" style="width: 90%;" />
+<p>在<code>LAN&gt;编辑&gt;DHCP服务器&gt;IPv6设置</code>中，将<code>RA 服务</code>，<code>DHCPv6 服务</code> ，<code>NDP 代理</code>选择<code>已禁用</code></p>
+<img srcset="/images/previews/ff82fa0c78c59b207d3f9804f69c3531bc5f4837be675f3c936e0af00728e8c3_800.webp 800w, /images/previews/ff82fa0c78c59b207d3f9804f69c3531bc5f4837be675f3c936e0af00728e8c3_1600.webp 804w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/op42.png" data-original="https://th4uma.github.io/post/pve_op/op42.png" style="width: 90%;" />
+<p>然后点击<code>高级设置</code>，把<code>IPv6 分配长度</code>选择<code>已禁用</code>，最后保存并应用</p>
+<img srcset="/images/previews/cf93abbad456b91c01f5ba970b1628c3699d9bce959739ab6722b5976fb96c02_800.webp 800w, /images/previews/cf93abbad456b91c01f5ba970b1628c3699d9bce959739ab6722b5976fb96c02_1600.webp 806w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/op43.png" data-original="https://th4uma.github.io/post/pve_op/op43.png" style="width: 70%;" />
 <p>在<code>网络&gt;防火墙&gt;通信规则</code>中，把所有为<code>入站IPv6</code>或<code>转发IPv6</code>或<code>出站IPv6</code>的<code>启用</code>放弃勾选，然后保存并应用</p>
-<img src="op44.png" style="width: 100%;" />
+<img srcset="/images/previews/d34a9609ce9fd2090753a49b716f3425dc4b84c0d371c906e979e1cdec4ed429_800.webp 800w, /images/previews/d34a9609ce9fd2090753a49b716f3425dc4b84c0d371c906e979e1cdec4ed429_1600.webp 849w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/pve_op/op44.png" data-original="https://th4uma.github.io/post/pve_op/op44.png" style="width: 100%;" />
 <p>进入<code>pve&gt;100&gt;控制台</code>，输入下列命令，回车执行</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -714,7 +720,7 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">sysctl -p /etc/sysctl.conf
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="op45.png" style="width: 100%;" />
+</div><img src="https://th4uma.github.io/post/pve_op/op45.png" data-original="https://th4uma.github.io/post/pve_op/op45.png" style="width: 100%;" />
 <p>然后重启路由器，就可以访问之前打不开的网页了</p>
 <h2 id="参考">参考
 </h2><p><a class="link" href="https://blog.csdn.net/u012374381/article/details/130650909"  target="_blank" rel="noopener"
@@ -726,6 +732,28 @@ unicode: "f6d2"
 <p><a class="link" href="https://www.cnblogs.com/NueXini/p/15707858.html"  target="_blank" rel="noopener"
     >OpenWrt之关闭IPv6 - 虐心i - 博客园</a></p>
 
+    <script>
+    
+    {
+        const content = document.currentScript.parentElement;
+        content.addEventListener('click', event => {
+            if (event.target.closest('img[data-original]')) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+            }
+        }, true);
+        content.addEventListener('dblclick', event => {
+            const image = event.target.closest('img[data-original]');
+            if (!image) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            const sources = image.closest('picture')?.querySelectorAll('source[data-original]') || [];
+            const source = Array.from(sources).find(source => source.srcset.split(',').some(candidate =>
+                new URL(candidate.trim().split(/\s+/)[0], document.baseURI).href === image.currentSrc));
+            window.open(source?.dataset.original || image.dataset.original, '_blank', 'noopener');
+        }, true);
+    }
+    </script>
 </section>
 
 
@@ -803,7 +831,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/op1.jpg" loading="lazy" data-key="" data-hash="/images/cover/op1.jpg"/>
+                    <img src="/images/previews/d03bce18514f782182229e54db8c124a131e37b7a73961891747ba8710a814a3_800.webp" loading="lazy" data-key="" data-hash="/images/previews/d03bce18514f782182229e54db8c124a131e37b7a73961891747ba8710a814a3_800.webp"/>
                 
             </div>
         
@@ -822,7 +850,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/aio.jpg" loading="lazy" data-key="" data-hash="/images/cover/aio.jpg"/>
+                    <img src="/images/previews/c27b8b6a7ddd7d815abd2a7dad3c14c8f135dcf8e03c4ad0e704a73e477afbcf_800.webp" loading="lazy" data-key="" data-hash="/images/previews/c27b8b6a7ddd7d815abd2a7dad3c14c8f135dcf8e03c4ad0e704a73e477afbcf_800.webp"/>
                 
             </div>
         
@@ -841,7 +869,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/firewall1.jpg" loading="lazy" data-key="" data-hash="/images/cover/firewall1.jpg"/>
+                    <img src="/images/previews/0dfee89992753c74042ed81b5728b389a5da6e5cd2f1998c4fcdfacd26733498_800.webp" loading="lazy" data-key="" data-hash="/images/previews/0dfee89992753c74042ed81b5728b389a5da6e5cd2f1998c4fcdfacd26733498_800.webp"/>
                 
             </div>
         
@@ -860,7 +888,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/firewall.jpg" loading="lazy" data-key="" data-hash="/images/cover/firewall.jpg"/>
+                    <img src="/images/previews/e9ba000619b38449d4d5f6f1e08c70e254e2c13ec334ee5cd57ff08f880f7dd7_800.webp" loading="lazy" data-key="" data-hash="/images/previews/e9ba000619b38449d4d5f6f1e08c70e254e2c13ec334ee5cd57ff08f880f7dd7_800.webp"/>
                 
             </div>
         
@@ -879,7 +907,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/mitnick.jpg" loading="lazy" data-key="" data-hash="/images/cover/mitnick.jpg"/>
+                    <img src="/images/previews/f6ac8fb13e189773544e28af7e716c9e48f04c2f4f8714e04b95972fb3e0b618_800.webp" loading="lazy" data-key="" data-hash="/images/previews/f6ac8fb13e189773544e28af7e716c9e48f04c2f4f8714e04b95972fb3e0b618_800.webp"/>
                 
             </div>
         
@@ -1120,7 +1148,7 @@ unicode: "f6d2"
       共发表文章 
       <span class="number-highlight">35</span> 
       篇 ，总计 
-      <span class="number-highlight">172.77</span> 
+      <span class="number-highlight">178.52</span> 
       k 字
   </div>
   <div>
@@ -1283,17 +1311,8 @@ if (busuanziValue) {
     }
   </script>
 
-<script>
-    (function () {
-        const customFont = document.createElement('link');
-        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
 
-        customFont.type = "text/css";
-        customFont.rel = "stylesheet";
 
-        document.head.appendChild(customFont);
-    }());
-</script>
 <div id="particles-js" aria-hidden="true"></div>
 <div id="jsi-flying-fish-container"></div>
 
@@ -1329,9 +1348,9 @@ if (busuanziValue) {
 </style>
 
 
-<script src="/js/renderer.js?v=1795796717"></script>
+<script src="/js/renderer.js?v=1795943585"></script>
 
-<script defer src="/js/codex-bg-motion.js?v=1795796717"></script>
+<script defer src="/js/codex-bg-motion.js?v=1795943585"></script>
 
 
 <script>
@@ -1423,14 +1442,17 @@ if (busuanziValue) {
 
 
 <style>
+ 
 @font-face {
   font-family: 'songti';
-  src: url('/font/songti.ttf') format('opentype');
+  src: url('/font/songti.woff2') format('woff2');
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Ubuntu-R';
-  src: url('/font/Ubuntu-R.ttf') format('opentype');
+  src: url('/font/Ubuntu-R.ttf') format('truetype');
+  font-display: swap;
 }
 
 :root {

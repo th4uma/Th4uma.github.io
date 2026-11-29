@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <html lang="zh-cn" dir="ltr">
     <head><meta charset='utf-8'>
-<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="实验环境\r我使用的是 Ubuntu 24.04.4，基本环境配置见ARP攻击原理学习\n网络结构如下：\n节点 IP 地址 作用 外部主机 10.9.0.5 用来模拟外部访问者 路由器 10.9.0.1（外网口eth0 ）/ 192.168.60.1（内网口eth1） 作为防火墙 内部服务器 192.168.60.5 受防火墙保护 启动实验前先清理容器环境，防止被之前的网络配置干扰\n">
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="实验环境\r我使用的是Ubuntu 24.04.4，基本环境配置见ARP攻击原理学习\n网络结构如下：\n节点 IP地址 作用 外部主机 10.9.0.5 用来模拟外部访问者 路由器 10.9.0.1（外网口eth0 ）/ 192.168.60.1（内网口eth1） 作为防火墙 内部服务器 192.168.60.5 受防火墙保护 启动实验前先清理容器环境，防止被之前的网络配置干扰\n">
 <title>防火墙探索</title>
 
 <link rel='canonical' href='https://th4uma.github.io/post/firewall/'>
 
 <link rel="stylesheet" href="/scss/style.min.ab6163c4f5f051adcf4eef79c8c9c5275e8ab4f0d1f546c83532daf6f8460d4f.css"><meta property='og:title' content="防火墙探索">
-<meta property='og:description' content="实验环境\r我使用的是 Ubuntu 24.04.4，基本环境配置见ARP攻击原理学习\n网络结构如下：\n节点 IP 地址 作用 外部主机 10.9.0.5 用来模拟外部访问者 路由器 10.9.0.1（外网口eth0 ）/ 192.168.60.1（内网口eth1） 作为防火墙 内部服务器 192.168.60.5 受防火墙保护 启动实验前先清理容器环境，防止被之前的网络配置干扰\n">
+<meta property='og:description' content="实验环境\r我使用的是Ubuntu 24.04.4，基本环境配置见ARP攻击原理学习\n网络结构如下：\n节点 IP地址 作用 外部主机 10.9.0.5 用来模拟外部访问者 路由器 10.9.0.1（外网口eth0 ）/ 192.168.60.1（内网口eth1） 作为防火墙 内部服务器 192.168.60.5 受防火墙保护 启动实验前先清理容器环境，防止被之前的网络配置干扰\n">
 <meta property='og:url' content='https://th4uma.github.io/post/firewall/'>
 <meta property='og:site_name' content='Thaumazein&#39;s Shelter'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-06-11T00:52:02&#43;08:00'/><meta property='article:modified_time' content='2026-06-11T00:52:02&#43;08:00'/><meta property='og:image' content='https://th4uma.github.io/images/cover/firewall.jpg' />
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-06-11T00:52:02&#43;08:00'/><meta property='article:modified_time' content='2026-06-11T00:52:02&#43;08:00'/><meta property='og:image' content='https://th4uma.github.io/images/previews/e9ba000619b38449d4d5f6f1e08c70e254e2c13ec334ee5cd57ff08f880f7dd7_800.webp' />
 <meta name="twitter:title" content="防火墙探索">
-<meta name="twitter:description" content="实验环境\r我使用的是 Ubuntu 24.04.4，基本环境配置见ARP攻击原理学习\n网络结构如下：\n节点 IP 地址 作用 外部主机 10.9.0.5 用来模拟外部访问者 路由器 10.9.0.1（外网口eth0 ）/ 192.168.60.1（内网口eth1） 作为防火墙 内部服务器 192.168.60.5 受防火墙保护 启动实验前先清理容器环境，防止被之前的网络配置干扰\n"><meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content='https://th4uma.github.io/images/cover/firewall.jpg' />
+<meta name="twitter:description" content="实验环境\r我使用的是Ubuntu 24.04.4，基本环境配置见ARP攻击原理学习\n网络结构如下：\n节点 IP地址 作用 外部主机 10.9.0.5 用来模拟外部访问者 路由器 10.9.0.1（外网口eth0 ）/ 192.168.60.1（内网口eth1） 作为防火墙 内部服务器 192.168.60.5 受防火墙保护 启动实验前先清理容器环境，防止被之前的网络配置干扰\n"><meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content='https://th4uma.github.io/images/previews/e9ba000619b38449d4d5f6f1e08c70e254e2c13ec334ee5cd57ff08f880f7dd7_800.webp' />
     <link rel="shortcut icon" href="/favicon.ico" />
 
     </head>
@@ -289,11 +289,15 @@ unicode: "f6d2"
             <main class="main full-width">
     <article class="has-image main-article">
     <header class="article-header">
+        
+        
         <div class="article-image">
-            <a href="/post/firewall/">
-                
-                    <img src="/images/cover/firewall.jpg" loading="lazy" alt="Featured image of post 防火墙探索" />
-                
+            <a href="https://th4uma.github.io/images/cover/firewall.jpg"
+                onclick="event.preventDefault()" ondblclick="event.preventDefault();window.open(this.href,'_blank','noopener')">
+                <img src="/images/previews/e9ba000619b38449d4d5f6f1e08c70e254e2c13ec334ee5cd57ff08f880f7dd7_800.webp" data-original="https://th4uma.github.io/images/cover/firewall.jpg"
+                    srcset="/images/previews/e9ba000619b38449d4d5f6f1e08c70e254e2c13ec334ee5cd57ff08f880f7dd7_800.webp 800w, /images/previews/e9ba000619b38449d4d5f6f1e08c70e254e2c13ec334ee5cd57ff08f880f7dd7_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px"
+                    width="1600" height="1067"
+                    loading="lazy" alt="Featured image of post 防火墙探索">
             </a>
         </div>
     
@@ -367,15 +371,17 @@ unicode: "f6d2"
     <section class="article-content">
     
     
+    
+    
     <h2 id="实验环境">实验环境
-</h2><p>我使用的是 Ubuntu 24.04.4，基本环境配置见<a class="link" href="https://th4uma.github.io/post/arp/#%e5%87%86%e5%a4%87"  target="_blank" rel="noopener"
+</h2><p>我使用的是Ubuntu 24.04.4，基本环境配置见<a class="link" href="https://th4uma.github.io/post/arp/#%e5%87%86%e5%a4%87"  target="_blank" rel="noopener"
     >ARP攻击原理学习</a></p>
 <p>网络结构如下：</p>
 <div class="table-wrapper"><table>
 	<thead>
 			<tr>
 					<th>节点</th>
-					<th>IP 地址</th>
+					<th>IP地址</th>
 					<th>作用</th>
 			</tr>
 	</thead>
@@ -449,9 +455,9 @@ unicode: "f6d2"
 </div>
 </div><h2 id="netfilter内核级防火墙">Netfilter内核级防火墙
 </h2><blockquote>
-<p>内核级防火墙和普通应用层过滤不同，是在内核中写一个模块，当包进入内核时就进行处理，拦截位置更靠前。这里需要实现让外部主机无法通过 ping 和 telnet 访问路由器</p>
+<p>内核级防火墙和普通应用层过滤不同，是在内核中写一个模块，当包进入内核时就进行处理，拦截位置更靠前。这里需要实现让外部主机无法通过ping和telnet访问路由器</p>
 </blockquote>
-<p>防火墙的拦截程序在 <code>seedFilter.c</code>，大致逻辑就是注册两个hook，hook1在确认目标是自己时调用打印函数打印包信息，hook2在包进入时调用丢包函数进行判断，丢弃目标 IP 是<code>10.9.0.1</code>的 ICMP 包和 23 端口的 TCP 包</p>
+<p>防火墙的拦截程序在<code>seedFilter.c</code>，大致逻辑就是注册两个hook，hook1在确认目标是自己时调用打印函数打印包信息，hook2在包进入时调用丢包函数进行判断，丢弃目标IP是<code>10.9.0.1</code>的ICMP包和23端口的TCP包</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">  1
@@ -678,7 +684,7 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl"><span class="nf">MODULE_LICENSE</span><span class="p">(</span><span class="s">&#34;GPL&#34;</span><span class="p">);</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>由于容器中没有安装make，新开一个终端，在宿主机进入源码目录，这里面包含 <code>Makefile</code> 和 <code>seedFilter.c</code>。在这里对内核模块进行编译</p>
+</div><p>由于容器中没有安装make，新开一个终端，在宿主机进入源码目录，这里面包含<code>Makefile</code>和<code>seedFilter.c</code>。在这里对内核模块进行编译</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -709,7 +715,7 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">dmesg -C
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>手动加载模块，然后用 <code>lsmod</code> 查看模块是否加载成功</p>
+</div><p>手动加载模块，然后用<code>lsmod</code>查看模块是否加载成功</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -720,8 +726,8 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">lsmod <span class="p">|</span> grep seedFilter
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="1.png" style="width: 100%;" />
-<p>在外部主机中访问路由器，可以看到外部主机无法收到响应，<code>ping</code>全部丢包，<code>telnet</code> 也一直卡在尝试连接</p>
+</div><img srcset="/images/previews/8a3ad49044eb2705643bccb884c0a69bcf917b4ca9e0203fb4662b40d79153f1_800.webp 689w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/firewall/1.png" data-original="https://th4uma.github.io/post/firewall/1.png" style="width: 100%;" />
+<p>在外部主机中访问路由器，可以看到外部主机无法收到响应，<code>ping</code>全部丢包，<code>telnet</code>也一直卡在尝试连接</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -732,7 +738,7 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">telnet 10.9.0.1
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="2.png" style="width: 90%;" />
+</div><img srcset="/images/previews/fc57c792089117aac6b297c5f8933423bd1b0e2c9d35855bf54b84aa89236b2f_800.webp 674w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/firewall/2.png" data-original="https://th4uma.github.io/post/firewall/2.png" style="width: 90%;" />
 <p>回到路由器中查看内核日志，可以看到丢弃ICMP包和23端口的TCP包的日志，和上面代码对应，说明拦截规则生效</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -742,12 +748,12 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">dmesg <span class="p">|</span> tail -20
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="3.png" style="width: 80%;" />
+</div><img srcset="/images/previews/05c08aefaee04a446e7a9a8dcbacef92e3462b99adfc0056589d0e2ccd29c7b4_800.webp 603w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/firewall/3.png" data-original="https://th4uma.github.io/post/firewall/3.png" style="width: 80%;" />
 <h2 id="无状态防火墙">无状态防火墙
 </h2><blockquote>
-<p>这部分是用 <code>iptables</code> 配置无状态防火墙规则。为了防止外部恶意探测，这里实现让外部主机不能ping通内部服务器，但内部服务器可以正常ping外部主机</p>
+<p>这部分是用<code>iptables</code>配置无状态防火墙规则。为了防止外部恶意探测，这里实现让外部主机不能ping通内部服务器，但内部服务器可以正常ping外部主机</p>
 </blockquote>
-<p>在路由器中配置 <code>FORWARD</code> 链，它负责处理路由器转发的数据包</p>
+<p>在路由器中配置<code>FORWARD</code>链，它负责处理路由器转发的数据包</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -764,12 +770,12 @@ unicode: "f6d2"
 </div>
 </div><p>含义分别是：</p>
 <ul>
-<li>丢掉外网口 <code>eth0</code> 收到的 ICMP 请求包，也就是阻止外部主机 Ping 内部服务器</li>
-<li>正常转发内网口 <code>eth1</code> 收到的 ICMP 请求包，也就是允许内部服务器主动 Ping 外部主机</li>
-<li>正常转发所有 ICMP 响应包，让内部发起的 Ping 能收到响应</li>
-<li>默认策略是 <code>DROP</code>，丢掉所有没有匹配规则的包</li>
+<li>丢掉外网口<code>eth0</code>收到的ICMP请求包，也就是阻止外部主机Ping内部服务器</li>
+<li>正常转发内网口<code>eth1</code>收到的ICMP请求包，也就是允许内部服务器主动Ping外部主机</li>
+<li>正常转发所有ICMP响应包，让内部发起的Ping能收到响应</li>
+<li>默认策略是<code>DROP</code>，丢掉所有没有匹配规则的包</li>
 </ul>
-<p>在外部主机中 Ping 内部服务器，全部丢包</p>
+<p>在外部主机中Ping内部服务器，全部丢包</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -778,8 +784,8 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">ping 192.168.60.5
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="4.png" style="width: 90%;" />
-<p>在内部服务器中 Ping 外部主机，全部成功，说明达到了防火墙的目的</p>
+</div><img srcset="/images/previews/04187a0d60c431d4002d796f939d1a7127524f078d564fffd584c8dd1457f384_800.webp 667w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/firewall/4.png" data-original="https://th4uma.github.io/post/firewall/4.png" style="width: 90%;" />
+<p>在内部服务器中Ping外部主机，全部成功，说明达到了防火墙的目的</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -788,12 +794,12 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">ping 10.9.0.5
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="5.png" style="width: 80%;" />
+</div><img srcset="/images/previews/c480af1809d029efca7ac74c881e3f86799a3a9e6bc5820a0fc970641a6ec88c_800.webp 629w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/firewall/5.png" data-original="https://th4uma.github.io/post/firewall/5.png" style="width: 80%;" />
 <h2 id="网络流量限速">网络流量限速
 </h2><blockquote>
-<p>前两个部分都是直接丢弃所有外部特定流量，适用于不可访问的服务器，而这部分适用于可访问服务器。这里用 <code>iptables</code> 的 <code>limit</code> 模块限制特定源 IP 的发包速率，防止受到 ICMP 泛洪攻击</p>
+<p>前两个部分都是直接丢弃所有外部特定流量，适用于不可访问的服务器，而这部分适用于可访问服务器。这里用<code>iptables</code>的<code>limit</code>模块限制特定源IP的发包速率，防止受到ICMP泛洪攻击</p>
 </blockquote>
-<p>先清空之前的 <code>FORWARD</code> 规则</p>
+<p>先清空之前的<code>FORWARD</code>规则</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -817,11 +823,11 @@ unicode: "f6d2"
 </div>
 </div><p>含义分别是：</p>
 <ul>
-<li>对于<code>10.9.0.5</code>这个 IP 发出的 ICMP 包，只允许平均每分钟 10 个包通过，并允许最开始突发通过 5 个包</li>
-<li>丢掉<code>10.9.0.5</code>这个 IP 的其他 ICMP 包</li>
+<li>对于<code>10.9.0.5</code>这个IP发出的ICMP包，只允许平均每分钟10个包通过，并允许最开始突发通过5个包</li>
+<li>丢掉<code>10.9.0.5</code>这个IP的其他ICMP包</li>
 <li>放行其他不匹配前两条规则的包，防止影响其他转发流量</li>
 </ul>
-<p>在外部主机中 Ping 内部服务器</p>
+<p>在外部主机中Ping内部服务器</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -830,12 +836,34 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">ping 192.168.60.5
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="6.png" style="width: 90%;" />
+</div><img srcset="/images/previews/33ec60b1c2159441020dfcf8f9dba8ab41334530b189383566a843dc1957b8df_800.webp 733w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/firewall/6.png" data-original="https://th4uma.github.io/post/firewall/6.png" style="width: 90%;" />
 <p>可以看到前5个包全部通过，这是<code>--limit-burst 5</code>允许的突发流量，之后大约每6秒才会成功返回1个数据包，这就是<code>--limit 10/minute</code>在起限制</p>
 <blockquote>
-<p>现实应用中还可以根据源 IP 和协议类型来设置限速，从而防止DoS。但这种方法无法避免DDoS</p>
+<p>现实应用中还可以根据源IP和协议类型来设置限速，从而防止DoS。但这种方法无法避免DDoS</p>
 </blockquote>
 
+    <script>
+    
+    {
+        const content = document.currentScript.parentElement;
+        content.addEventListener('click', event => {
+            if (event.target.closest('img[data-original]')) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+            }
+        }, true);
+        content.addEventListener('dblclick', event => {
+            const image = event.target.closest('img[data-original]');
+            if (!image) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            const sources = image.closest('picture')?.querySelectorAll('source[data-original]') || [];
+            const source = Array.from(sources).find(source => source.srcset.split(',').some(candidate =>
+                new URL(candidate.trim().split(/\s+/)[0], document.baseURI).href === image.currentSrc));
+            window.open(source?.dataset.original || image.dataset.original, '_blank', 'noopener');
+        }, true);
+    }
+    </script>
 </section>
 
 
@@ -913,7 +941,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/firewall1.jpg" loading="lazy" data-key="" data-hash="/images/cover/firewall1.jpg"/>
+                    <img src="/images/previews/0dfee89992753c74042ed81b5728b389a5da6e5cd2f1998c4fcdfacd26733498_800.webp" loading="lazy" data-key="" data-hash="/images/previews/0dfee89992753c74042ed81b5728b389a5da6e5cd2f1998c4fcdfacd26733498_800.webp"/>
                 
             </div>
         
@@ -932,7 +960,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/mitnick.jpg" loading="lazy" data-key="" data-hash="/images/cover/mitnick.jpg"/>
+                    <img src="/images/previews/f6ac8fb13e189773544e28af7e716c9e48f04c2f4f8714e04b95972fb3e0b618_800.webp" loading="lazy" data-key="" data-hash="/images/previews/f6ac8fb13e189773544e28af7e716c9e48f04c2f4f8714e04b95972fb3e0b618_800.webp"/>
                 
             </div>
         
@@ -951,7 +979,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/tcp.jpg" loading="lazy" data-key="" data-hash="/images/cover/tcp.jpg"/>
+                    <img src="/images/previews/757b9324d5927b81081e764e30ea65f40da92273450851366707e6528d111de3_800.webp" loading="lazy" data-key="" data-hash="/images/previews/757b9324d5927b81081e764e30ea65f40da92273450851366707e6528d111de3_800.webp"/>
                 
             </div>
         
@@ -970,7 +998,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/icmp.jpg" loading="lazy" data-key="" data-hash="/images/cover/icmp.jpg"/>
+                    <img src="/images/previews/7d1c0fe361e3eefe64f881398398fa42a4bd727e85a923b117920c8349869040_800.webp" loading="lazy" data-key="" data-hash="/images/previews/7d1c0fe361e3eefe64f881398398fa42a4bd727e85a923b117920c8349869040_800.webp"/>
                 
             </div>
         
@@ -989,7 +1017,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/dns.jpg" loading="lazy" data-key="" data-hash="/images/cover/dns.jpg"/>
+                    <img src="/images/previews/51620761dacb75e7db244fafa06c529e08f495f19f2ddef0254a93a96ebace85_800.webp" loading="lazy" data-key="" data-hash="/images/previews/51620761dacb75e7db244fafa06c529e08f495f19f2ddef0254a93a96ebace85_800.webp"/>
                 
             </div>
         
@@ -1230,7 +1258,7 @@ unicode: "f6d2"
       共发表文章 
       <span class="number-highlight">35</span> 
       篇 ，总计 
-      <span class="number-highlight">172.77</span> 
+      <span class="number-highlight">178.52</span> 
       k 字
   </div>
   <div>
@@ -1393,17 +1421,8 @@ if (busuanziValue) {
     }
   </script>
 
-<script>
-    (function () {
-        const customFont = document.createElement('link');
-        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
 
-        customFont.type = "text/css";
-        customFont.rel = "stylesheet";
 
-        document.head.appendChild(customFont);
-    }());
-</script>
 <div id="particles-js" aria-hidden="true"></div>
 <div id="jsi-flying-fish-container"></div>
 
@@ -1439,9 +1458,9 @@ if (busuanziValue) {
 </style>
 
 
-<script src="/js/renderer.js?v=1795796716"></script>
+<script src="/js/renderer.js?v=1795943580"></script>
 
-<script defer src="/js/codex-bg-motion.js?v=1795796716"></script>
+<script defer src="/js/codex-bg-motion.js?v=1795943580"></script>
 
 
 <script>
@@ -1533,14 +1552,17 @@ if (busuanziValue) {
 
 
 <style>
+ 
 @font-face {
   font-family: 'songti';
-  src: url('/font/songti.ttf') format('opentype');
+  src: url('/font/songti.woff2') format('woff2');
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Ubuntu-R';
-  src: url('/font/Ubuntu-R.ttf') format('opentype');
+  src: url('/font/Ubuntu-R.ttf') format('truetype');
+  font-display: swap;
 }
 
 :root {

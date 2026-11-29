@@ -13,53 +13,53 @@
         <pubDate>Sat, 13 Jun 2026 21:49:02 +0800</pubDate>
         
         <guid>https://th4uma.github.io/post/firewall_vpn/</guid>
-        <description>&lt;img src="https://th4uma.github.io/images/cover/firewall1.jpg" alt="Featured image of post 防火墙翻越" /&gt;&lt;h2 id=&#34;实验环境&#34;&gt;实验环境
-&lt;/h2&gt;&lt;p&gt;我使用的是 Ubuntu 24.04.4，基本环境配置见&lt;a class=&#34;link&#34; href=&#34;https://th4uma.github.io/post/arp/#%e5%87%86%e5%a4%87&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+        <description>&lt;img src="https://th4uma.github.io/images/previews/0dfee89992753c74042ed81b5728b389a5da6e5cd2f1998c4fcdfacd26733498_800.webp" alt="Featured image of post 防火墙翻越" /&gt;&lt;h2 id=&#34;实验环境&#34;&gt;实验环境
+&lt;/h2&gt;&lt;p&gt;我使用的是Ubuntu 24.04.4，基本环境配置见&lt;a class=&#34;link&#34; href=&#34;https://th4uma.github.io/post/arp/#%e5%87%86%e5%a4%87&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;ARP攻击原理学习&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;网络结构如下：&lt;/p&gt;
 &lt;table&gt;
 	&lt;thead&gt;
 			&lt;tr&gt;
 					&lt;th&gt;节点&lt;/th&gt;
-					&lt;th&gt;IP 地址&lt;/th&gt;
+					&lt;th&gt;IP地址&lt;/th&gt;
 					&lt;th&gt;作用&lt;/th&gt;
 			&lt;/tr&gt;
 	&lt;/thead&gt;
 	&lt;tbody&gt;
 			&lt;tr&gt;
-					&lt;td&gt;A 区主机 1&lt;/td&gt;
+					&lt;td&gt;A区主机1&lt;/td&gt;
 					&lt;td&gt;&lt;code&gt;10.8.0.5&lt;/code&gt;&lt;/td&gt;
-					&lt;td&gt;用来测试从 A 区访问 B 区服务&lt;/td&gt;
+					&lt;td&gt;用来测试从A区访问B区服务&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
-					&lt;td&gt;A 区主机 2&lt;/td&gt;
+					&lt;td&gt;A区主机2&lt;/td&gt;
 					&lt;td&gt;&lt;code&gt;10.8.0.6&lt;/code&gt;&lt;/td&gt;
 					&lt;td&gt;辅助测试&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
-					&lt;td&gt;A 区网关&lt;/td&gt;
+					&lt;td&gt;A区网关&lt;/td&gt;
 					&lt;td&gt;&lt;code&gt;10.8.0.99&lt;/code&gt;&lt;/td&gt;
-					&lt;td&gt;A 区出口，也是 SSH 隧道的一端&lt;/td&gt;
+					&lt;td&gt;A区出口，也是SSH隧道的一端&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
-					&lt;td&gt;B 区服务器 1&lt;/td&gt;
+					&lt;td&gt;B区服务器1&lt;/td&gt;
 					&lt;td&gt;&lt;code&gt;192.168.20.5&lt;/code&gt;&lt;/td&gt;
-					&lt;td&gt;B 区目标服务器，提供 Telnet 服务&lt;/td&gt;
+					&lt;td&gt;B区目标服务器，提供Telnet服务&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
-					&lt;td&gt;B 区服务器 2&lt;/td&gt;
+					&lt;td&gt;B区服务器2&lt;/td&gt;
 					&lt;td&gt;&lt;code&gt;192.168.20.6&lt;/code&gt;&lt;/td&gt;
-					&lt;td&gt;B 区目标服务器，辅助测试&lt;/td&gt;
+					&lt;td&gt;B区目标服务器，辅助测试&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
-					&lt;td&gt;B 区网关&lt;/td&gt;
+					&lt;td&gt;B区网关&lt;/td&gt;
 					&lt;td&gt;&lt;code&gt;192.168.20.99&lt;/code&gt;&lt;/td&gt;
-					&lt;td&gt;B 区出口，也是 SSH 隧道的一端&lt;/td&gt;
+					&lt;td&gt;B区出口，也是SSH隧道的一端&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;中间路由器&lt;/td&gt;
 					&lt;td&gt;&lt;code&gt;10.8.0.11 / 192.168.20.11&lt;/code&gt;&lt;/td&gt;
-					&lt;td&gt;转发 A 区 B 区之间的流量，同时执行防火墙规则&lt;/td&gt;
+					&lt;td&gt;转发A区B区之间的流量，同时执行防火墙规则&lt;/td&gt;
 			&lt;/tr&gt;
 	&lt;/tbody&gt;
 &lt;/table&gt;
@@ -108,7 +108,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;2.png&#34; style=&#34;width: 80%;&#34; /&gt;
-&lt;p&gt;查看中间路由器的路由表，这里可以看到它有两个网卡，&lt;code&gt;eth0&lt;/code&gt;连接 A 区网段&lt;code&gt;10.8.0.0/24&lt;/code&gt;，自己的地址是 &lt;code&gt;10.8.0.11&lt;/code&gt;，&lt;code&gt;eth1&lt;/code&gt;连接 B 区网段&lt;code&gt;192.168.20.0/24&lt;/code&gt;，自己的地址是 &lt;code&gt;192.168.20.11&lt;/code&gt;。说明这个路由器就是两个区域通信的中转&lt;/p&gt;
+&lt;p&gt;查看中间路由器的路由表，这里可以看到它有两个网卡，&lt;code&gt;eth0&lt;/code&gt;连接A区网段&lt;code&gt;10.8.0.0/24&lt;/code&gt;，自己的地址是&lt;code&gt;10.8.0.11&lt;/code&gt;，&lt;code&gt;eth1&lt;/code&gt;连接B区网段&lt;code&gt;192.168.20.0/24&lt;/code&gt;，自己的地址是&lt;code&gt;192.168.20.11&lt;/code&gt;。说明这个路由器就是两个区域通信的中转&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -118,7 +118,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;3.png&#34; style=&#34;width: 80%;&#34; /&gt;
-&lt;p&gt;进入防火墙容器，查看默认的 &lt;code&gt;iptables&lt;/code&gt; 规则&lt;/p&gt;
+&lt;p&gt;进入防火墙容器，查看默认的&lt;code&gt;iptables&lt;/code&gt;规则&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -136,14 +136,14 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;4.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;这部分规则模拟的就是一个简易的公司内网防火墙环境，类比到真实情况，A 就是防火墙外侧网络，可以作为外部访问者或者代理服务器，B 就是受保护的内网。这里重点是看&lt;code&gt;FORWARD&lt;/code&gt;链，也就是路由器转发包的规则，默认策略是 &lt;code&gt;ACCEPT&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;从 A 区方向进来的 TCP 流量中，已经建立的连接和SSH流量，也就是目标端口是&lt;code&gt;22&lt;/code&gt;的流量可以通过，其他普通 TCP 会被丢弃，这样 A 区主机如果直接访问 B 区的 Telnet、HTTP 这类普通 TCP 服务，就会被防火墙阻断&lt;/p&gt;
-&lt;p&gt;从 B 区方向进来的所有流量中，目标是&lt;code&gt;93.184.216.0/24&lt;/code&gt;的流量会被丢弃，这个 IP 在之后的实验中对应的是&lt;code&gt;www.example.com&lt;/code&gt;，这就体现了 B 区主机访问某个网站被防火墙阻断的情况&lt;/p&gt;
+&lt;p&gt;这部分规则模拟的就是一个简易的公司内网防火墙环境，类比到真实情况，A就是防火墙外侧网络，可以作为外部访问者或者代理服务器，B就是受保护的内网。这里重点是看&lt;code&gt;FORWARD&lt;/code&gt;链，也就是路由器转发包的规则，默认策略是&lt;code&gt;ACCEPT&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;从A区方向进来的TCP流量中，已经建立的连接和SSH流量，也就是目标端口是&lt;code&gt;22&lt;/code&gt;的流量可以通过，其他普通TCP会被丢弃，这样A区主机如果直接访问B区的Telnet、HTTP这类普通TCP服务，就会被防火墙阻断&lt;/p&gt;
+&lt;p&gt;从B区方向进来的所有流量中，目标是&lt;code&gt;93.184.216.0/24&lt;/code&gt;的流量会被丢弃，这个IP在之后的实验中对应的是&lt;code&gt;www.example.com&lt;/code&gt;，这就体现了B区主机访问某个网站被防火墙阻断的情况&lt;/p&gt;
 &lt;h2 id=&#34;静态端口转发&#34;&gt;静态端口转发
 &lt;/h2&gt;&lt;blockquote&gt;
-&lt;p&gt;通过建立 SSH 静态隧道，把对本地端口的访问转发到远程内网的特定服务上。这里把 A 区网关的 &lt;code&gt;8000&lt;/code&gt; 端口映射到 &lt;code&gt;192.168.20.5:23&lt;/code&gt;，从而让 A 区主机穿透防火墙，访问 B 区被保护的 Telnet 服务&lt;/p&gt;
+&lt;p&gt;通过建立SSH静态隧道，把对本地端口的访问转发到远程内网的特定服务上。这里把A区网关的&lt;code&gt;8000&lt;/code&gt;端口映射到&lt;code&gt;192.168.20.5:23&lt;/code&gt;，从而让A区主机穿透防火墙，访问B区被保护的Telnet服务&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;新开一个终端窗口，进入 A 区网关容器&lt;/p&gt;
+&lt;p&gt;新开一个终端窗口，进入A区网关容器&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -152,7 +152,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker &lt;span class=&#34;nb&#34;&gt;exec&lt;/span&gt; -it A-10.8.0.99 /bin/bash
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;在 A 区网关上建立 SSH 隧道，目的是将&lt;code&gt;10.8.0.99:8000&lt;/code&gt;映射到&lt;code&gt;192.168.20.5:23&lt;/code&gt;。执行命令后终端会持续运行来维持 SSH 隧道&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;在A区网关上建立SSH隧道，目的是将&lt;code&gt;10.8.0.99:8000&lt;/code&gt;映射到&lt;code&gt;192.168.20.5:23&lt;/code&gt;。执行命令后终端会持续运行来维持SSH隧道&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -166,13 +166,13 @@
 &lt;p&gt;&lt;code&gt;-L&lt;/code&gt;：启用本地端口转发&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;code&gt;0.0.0.0:8000&lt;/code&gt;：让 A 区网关上的 SSH 客户端监听所有网卡上的 &lt;code&gt;8000&lt;/code&gt; 端口&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;0.0.0.0:8000&lt;/code&gt;：让A区网关上的SSH客户端监听所有网卡上的&lt;code&gt;8000&lt;/code&gt;端口&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;code&gt;192.168.20.5:23&lt;/code&gt;：如果监听到8000端口的连接，就通过 SSH 隧道转发给 B 区网关，B 区网关再连接 B1 的 Telnet 服务&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;192.168.20.5:23&lt;/code&gt;：如果监听到8000端口的连接，就通过SSH隧道转发给B区网关，B区网关再连接B1的Telnet服务&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;code&gt;seed@192.168.20.99&lt;/code&gt;：SSH 连接到 B 区网关&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;seed@192.168.20.99&lt;/code&gt;：SSH连接到B区网关&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;code&gt;-N&lt;/code&gt;：不执行远程命令，只做端口转发&lt;/p&gt;
@@ -182,7 +182,7 @@
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;img src=&#34;5.png&#34; style=&#34;width: 90%;&#34; /&gt;
-&lt;p&gt;新开一个终端进入 A1 容器，通过 A 区网关的 &lt;code&gt;8000&lt;/code&gt; 端口连接 B1 的 Telnet 服务&lt;/p&gt;
+&lt;p&gt;新开一个终端进入A1容器，通过A区网关的&lt;code&gt;8000&lt;/code&gt;端口连接B1的Telnet服务&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -202,7 +202,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;ip -br a
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;可以看到已经成功登录到了 &lt;code&gt;192.168.20.5&lt;/code&gt;的终端&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;可以看到已经成功登录到了&lt;code&gt;192.168.20.5&lt;/code&gt;的终端&lt;/p&gt;
 &lt;img src=&#34;6.png&#34; style=&#34;width: 80%;&#34; /&gt;
 &lt;p&gt;为了观察防火墙视角下的数据包，可以在路由器容器中抓包&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -213,14 +213,14 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;tcpdump -n -i any
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;防火墙主要能看到 &lt;code&gt;10.8.0.99&lt;/code&gt; 到 &lt;code&gt;192.168.20.99:22&lt;/code&gt; 的 SSH 流量，真正的 Telnet 数据被包在 SSH 加密连接内部，防火墙看不到里面访问的是 &lt;code&gt;192.168.20.5:23&lt;/code&gt;，这就是静态端口转发可以绕过防火墙限制的原因&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;防火墙主要能看到&lt;code&gt;10.8.0.99&lt;/code&gt;到&lt;code&gt;192.168.20.99:22&lt;/code&gt;的SSH流量，真正的Telnet数据被包在SSH加密连接内部，防火墙看不到里面访问的是&lt;code&gt;192.168.20.5:23&lt;/code&gt;，这就是静态端口转发可以绕过防火墙限制的原因&lt;/p&gt;
 &lt;img src=&#34;7.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;h2 id=&#34;动态-socks-代理&#34;&gt;动态 SOCKS 代理
+&lt;h2 id=&#34;动态socks代理&#34;&gt;动态SOCKS代理
 &lt;/h2&gt;&lt;blockquote&gt;
-&lt;p&gt;静态端口转发每次只能绑定一个固定目标，而动态端口转发会在本地启动一个 SOCKS 代理，仅指定代理出入口，但访问目标不写死在 SSH 命令里，由 SOCKS 代理命令来传输。因此能让 B 区主机通过 A 区网关作为出口，来访问原本被防火墙拦截的网站&lt;/p&gt;
-&lt;p&gt;SOCKS 代理在应用层，处理的是应用发起的具体访问请求&lt;/p&gt;
+&lt;p&gt;静态端口转发每次只能绑定一个固定目标，而动态端口转发会在本地启动一个SOCKS代理，仅指定代理出入口，但访问目标不写死在SSH命令里，由SOCKS代理命令来传输。因此能让B区主机通过A区网关作为出口，来访问原本被防火墙拦截的网站&lt;/p&gt;
+&lt;p&gt;SOCKS代理在应用层，处理的是应用发起的具体访问请求&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;新开一个终端窗口，进入 B 区网关容器&lt;/p&gt;
+&lt;p&gt;新开一个终端窗口，进入B区网关容器&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -229,7 +229,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker &lt;span class=&#34;nb&#34;&gt;exec&lt;/span&gt; -it B-192.168.20.99 /bin/bash
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;在 B 区网关上建立动态代理隧道，目的是通过 SSH 隧道把请求发到 A 区网关，再让 A 区网关去访问目标。执行命令后终端会持续运行来维持 SSH 隧道&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;在B区网关上建立动态代理隧道，目的是通过SSH隧道把请求发到A区网关，再让A区网关去访问目标。执行命令后终端会持续运行来维持SSH隧道&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -240,17 +240,17 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;ul&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;code&gt;-D&lt;/code&gt;：启用动态端口转发，也就是创建 SOCKS 代理&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;-D&lt;/code&gt;：启用动态端口转发，也就是创建SOCKS代理&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;code&gt;0.0.0.0:9000&lt;/code&gt;：让 B 区网关上的 SSH 客户端监听所有网卡上的 &lt;code&gt;9000&lt;/code&gt; 端口&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;0.0.0.0:9000&lt;/code&gt;：让B区网关上的SSH客户端监听所有网卡上的&lt;code&gt;9000&lt;/code&gt;端口&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;code&gt;seed@10.8.0.99&lt;/code&gt;：SSH 连接到 A 区网关&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;seed@10.8.0.99&lt;/code&gt;：SSH连接到A区网关&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;img src=&#34;8.png&#34; style=&#34;width: 90%;&#34; /&gt;
-&lt;p&gt;进入 B1 容器，修改本地映射，将域名与被防火墙封锁的网段绑定&lt;/p&gt;
+&lt;p&gt;进入B1容器，修改本地映射，将域名与被防火墙封锁的网段绑定&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -271,9 +271,9 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;9.png&#34; style=&#34;width: 90%;&#34; /&gt;
-&lt;p&gt;用 SOCKS5 代理访问网站，这次可以成功拿到网页 HTML 内容。这是因为 B1 会把请求交给 B 区网关的 SOCKS 代理，也就是&lt;code&gt;192.168.20.99:9000&lt;/code&gt;，代理再通过 SSH 隧道把请求发给 A 区网关来访问外部网站&lt;/p&gt;
+&lt;p&gt;用SOCKS5代理访问网站，这次可以成功拿到网页HTML内容。这是因为B1会把请求交给B区网关的SOCKS代理，也就是&lt;code&gt;192.168.20.99:9000&lt;/code&gt;，代理再通过SSH隧道把请求发给A区网关来访问外部网站&lt;/p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;这里使用的是 &lt;code&gt;socks5h&lt;/code&gt;， &lt;code&gt;h&lt;/code&gt; 表示域名解析交给代理端完成。因此 B1 在&lt;code&gt;/etc/hosts&lt;/code&gt; 中对 &lt;code&gt;www.example.com&lt;/code&gt; 的映射主要用来直接访问触发防火墙阻断，而通过 SOCKS 代理访问时，域名可能被代理出口重新解析&lt;/p&gt;
+&lt;p&gt;这里使用的是&lt;code&gt;socks5h&lt;/code&gt;， &lt;code&gt;h&lt;/code&gt;表示域名解析交给代理端完成。因此B1在&lt;code&gt;/etc/hosts&lt;/code&gt;中对&lt;code&gt;www.example.com&lt;/code&gt;的映射主要用来直接访问触发防火墙阻断，而通过SOCKS代理访问时，域名可能被代理出口重新解析&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
@@ -284,15 +284,15 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;10.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;浏览器也是类似的流程，首先在 Firefox 浏览器中如图配置代理&lt;/p&gt;
+&lt;p&gt;浏览器也是类似的流程，首先在Firefox浏览器中如图配置代理&lt;/p&gt;
 &lt;img src=&#34;11.png&#34; style=&#34;width: 80%;&#34; /&gt;
 &lt;p&gt;访问&lt;code&gt;www.example.com&lt;/code&gt;，可以发现页面成功加载了&lt;/p&gt;
 &lt;img src=&#34;12.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;p&gt;关闭SSH隧道，再次访问就发现代理服务器拒绝连接，这和真实网络中的代理是类似的&lt;/p&gt;
 &lt;img src=&#34;13.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;h2 id=&#34;3-层-vpn-隧道&#34;&gt;3 层 VPN 隧道
+&lt;h2 id=&#34;3层vpn隧道&#34;&gt;3层VPN隧道
 &lt;/h2&gt;&lt;blockquote&gt;
-&lt;p&gt;这部分更接近真正 VPN 的工作方式，它会创建一个虚拟网卡 &lt;code&gt;tun0&lt;/code&gt;，然后把数据包放进 SSH 隧道中传输。3层指的是网络层，记录了源IP、目标IP&lt;/p&gt;
+&lt;p&gt;这部分更接近真正VPN的工作方式，它会创建一个虚拟网卡&lt;code&gt;tun0&lt;/code&gt;，然后把数据包放进SSH隧道中传输。3层指的是网络层，记录了源IP、目标IP&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;开始这个部分前，先重启实验容器，清理之前的隧道和路由配置来防止干扰&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -306,7 +306,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;h3 id=&#34;a区访问b区&#34;&gt;A区访问B区
-&lt;/h3&gt;&lt;p&gt;这里先在防火墙上添加规则，禁止 A 区网段直接访问 B 区网段。这个规则是添加在最后的，用于处理不匹配前面几个规则的流量&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;这里先在防火墙上添加规则，禁止A区网段直接访问B区网段。这个规则是添加在最后的，用于处理不匹配前面几个规则的流量&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -317,7 +317,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;iptables -A FORWARD -s 10.8.0.0/24 -d 192.168.20.0/24 -j DROP
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;此时从 A 区网关 ping B1 会失败&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;此时从A区网关ping B1会失败&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -328,9 +328,9 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;14.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;blockquote&gt;
-&lt;p&gt;为了成功访问，A 网关不再把包直接发向 B 区，而是建立 SSH 连接。但由于SSH只是一个通信协议，不参与流量的规划，因此还要在 A 区网关和 B 区网关创建虚拟网卡 &lt;code&gt;tun0&lt;/code&gt;，作用是分离需要代理的流量。这样只需要把访问 B 区网段的流量引到 &lt;code&gt;tun0&lt;/code&gt;，这些数据包就会被 SSH 封装后发到 B 区网关&lt;/p&gt;
+&lt;p&gt;为了成功访问，A网关不再把包直接发向B区，而是建立SSH连接。但由于SSH只是一个通信协议，不参与流量的规划，因此还要在A区网关和B区网关创建虚拟网卡&lt;code&gt;tun0&lt;/code&gt;，作用是分离需要代理的流量。这样只需要把访问B区网段的流量引到&lt;code&gt;tun0&lt;/code&gt;，这些数据包就会被SSH封装后发到B区网关&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;进入 A 区网关容器，用 SSH 的 &lt;code&gt;-w&lt;/code&gt; 参数建立三层 VPN 隧道。执行命令后终端会持续运行来维持 VPN 隧道&lt;/p&gt;
+&lt;p&gt;进入A区网关容器，用SSH的&lt;code&gt;-w&lt;/code&gt;参数建立三层VPN隧道。执行命令后终端会持续运行来维持VPN隧道&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -348,17 +348,17 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;-w 0:0&lt;/code&gt;：启用 SSH 的三层隧道功能，在 A 区和 B 区网关分别创建 &lt;code&gt;tun0&lt;/code&gt; 虚拟网卡&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;root@192.168.20.99&lt;/code&gt;：SSH 连接到 B 区网关，也就是 VPN 隧道出口&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;PermitLocalCommand=yes&lt;/code&gt;：允许 SSH 连接建立后在本地自动执行命令&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;LocalCommand=...&lt;/code&gt;：在 A 区网关上配置 &lt;code&gt;tun0&lt;/code&gt;，分配 &lt;code&gt;192.168.53.88/24&lt;/code&gt;并启动网卡&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;RemoteCommand=...&lt;/code&gt;：在 B 区网关上配置 &lt;code&gt;tun0&lt;/code&gt;，分配 &lt;code&gt;192.168.53.99/24&lt;/code&gt;并启动网卡&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;-w 0:0&lt;/code&gt;：启用SSH的三层隧道功能，在A区和B区网关分别创建&lt;code&gt;tun0&lt;/code&gt;虚拟网卡&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;root@192.168.20.99&lt;/code&gt;：SSH连接到B区网关，也就是VPN隧道出口&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;PermitLocalCommand=yes&lt;/code&gt;：允许SSH连接建立后在本地自动执行命令&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;LocalCommand=...&lt;/code&gt;：在A区网关上配置&lt;code&gt;tun0&lt;/code&gt;，分配&lt;code&gt;192.168.53.88/24&lt;/code&gt;并启动网卡&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;RemoteCommand=...&lt;/code&gt;：在B区网关上配置&lt;code&gt;tun0&lt;/code&gt;，分配&lt;code&gt;192.168.53.99/24&lt;/code&gt;并启动网卡&lt;/li&gt;
 &lt;/ul&gt;
 &lt;img src=&#34;15.png&#34; style=&#34;width: 90%;&#34; /&gt;
 &lt;blockquote&gt;
 &lt;p&gt;上一步只是搭建了传输的基础，但还没有对流量进行规划。这一步需要配置路由，给访问流量和回程流量添加规则&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;进入 A 区网关配置路由。为了避免 SSH 隧道自己的连接进入 &lt;code&gt;tun0&lt;/code&gt;，先给 B 区网关加一条单独的规则来让它走原来的路径，再把访问 B 区网段的流量引入 &lt;code&gt;tun0&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;进入A区网关配置路由。为了避免SSH隧道自己的连接进入&lt;code&gt;tun0&lt;/code&gt;，先给B区网关加一条单独的规则来让它走原来的路径，再把访问B区网段的流量引入&lt;code&gt;tun0&lt;/code&gt;&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -375,7 +375,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;ip route replace 192.168.20.0/24 dev tun0
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;还需要给 B1 配置回程路由，将目标是 &lt;code&gt;192.168.53.0/24&lt;/code&gt; 的回包交给 B 区网关&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;还需要给B1配置回程路由，将目标是&lt;code&gt;192.168.53.0/24&lt;/code&gt;的回包交给B区网关&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -384,7 +384,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker &lt;span class=&#34;nb&#34;&gt;exec&lt;/span&gt; -it B1-192.168.20.5 ip route add 192.168.53.0/24 via 192.168.20.99
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;回到 A 区网关再次 ping B1，此时数据包先进入 &lt;code&gt;tun0&lt;/code&gt;，再被封装进 SSH 连接中，防火墙看到的外层还是 SSH，不会进行拦截，因此成功发送了数据包&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;回到A区网关再次ping B1，此时数据包先进入&lt;code&gt;tun0&lt;/code&gt;，再被封装进SSH连接中，防火墙看到的外层还是SSH，不会进行拦截，因此成功发送了数据包&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -430,7 +430,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;iptables -A FORWARD -s 192.168.20.0/24 -d 104.20.23.0/24 -j DROP
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;将 B1 的本地映射改成 &lt;code&gt;104.20.23.154&lt;/code&gt;&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;将B1的本地映射改成&lt;code&gt;104.20.23.154&lt;/code&gt;&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -450,7 +450,7 @@
 &lt;/div&gt;&lt;img src=&#34;24.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;p&gt;直接访问目标网站被拒绝&lt;/p&gt;
 &lt;img src=&#34;19.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;进入 B 区网关容器，用 SSH 的 &lt;code&gt;-w&lt;/code&gt; 参数建立带 NAT 的三层 VPN 隧道。执行命令后终端会持续运行来维持 VPN 隧道&lt;/p&gt;
+&lt;p&gt;进入B区网关容器，用SSH的&lt;code&gt;-w&lt;/code&gt;参数建立带NAT的三层VPN隧道。执行命令后终端会持续运行来维持VPN隧道&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -474,15 +474,15 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;-w 0:0&lt;/code&gt;：启用 SSH 的三层隧道功能，在 B 区网关和 A 区网关之间创建 &lt;code&gt;tun0&lt;/code&gt; 虚拟网卡&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;root@10.8.0.99&lt;/code&gt;：SSH 连接到 A 区网关，也就是 VPN 隧道出口&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;PermitLocalCommand=yes&lt;/code&gt;：允许 SSH 连接建立后在本地自动执行命令&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;LocalCommand=...&lt;/code&gt;：在 B 区网关上配置 &lt;code&gt;tun0&lt;/code&gt;，分配 &lt;code&gt;192.168.53.88/24&lt;/code&gt;，启动网卡，并把目标网段的流量导入隧道&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;RemoteCommand=...&lt;/code&gt;：在 A 区网关上配置&lt;code&gt;tun0&lt;/code&gt;，分配 &lt;code&gt;192.168.53.99/24&lt;/code&gt;并启动网卡&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;-w 0:0&lt;/code&gt;：启用SSH的三层隧道功能，在B区网关和A区网关之间创建&lt;code&gt;tun0&lt;/code&gt;虚拟网卡&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;root@10.8.0.99&lt;/code&gt;：SSH连接到A区网关，也就是VPN隧道出口&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;PermitLocalCommand=yes&lt;/code&gt;：允许SSH连接建立后在本地自动执行命令&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;LocalCommand=...&lt;/code&gt;：在B区网关上配置&lt;code&gt;tun0&lt;/code&gt;，分配&lt;code&gt;192.168.53.88/24&lt;/code&gt;，启动网卡，并把目标网段的流量导入隧道&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;RemoteCommand=...&lt;/code&gt;：在A区网关上配置&lt;code&gt;tun0&lt;/code&gt;，分配&lt;code&gt;192.168.53.99/24&lt;/code&gt;并启动网卡&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;这里两侧都配置 NAT是为了解决返回路径问题。B 区网关上的NAT会把 B1 发出的流量伪装成 B 区网关的隧道地址 &lt;code&gt;192.168.53.88&lt;/code&gt;，这样 A 区网关会将数据包从 &lt;code&gt;tun0&lt;/code&gt; 送回 B 区网关，网关再根据NAT记录发给B1。A 区网关上的NAT会把从隧道转发出来的流量伪装成 A 区网关的出口地址 &lt;code&gt;10.8.0.99&lt;/code&gt;，这样目标IP的返回包会先回到 A 区网关，再由 NAT 记录转发回隧道&lt;/p&gt;
+&lt;p&gt;这里两侧都配置NAT是为了解决返回路径问题。B区网关上的NAT会把B1发出的流量伪装成B区网关的隧道地址&lt;code&gt;192.168.53.88&lt;/code&gt;，这样A区网关会将数据包从&lt;code&gt;tun0&lt;/code&gt;送回B区网关，网关再根据NAT记录发给B1。A区网关上的NAT会把从隧道转发出来的流量伪装成A区网关的出口地址&lt;code&gt;10.8.0.99&lt;/code&gt;，这样目标IP的返回包会先回到A区网关，再由NAT记录转发回隧道&lt;/p&gt;
 &lt;img src=&#34;17.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;然后给 B1  添加到目标网段的规则，让它访问 &lt;code&gt;104.20.23.0/24&lt;/code&gt; 时先交给 B 区网关&lt;/p&gt;
+&lt;p&gt;然后给B1添加到目标网段的规则，让它访问&lt;code&gt;104.20.23.0/24&lt;/code&gt;时先交给B区网关&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -491,7 +491,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker &lt;span class=&#34;nb&#34;&gt;exec&lt;/span&gt; -it B1-192.168.20.5 ip route add 104.20.23.0/24 via 192.168.20.99
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;在 B1 容器中访问 &lt;code&gt;www.example.com&lt;/code&gt;，直接 &lt;code&gt;curl www.example.com&lt;/code&gt; 可能会变成 IPv6 访问，因此使用下面的命令验证&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;在B1容器中访问&lt;code&gt;www.example.com&lt;/code&gt;，直接&lt;code&gt;curl www.example.com&lt;/code&gt;可能会变成IPv6访问，因此使用下面的命令验证&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -501,9 +501,9 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;23.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;B1 先把访问目标 IP 的数据包交给 B 区网关，B 区网关通过 NAT 把源地址改成隧道入口地址后送进&lt;code&gt;tun0&lt;/code&gt;，SSH 隧道把数据包带到 A 区网关，A 区网关再通过 NAT 把源地址改成自己的出口地址然后从 &lt;code&gt;eth0&lt;/code&gt; 发出。回包按照 NAT 记录逐层返回最终回到 B1，就这样实现了防火墙的越过&lt;/p&gt;
+&lt;p&gt;B1先把访问目标IP的数据包交给B区网关，B区网关通过NAT把源地址改成隧道入口地址后送进&lt;code&gt;tun0&lt;/code&gt;，SSH隧道把数据包带到A区网关，A区网关再通过NAT把源地址改成自己的出口地址然后从&lt;code&gt;eth0&lt;/code&gt;发出。回包按照NAT记录逐层返回最终回到B1，就这样实现了防火墙的越过&lt;/p&gt;
 &lt;h2 id=&#34;实验理解&#34;&gt;实验理解
-&lt;/h2&gt;&lt;p&gt;在这个实验中，不管用什么方法绕过防火墙，最外层都是一个SSH隧道。整个过程中，防火墙负责拦截不允许的流量，路由决定数据包应该走普通网络还是进入隧道，SSH 作为隧道承载流量，&lt;code&gt;tun0&lt;/code&gt; 是让流量进入隧道的虚拟网卡，NAT 负责处理返回路径。因此 VPN 本质是在原有网络外创建了一条新的虚拟网络路径&lt;/p&gt;
+&lt;/h2&gt;&lt;p&gt;在这个实验中，不管用什么方法绕过防火墙，最外层都是一个SSH隧道。整个过程中，防火墙负责拦截不允许的流量，路由决定数据包应该走普通网络还是进入隧道，SSH作为隧道承载流量，&lt;code&gt;tun0&lt;/code&gt;是让流量进入隧道的虚拟网卡，NAT负责处理返回路径。因此VPN本质是在原有网络外创建了一条新的虚拟网络路径&lt;/p&gt;
 &lt;table&gt;
 	&lt;thead&gt;
 			&lt;tr&gt;
@@ -514,12 +514,12 @@
 	&lt;/thead&gt;
 	&lt;tbody&gt;
 			&lt;tr&gt;
-					&lt;td&gt;直接 SSH&lt;/td&gt;
-					&lt;td&gt;远程登录 B 网关&lt;/td&gt;
-					&lt;td&gt;在 B 网关上执行命令&lt;/td&gt;
+					&lt;td&gt;直接SSH&lt;/td&gt;
+					&lt;td&gt;远程登录B网关&lt;/td&gt;
+					&lt;td&gt;在B网关上执行命令&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
-					&lt;td&gt;SSH 端口转发&lt;/td&gt;
+					&lt;td&gt;SSH端口转发&lt;/td&gt;
 					&lt;td&gt;转发特定端口到固定地址&lt;/td&gt;
 					&lt;td&gt;只能访问指定服务&lt;/td&gt;
 			&lt;/tr&gt;
@@ -535,10 +535,10 @@
 			&lt;/tr&gt;
 	&lt;/tbody&gt;
 &lt;/table&gt;
-&lt;h2 id=&#34;附vpn-访问排查&#34;&gt;附：VPN 访问排查
+&lt;h2 id=&#34;附vpn访问排查&#34;&gt;附：VPN访问排查
 &lt;/h2&gt;&lt;blockquote&gt;
 &lt;p&gt;在&lt;a class=&#34;link&#34; href=&#34;https://th4uma.github.io/post/firewall_vpn/#b%e5%8c%ba%e8%ae%bf%e9%97%ae%e5%a4%96%e9%83%a8&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
-    &gt;B区访问外部&lt;/a&gt;部分，原本是将 &lt;code&gt;www.example.com&lt;/code&gt; 绑定到 &lt;code&gt;93.184.216.34&lt;/code&gt;，再添加防火墙规则来阻断 B 区主机访问这个IP，最后建立VPN隧道绕过防火墙，但发现VPN建立完成后依旧无法访问&lt;/p&gt;
+    &gt;B区访问外部&lt;/a&gt;部分，原本是将 &lt;code&gt;www.example.com&lt;/code&gt;绑定到&lt;code&gt;93.184.216.34&lt;/code&gt;，再添加防火墙规则来阻断B区主机访问这个IP，最后建立VPN隧道绕过防火墙，但发现VPN建立完成后依旧无法访问&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -549,7 +549,7 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;/blockquote&gt;
 &lt;h3 id=&#34;域名解析&#34;&gt;域名解析
-&lt;/h3&gt;&lt;p&gt;在B1容器检查域名解析，发现显示的是 IPv6 地址，说明这个域名的解析可能自动走了IPv6&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;在B1容器检查域名解析，发现显示的是IPv6地址，说明这个域名的解析可能自动走了IPv6&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -559,7 +559,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;20.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;查询 IPv4 解析结果，可以看到确实绑定了 &lt;code&gt;93.184.216.34&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;查询IPv4解析结果，可以看到确实绑定了&lt;code&gt;93.184.216.34&lt;/code&gt;&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -569,7 +569,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;21.png&#34; style=&#34;width: 90%;&#34; /&gt;
-&lt;p&gt;强制用 IPv4 访问目标，结果依旧失败&lt;/p&gt;
+&lt;p&gt;强制用IPv4访问目标，结果依旧失败&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -580,7 +580,7 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;25.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;h3 id=&#34;网关配置&#34;&gt;网关配置
-&lt;/h3&gt;&lt;p&gt;检查 B 区网关的 VPN 隧道、路由、 NAT 配置&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;检查B区网关的VPN隧道、路由、 NAT配置&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -593,9 +593,9 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker &lt;span class=&#34;nb&#34;&gt;exec&lt;/span&gt; B-192.168.20.99 iptables -t nat -L POSTROUTING -v -n
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;B 区网关上可以看到 &lt;code&gt;tun0&lt;/code&gt;，地址是 &lt;code&gt;192.168.53.88/24&lt;/code&gt;。访问 &lt;code&gt;93.184.216.34&lt;/code&gt; 的路由是 &lt;code&gt;dev tun0&lt;/code&gt;，说明网关会把目标流量送进 VPN 隧道。NAT 表中可以看到 &lt;code&gt;MASQUERADE -o tun0&lt;/code&gt;，计数也增加了，说明有数据包经过 NAT 规则&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;B区网关上可以看到&lt;code&gt;tun0&lt;/code&gt;，地址是&lt;code&gt;192.168.53.88/24&lt;/code&gt;。访问&lt;code&gt;93.184.216.34&lt;/code&gt;的路由是&lt;code&gt;dev tun0&lt;/code&gt;，说明网关会把目标流量送进VPN隧道。NAT表中可以看到&lt;code&gt;MASQUERADE -o tun0&lt;/code&gt;，计数也增加了，说明有数据包经过NAT规则&lt;/p&gt;
 &lt;img src=&#34;26.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;检查 A 区网关的隧道、出站路由、NAT 、IP 转发状态&lt;/p&gt;
+&lt;p&gt;检查A区网关的隧道、出站路由、NAT 、IP转发状态&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -612,10 +612,10 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker &lt;span class=&#34;nb&#34;&gt;exec&lt;/span&gt; B-192.168.20.99 sysctl net.ipv4.ip_forward
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;A 区网关上可以看到 &lt;code&gt;tun0&lt;/code&gt;，地址是 &lt;code&gt;192.168.53.99/24&lt;/code&gt;。访问 &lt;code&gt;93.184.216.34&lt;/code&gt; 的路由是 &lt;code&gt;via 10.8.0.1 dev eth0 src 10.8.0.99&lt;/code&gt;，说明网关会把目标流量从 &lt;code&gt;eth0&lt;/code&gt; 发出，并通过 &lt;code&gt;10.8.0.1&lt;/code&gt; 访问外部网络。NAT 表中可以看到 &lt;code&gt;MASQUERADE -o eth0&lt;/code&gt;，计数也增加了，说明有数据包经过 NAT 规则。两边的 &lt;code&gt;ip_forward&lt;/code&gt; 也都是 &lt;code&gt;1&lt;/code&gt;，说明配置部分没有问题&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;A区网关上可以看到&lt;code&gt;tun0&lt;/code&gt;，地址是&lt;code&gt;192.168.53.99/24&lt;/code&gt;。访问&lt;code&gt;93.184.216.34&lt;/code&gt;的路由是&lt;code&gt;via 10.8.0.1 dev eth0 src 10.8.0.99&lt;/code&gt;，说明网关会把目标流量从&lt;code&gt;eth0&lt;/code&gt;发出，并通过&lt;code&gt;10.8.0.1&lt;/code&gt;访问外部网络。NAT表中可以看到&lt;code&gt;MASQUERADE -o eth0&lt;/code&gt;，计数也增加了，说明有数据包经过NAT规则。两边的&lt;code&gt;ip_forward&lt;/code&gt;也都是&lt;code&gt;1&lt;/code&gt;，说明配置部分没有问题&lt;/p&gt;
 &lt;img src=&#34;27.png&#34; style=&#34;width: 90%;&#34; /&gt;
 &lt;h3 id=&#34;数据链路&#34;&gt;数据链路
-&lt;/h3&gt;&lt;p&gt;之后抓包来查看数据包的路径，在 A 区网关上抓 &lt;code&gt;tun0&lt;/code&gt; 的流量&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;之后抓包来查看数据包的路径，在A区网关上抓&lt;code&gt;tun0&lt;/code&gt;的流量&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -624,7 +624,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker &lt;span class=&#34;nb&#34;&gt;exec&lt;/span&gt; -it A-10.8.0.99 tcpdump -n -i tun0
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;然后在 B1 中重新访问目标网站&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;然后在B1中重新访问目标网站&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -633,9 +633,9 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker &lt;span class=&#34;nb&#34;&gt;exec&lt;/span&gt; B1-192.168.20.5 curl -4 --connect-timeout &lt;span class=&#34;m&#34;&gt;5&lt;/span&gt; www.example.com
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;抓到如下的流量，这里的 &lt;code&gt;192.168.53.88 &amp;gt; 93.184.216.34.80&lt;/code&gt; 说明 B 区网关已经把 B1 的访问流量送进 VPN 隧道并到达 A 区网关的 &lt;code&gt;tun0&lt;/code&gt;&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;抓到如下的流量，这里的&lt;code&gt;192.168.53.88 &amp;gt; 93.184.216.34.80&lt;/code&gt;说明B区网关已经把B1的访问流量送进VPN隧道并到达A区网关的&lt;code&gt;tun0&lt;/code&gt;&lt;/p&gt;
 &lt;img src=&#34;22.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;检查 A 区网关是否把收到的流量继续从 &lt;code&gt;eth0&lt;/code&gt; 发出去&lt;/p&gt;
+&lt;p&gt;检查A区网关是否把收到的流量继续从&lt;code&gt;eth0&lt;/code&gt;发出去&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -644,10 +644,10 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker &lt;span class=&#34;nb&#34;&gt;exec&lt;/span&gt; -it A-10.8.0.99 tcpdump -n -i eth0 host 93.184.216.34
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;抓到如下流量，可以看到源地址被 NAT 成 &lt;code&gt;10.8.0.99&lt;/code&gt;，数据包也成功发出，说明传输路径是通的&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;抓到如下流量，可以看到源地址被NAT成&lt;code&gt;10.8.0.99&lt;/code&gt;，数据包也成功发出，说明传输路径是通的&lt;/p&gt;
 &lt;img src=&#34;28.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;h3 id=&#34;目标ip&#34;&gt;目标IP
-&lt;/h3&gt;&lt;p&gt;既然数据传输没有问题，那么问题很可能出在 A 区网关访问目标IP的时候。尝试直接访问 &lt;code&gt;93.184.216.34&lt;/code&gt;，发现连接不上&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;既然数据传输没有问题，那么问题很可能出在A区网关访问目标IP的时候。尝试直接访问&lt;code&gt;93.184.216.34&lt;/code&gt;，发现连接不上&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -657,7 +657,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;29.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;直接访问 &lt;code&gt;www.example.com&lt;/code&gt; 却成功了&lt;/p&gt;
+&lt;p&gt;直接访问&lt;code&gt;www.example.com&lt;/code&gt;却成功了&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -667,7 +667,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;30.png&#34; style=&#34;width: 70%;&#34; /&gt;
-&lt;p&gt;输出中可以看到实际连接的是 &lt;code&gt;104.20.23.154&lt;/code&gt;，而下面的这段信息说明请求经过 Cloudflare&lt;/p&gt;
+&lt;p&gt;输出中可以看到实际连接的是&lt;code&gt;104.20.23.154&lt;/code&gt;，而下面的这段信息说明请求经过Cloudflare&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -680,7 +680,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;CF-RAY: a0c2ec3ca90216f0-FRA
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;可以得出 &lt;code&gt;www.example.com&lt;/code&gt; 由 CDN 网络提供访问，域名解析可能返回不同的公网 IP。而之前只配置了 &lt;code&gt;93.184.216.0/24&lt;/code&gt;的 VPN 隧道，当域名解析到新的IP地址时，原本的规则就无法匹配IP了，导致表现出来的结果是无法访问&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;可以得出&lt;code&gt;www.example.com&lt;/code&gt;由CDN网络提供访问，域名解析可能返回不同的公网IP。而之前只配置了&lt;code&gt;93.184.216.0/24&lt;/code&gt;的VPN隧道，当域名解析到新的IP地址时，原本的规则就无法匹配IP了，导致表现出来的结果是无法访问&lt;/p&gt;
 </description>
         </item>
         <item>
@@ -689,15 +689,15 @@
         <pubDate>Thu, 11 Jun 2026 00:52:02 +0800</pubDate>
         
         <guid>https://th4uma.github.io/post/firewall/</guid>
-        <description>&lt;img src="https://th4uma.github.io/images/cover/firewall.jpg" alt="Featured image of post 防火墙探索" /&gt;&lt;h2 id=&#34;实验环境&#34;&gt;实验环境
-&lt;/h2&gt;&lt;p&gt;我使用的是 Ubuntu 24.04.4，基本环境配置见&lt;a class=&#34;link&#34; href=&#34;https://th4uma.github.io/post/arp/#%e5%87%86%e5%a4%87&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+        <description>&lt;img src="https://th4uma.github.io/images/previews/e9ba000619b38449d4d5f6f1e08c70e254e2c13ec334ee5cd57ff08f880f7dd7_800.webp" alt="Featured image of post 防火墙探索" /&gt;&lt;h2 id=&#34;实验环境&#34;&gt;实验环境
+&lt;/h2&gt;&lt;p&gt;我使用的是Ubuntu 24.04.4，基本环境配置见&lt;a class=&#34;link&#34; href=&#34;https://th4uma.github.io/post/arp/#%e5%87%86%e5%a4%87&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;ARP攻击原理学习&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;网络结构如下：&lt;/p&gt;
 &lt;table&gt;
 	&lt;thead&gt;
 			&lt;tr&gt;
 					&lt;th&gt;节点&lt;/th&gt;
-					&lt;th&gt;IP 地址&lt;/th&gt;
+					&lt;th&gt;IP地址&lt;/th&gt;
 					&lt;th&gt;作用&lt;/th&gt;
 			&lt;/tr&gt;
 	&lt;/thead&gt;
@@ -771,9 +771,9 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;h2 id=&#34;netfilter内核级防火墙&#34;&gt;Netfilter内核级防火墙
 &lt;/h2&gt;&lt;blockquote&gt;
-&lt;p&gt;内核级防火墙和普通应用层过滤不同，是在内核中写一个模块，当包进入内核时就进行处理，拦截位置更靠前。这里需要实现让外部主机无法通过 ping 和 telnet 访问路由器&lt;/p&gt;
+&lt;p&gt;内核级防火墙和普通应用层过滤不同，是在内核中写一个模块，当包进入内核时就进行处理，拦截位置更靠前。这里需要实现让外部主机无法通过ping和telnet访问路由器&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;防火墙的拦截程序在 &lt;code&gt;seedFilter.c&lt;/code&gt;，大致逻辑就是注册两个hook，hook1在确认目标是自己时调用打印函数打印包信息，hook2在包进入时调用丢包函数进行判断，丢弃目标 IP 是&lt;code&gt;10.9.0.1&lt;/code&gt;的 ICMP 包和 23 端口的 TCP 包&lt;/p&gt;
+&lt;p&gt;防火墙的拦截程序在&lt;code&gt;seedFilter.c&lt;/code&gt;，大致逻辑就是注册两个hook，hook1在确认目标是自己时调用打印函数打印包信息，hook2在包进入时调用丢包函数进行判断，丢弃目标IP是&lt;code&gt;10.9.0.1&lt;/code&gt;的ICMP包和23端口的TCP包&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;  1
@@ -1000,7 +1000,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nf&#34;&gt;MODULE_LICENSE&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;s&#34;&gt;&amp;#34;GPL&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;);&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;由于容器中没有安装make，新开一个终端，在宿主机进入源码目录，这里面包含 &lt;code&gt;Makefile&lt;/code&gt; 和 &lt;code&gt;seedFilter.c&lt;/code&gt;。在这里对内核模块进行编译&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;由于容器中没有安装make，新开一个终端，在宿主机进入源码目录，这里面包含&lt;code&gt;Makefile&lt;/code&gt;和&lt;code&gt;seedFilter.c&lt;/code&gt;。在这里对内核模块进行编译&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1031,7 +1031,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;dmesg -C
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;手动加载模块，然后用 &lt;code&gt;lsmod&lt;/code&gt; 查看模块是否加载成功&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;手动加载模块，然后用&lt;code&gt;lsmod&lt;/code&gt;查看模块是否加载成功&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1043,7 +1043,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;1.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;在外部主机中访问路由器，可以看到外部主机无法收到响应，&lt;code&gt;ping&lt;/code&gt;全部丢包，&lt;code&gt;telnet&lt;/code&gt; 也一直卡在尝试连接&lt;/p&gt;
+&lt;p&gt;在外部主机中访问路由器，可以看到外部主机无法收到响应，&lt;code&gt;ping&lt;/code&gt;全部丢包，&lt;code&gt;telnet&lt;/code&gt;也一直卡在尝试连接&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1067,9 +1067,9 @@
 &lt;/div&gt;&lt;img src=&#34;3.png&#34; style=&#34;width: 80%;&#34; /&gt;
 &lt;h2 id=&#34;无状态防火墙&#34;&gt;无状态防火墙
 &lt;/h2&gt;&lt;blockquote&gt;
-&lt;p&gt;这部分是用 &lt;code&gt;iptables&lt;/code&gt; 配置无状态防火墙规则。为了防止外部恶意探测，这里实现让外部主机不能ping通内部服务器，但内部服务器可以正常ping外部主机&lt;/p&gt;
+&lt;p&gt;这部分是用&lt;code&gt;iptables&lt;/code&gt;配置无状态防火墙规则。为了防止外部恶意探测，这里实现让外部主机不能ping通内部服务器，但内部服务器可以正常ping外部主机&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;在路由器中配置 &lt;code&gt;FORWARD&lt;/code&gt; 链，它负责处理路由器转发的数据包&lt;/p&gt;
+&lt;p&gt;在路由器中配置&lt;code&gt;FORWARD&lt;/code&gt;链，它负责处理路由器转发的数据包&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1086,12 +1086,12 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;含义分别是：&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;丢掉外网口 &lt;code&gt;eth0&lt;/code&gt; 收到的 ICMP 请求包，也就是阻止外部主机 Ping 内部服务器&lt;/li&gt;
-&lt;li&gt;正常转发内网口 &lt;code&gt;eth1&lt;/code&gt; 收到的 ICMP 请求包，也就是允许内部服务器主动 Ping 外部主机&lt;/li&gt;
-&lt;li&gt;正常转发所有 ICMP 响应包，让内部发起的 Ping 能收到响应&lt;/li&gt;
-&lt;li&gt;默认策略是 &lt;code&gt;DROP&lt;/code&gt;，丢掉所有没有匹配规则的包&lt;/li&gt;
+&lt;li&gt;丢掉外网口&lt;code&gt;eth0&lt;/code&gt;收到的ICMP请求包，也就是阻止外部主机Ping内部服务器&lt;/li&gt;
+&lt;li&gt;正常转发内网口&lt;code&gt;eth1&lt;/code&gt;收到的ICMP请求包，也就是允许内部服务器主动Ping外部主机&lt;/li&gt;
+&lt;li&gt;正常转发所有ICMP响应包，让内部发起的Ping能收到响应&lt;/li&gt;
+&lt;li&gt;默认策略是&lt;code&gt;DROP&lt;/code&gt;，丢掉所有没有匹配规则的包&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;在外部主机中 Ping 内部服务器，全部丢包&lt;/p&gt;
+&lt;p&gt;在外部主机中Ping内部服务器，全部丢包&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1101,7 +1101,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;4.png&#34; style=&#34;width: 90%;&#34; /&gt;
-&lt;p&gt;在内部服务器中 Ping 外部主机，全部成功，说明达到了防火墙的目的&lt;/p&gt;
+&lt;p&gt;在内部服务器中Ping外部主机，全部成功，说明达到了防火墙的目的&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1113,9 +1113,9 @@
 &lt;/div&gt;&lt;img src=&#34;5.png&#34; style=&#34;width: 80%;&#34; /&gt;
 &lt;h2 id=&#34;网络流量限速&#34;&gt;网络流量限速
 &lt;/h2&gt;&lt;blockquote&gt;
-&lt;p&gt;前两个部分都是直接丢弃所有外部特定流量，适用于不可访问的服务器，而这部分适用于可访问服务器。这里用 &lt;code&gt;iptables&lt;/code&gt; 的 &lt;code&gt;limit&lt;/code&gt; 模块限制特定源 IP 的发包速率，防止受到 ICMP 泛洪攻击&lt;/p&gt;
+&lt;p&gt;前两个部分都是直接丢弃所有外部特定流量，适用于不可访问的服务器，而这部分适用于可访问服务器。这里用&lt;code&gt;iptables&lt;/code&gt;的&lt;code&gt;limit&lt;/code&gt;模块限制特定源IP的发包速率，防止受到ICMP泛洪攻击&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;先清空之前的 &lt;code&gt;FORWARD&lt;/code&gt; 规则&lt;/p&gt;
+&lt;p&gt;先清空之前的&lt;code&gt;FORWARD&lt;/code&gt;规则&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1139,11 +1139,11 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;含义分别是：&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;对于&lt;code&gt;10.9.0.5&lt;/code&gt;这个 IP 发出的 ICMP 包，只允许平均每分钟 10 个包通过，并允许最开始突发通过 5 个包&lt;/li&gt;
-&lt;li&gt;丢掉&lt;code&gt;10.9.0.5&lt;/code&gt;这个 IP 的其他 ICMP 包&lt;/li&gt;
+&lt;li&gt;对于&lt;code&gt;10.9.0.5&lt;/code&gt;这个IP发出的ICMP包，只允许平均每分钟10个包通过，并允许最开始突发通过5个包&lt;/li&gt;
+&lt;li&gt;丢掉&lt;code&gt;10.9.0.5&lt;/code&gt;这个IP的其他ICMP包&lt;/li&gt;
 &lt;li&gt;放行其他不匹配前两条规则的包，防止影响其他转发流量&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;在外部主机中 Ping 内部服务器&lt;/p&gt;
+&lt;p&gt;在外部主机中Ping内部服务器&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1155,7 +1155,7 @@
 &lt;/div&gt;&lt;img src=&#34;6.png&#34; style=&#34;width: 90%;&#34; /&gt;
 &lt;p&gt;可以看到前5个包全部通过，这是&lt;code&gt;--limit-burst 5&lt;/code&gt;允许的突发流量，之后大约每6秒才会成功返回1个数据包，这就是&lt;code&gt;--limit 10/minute&lt;/code&gt;在起限制&lt;/p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;现实应用中还可以根据源 IP 和协议类型来设置限速，从而防止DoS。但这种方法无法避免DDoS&lt;/p&gt;
+&lt;p&gt;现实应用中还可以根据源IP和协议类型来设置限速，从而防止DoS。但这种方法无法避免DDoS&lt;/p&gt;
 &lt;/blockquote&gt;
 </description>
         </item>
@@ -1165,15 +1165,15 @@
         <pubDate>Sun, 31 May 2026 16:24:02 +0800</pubDate>
         
         <guid>https://th4uma.github.io/post/mitnick/</guid>
-        <description>&lt;img src="https://th4uma.github.io/images/cover/mitnick.jpg" alt="Featured image of post Mitnick攻击" /&gt;&lt;h2 id=&#34;实验环境&#34;&gt;实验环境
-&lt;/h2&gt;&lt;p&gt;我使用的是 Ubuntu  24.04.4，基本环境配置见&lt;a class=&#34;link&#34; href=&#34;https://th4uma.github.io/post/arp/#%e5%87%86%e5%a4%87&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+        <description>&lt;img src="https://th4uma.github.io/images/previews/f6ac8fb13e189773544e28af7e716c9e48f04c2f4f8714e04b95972fb3e0b618_800.webp" alt="Featured image of post Mitnick攻击" /&gt;&lt;h2 id=&#34;实验环境&#34;&gt;实验环境
+&lt;/h2&gt;&lt;p&gt;我使用的是Ubuntu  24.04.4，基本环境配置见&lt;a class=&#34;link&#34; href=&#34;https://th4uma.github.io/post/arp/#%e5%87%86%e5%a4%87&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;ARP攻击原理学习&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;网络结构如下：&lt;/p&gt;
 &lt;table&gt;
 	&lt;thead&gt;
 			&lt;tr&gt;
 					&lt;th&gt;节点&lt;/th&gt;
-					&lt;th&gt;IP 地址&lt;/th&gt;
+					&lt;th&gt;IP地址&lt;/th&gt;
 					&lt;th&gt;作用&lt;/th&gt;
 			&lt;/tr&gt;
 	&lt;/thead&gt;
@@ -1202,7 +1202,7 @@
 &lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker stop $(sudo docker ps -q) 2&amp;gt;/dev/null
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker stop &lt;span class=&#34;k&#34;&gt;$(&lt;/span&gt;sudo docker ps -q&lt;span class=&#34;k&#34;&gt;)&lt;/span&gt; 2&amp;gt;/dev/null
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker system prune -f
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
@@ -1247,7 +1247,7 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;h2 id=&#34;建立信任关系&#34;&gt;建立信任关系
 &lt;/h2&gt;&lt;blockquote&gt;
-&lt;p&gt;Mitnick 攻击的原理就是利用受害者和服务器的信任关系，因此实验开始前必须先进行配置&lt;/p&gt;
+&lt;p&gt;Mitnick攻击的原理就是利用受害者和服务器的信任关系，因此实验开始前必须先进行配置&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;在受害者容器中切换到&lt;code&gt;seed&lt;/code&gt;用户，配置&lt;code&gt;.rhosts&lt;/code&gt;文件来信任来自服务器的连接&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -1269,7 +1269,7 @@
 &lt;/div&gt;&lt;blockquote&gt;
 &lt;p&gt;&lt;code&gt;.rhosts&lt;/code&gt;是声明当前主机信任哪些远程主机的文件，写入&lt;code&gt;10.9.0.6&lt;/code&gt;表示信任来自服务器的远程访问请求，切换seed用户是因为这个配置文件是作用于用户的，而之后的实验使用普通用户seed比起root来说更便于观察&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;在服务器容器中切换到 &lt;code&gt;seed&lt;/code&gt; 用户，用 &lt;code&gt;rsh&lt;/code&gt; 远程执行命令获取受害者时间，如果返回正确的受害者系统时间而且不需要输入密码，就说明信任关系建立成功&lt;/p&gt;
+&lt;p&gt;在服务器容器中切换到&lt;code&gt;seed&lt;/code&gt;用户，用&lt;code&gt;rsh&lt;/code&gt;远程执行命令获取受害者时间，如果返回正确的受害者系统时间而且不需要输入密码，就说明信任关系建立成功&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1283,9 +1283,9 @@
 &lt;/div&gt;&lt;img src=&#34;1.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;h2 id=&#34;阻断真实服务器&#34;&gt;阻断真实服务器
 &lt;/h2&gt;&lt;blockquote&gt;
-&lt;p&gt;攻击的关键是伪造受信任服务器的身份发送伪造SYN包，然后和受害者建立连接。受害者收到包后会向真实服务器回复SYN+ACK，为了防止真实服务器收到包发现不合法，回复RST关闭连接，攻击者需要让真实服务器暂时无法正常回应。一般会使用 SYN 洪泛攻击让服务器瘫痪&lt;/p&gt;
+&lt;p&gt;攻击的关键是伪造受信任服务器的身份发送伪造SYN包，然后和受害者建立连接。受害者收到包后会向真实服务器回复SYN+ACK，为了防止真实服务器收到包发现不合法，回复RST关闭连接，攻击者需要让真实服务器暂时无法正常回应。一般会使用SYN洪泛攻击让服务器瘫痪&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;为了效果稳定，这个实验用静态 ARP 映射来模拟洪泛攻击效果。在受害者容器把 &lt;code&gt;10.9.0.6&lt;/code&gt; 映射到一个不存在的 MAC 地址，让受害者发给服务器的包无法真正到达&lt;/p&gt;
+&lt;p&gt;为了效果稳定，这个实验用静态ARP映射来模拟洪泛攻击效果。在受害者容器把&lt;code&gt;10.9.0.6&lt;/code&gt;映射到一个不存在的MAC地址，让受害者发给服务器的包无法真正到达&lt;/p&gt;
 &lt;p&gt;输入&lt;code&gt;exit&lt;/code&gt;退出&lt;code&gt;seed&lt;/code&gt;进入&lt;code&gt;root&lt;/code&gt;，然后输入下面的命令修改受害者的arp缓存&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
@@ -1297,11 +1297,11 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;arp -n
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;可以看到修改前受害者可以 ping 通服务器，修改后就全部丢包，之后服务器就无法对实验产生任何干扰了，相当于静默状态&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;可以看到修改前受害者可以ping通服务器，修改后就全部丢包，之后服务器就无法对实验产生任何干扰了，相当于静默状态&lt;/p&gt;
 &lt;img src=&#34;2.png&#34; style=&#34;width: 90%;&#34; /&gt;
-&lt;h2 id=&#34;伪造-tcp-连接与-rsh-会话&#34;&gt;伪造 TCP 连接与 RSH 会话
+&lt;h2 id=&#34;伪造tcp连接与rsh会话&#34;&gt;伪造TCP连接与RSH会话
 &lt;/h2&gt;&lt;h3 id=&#34;修改攻击脚本&#34;&gt;修改攻击脚本
-&lt;/h3&gt;&lt;p&gt;打开 &lt;code&gt;volumes/spoof_ack_plus_data.py&lt;/code&gt;，将注入命令改成创建 &lt;code&gt;/tmp/mitnick&lt;/code&gt; 文件：&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;打开&lt;code&gt;volumes/spoof_ack_plus_data.py&lt;/code&gt;，将注入命令改成创建&lt;code&gt;/tmp/mitnick&lt;/code&gt;文件：&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1310,14 +1310,14 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;data&lt;/span&gt;  &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;nb&#34;&gt;str&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;srv_port2&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;+&lt;/span&gt; &lt;span class=&#34;s1&#34;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&#34;se&#34;&gt;\x00&lt;/span&gt;&lt;span class=&#34;s1&#34;&gt;seed&lt;/span&gt;&lt;span class=&#34;se&#34;&gt;\x00&lt;/span&gt;&lt;span class=&#34;s1&#34;&gt;seed&lt;/span&gt;&lt;span class=&#34;se&#34;&gt;\x00&lt;/span&gt;&lt;span class=&#34;s1&#34;&gt;touch /tmp/mitnick&lt;/span&gt;&lt;span class=&#34;se&#34;&gt;\x00&lt;/span&gt;&lt;span class=&#34;s1&#34;&gt;&amp;#39;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;输入 &lt;code&gt;ip addr&lt;/code&gt; 确认攻击者容器的网卡名，找到 &lt;code&gt;10.9.0.1&lt;/code&gt; 对应的网卡，我这里是叫&lt;code&gt;br-302e4ba285b3&lt;/code&gt;&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;输入&lt;code&gt;ip addr&lt;/code&gt;确认攻击者容器的网卡名，找到&lt;code&gt;10.9.0.1&lt;/code&gt;对应的网卡，我这里是叫&lt;code&gt;br-302e4ba285b3&lt;/code&gt;&lt;/p&gt;
 &lt;img src=&#34;3.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;将所有攻击脚本末尾 &lt;code&gt;sniff()&lt;/code&gt; 函数中的 &lt;code&gt;iface&lt;/code&gt; 改成实际的网卡名，否则脚本正常运行，但实际上抓不到目标的通信流量&lt;/p&gt;
+&lt;p&gt;将所有攻击脚本末尾&lt;code&gt;sniff()&lt;/code&gt;函数中的&lt;code&gt;iface&lt;/code&gt;改成实际的网卡名，否则脚本正常运行，但实际上抓不到目标的通信流量&lt;/p&gt;
 &lt;h3 id=&#34;执行攻击&#34;&gt;执行攻击
 &lt;/h3&gt;&lt;blockquote&gt;
 &lt;p&gt;在攻击机容器中需要开启三个终端，并行运行三个脚本。攻击流程是发送SYN，回复ACK顺带注入命令，最后回复SYN+ACK用于处理rsh协议的stderr反向连接&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;终端1运行 &lt;code&gt;spoof_ack_plus_data.py&lt;/code&gt;：&lt;/p&gt;
+&lt;p&gt;终端1运行&lt;code&gt;spoof_ack_plus_data.py&lt;/code&gt;：&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1328,7 +1328,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;python3 spoof_ack_plus_data.py
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;这个脚本抓取受害者返回的 SYN+ACK 包，读取序列号，再伪造 ACK 完成握手。之后伪造一段 rsh 命令让受害者执行&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;这个脚本抓取受害者返回的SYN+ACK包，读取序列号，再伪造ACK完成握手。之后伪造一段rsh命令让受害者执行&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
@@ -1431,7 +1431,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;sniff&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;iface&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;s1&#34;&gt;&amp;#39;br-302e4ba285b3&amp;#39;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;nb&#34;&gt;filter&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;myFilter&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;prn&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;spoof&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;终端2运行 &lt;code&gt;spoof_syn_ack_2nd.py&lt;/code&gt;：&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;终端2运行&lt;code&gt;spoof_syn_ack_2nd.py&lt;/code&gt;：&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1442,7 +1442,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;python3 spoof_syn_ack_2nd.py
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;脚本1中注入的数据实际上是&lt;code&gt;9090\0seed\0seed\0touch /tmp/mitnick\0&lt;/code&gt;，意思是规定&lt;strong&gt;stderr错误输出应该发往9090端口&lt;/strong&gt;，提供用户名与需要执行的命令内容。受害者收到后会发送一个SYN包主动连接9090端口，但服务器目前静默了无法回复，为了完成连接，需要再写一个脚本来处理这个包，代替服务器回复 SYN+ACK&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;脚本1中注入的数据实际上是&lt;code&gt;9090\0seed\0seed\0touch /tmp/mitnick\0&lt;/code&gt;，意思是规定&lt;strong&gt;stderr错误输出应该发往9090端口&lt;/strong&gt;，提供用户名与需要执行的命令内容。受害者收到后会发送一个SYN包主动连接9090端口，但服务器目前静默了无法回复，为了完成连接，需要再写一个脚本来处理这个包，代替服务器回复SYN+ACK&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
@@ -1513,7 +1513,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;sniff&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;iface&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;s1&#34;&gt;&amp;#39;br-302e4ba285b3&amp;#39;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;nb&#34;&gt;filter&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;f&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;prn&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;spoof&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;终端3运行 &lt;code&gt;spoof_syn.py&lt;/code&gt;：&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;终端3运行&lt;code&gt;spoof_syn.py&lt;/code&gt;：&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1524,7 +1524,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;python3 spoof_syn.py
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;这个脚本向受害者发送一个伪造的 SYN 包，发起 rsh 连接&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;这个脚本向受害者发送一个伪造的SYN包，发起rsh连接&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
@@ -1570,7 +1570,7 @@
 &lt;p&gt;按照这个运行顺序是因为&lt;code&gt;spoof_ack_plus_data.py&lt;/code&gt;和&lt;code&gt;spoof_syn_ack_2nd.py&lt;/code&gt;都是检测到特定包才执行后续内容，而&lt;code&gt;spoof_syn.py&lt;/code&gt;执行后就直接发出SYN包。因此先开启前两个脚本的监听，再用第三个发包来防止错过&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h3 id=&#34;验证&#34;&gt;验证
-&lt;/h3&gt;&lt;p&gt;回到受害者容器中检查 &lt;code&gt;/tmp/mitnick&lt;/code&gt; 文件是否生成，这里可以看到文件，说明攻击者成功伪造服务器身份，成功注入命令&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;回到受害者容器中检查&lt;code&gt;/tmp/mitnick&lt;/code&gt;文件是否生成，这里可以看到文件，说明攻击者成功伪造服务器身份，成功注入命令&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1581,9 +1581,9 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;5.png&#34; style=&#34;width: 80%;&#34; /&gt;
 &lt;h2 id=&#34;设置永久后门&#34;&gt;设置永久后门
-&lt;/h2&gt;&lt;p&gt;前面的攻击只是创建了一个文件。为了进一步利用受害者，攻击者可以通过注入命令修改 &lt;code&gt;.rhosts&lt;/code&gt; 文件来植入永久后门&lt;/p&gt;
+&lt;/h2&gt;&lt;p&gt;前面的攻击只是创建了一个文件。为了进一步利用受害者，攻击者可以通过注入命令修改&lt;code&gt;.rhosts&lt;/code&gt;文件来植入永久后门&lt;/p&gt;
 &lt;h3 id=&#34;修改攻击命令&#34;&gt;修改攻击命令
-&lt;/h3&gt;&lt;p&gt;在攻击机中修改 &lt;code&gt;spoof_ack_plus_data.py&lt;/code&gt; 的数据部分，将原来的 &lt;code&gt;touch&lt;/code&gt; 命令替换为修改 &lt;code&gt;.rhosts&lt;/code&gt; 的命令&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;在攻击机中修改&lt;code&gt;spoof_ack_plus_data.py&lt;/code&gt;的数据部分，将原来的&lt;code&gt;touch&lt;/code&gt;命令替换为修改&lt;code&gt;.rhosts&lt;/code&gt;的命令&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1592,7 +1592,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-python&#34; data-lang=&#34;python&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;data&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;nb&#34;&gt;str&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;srv_port2&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;+&lt;/span&gt; &lt;span class=&#34;s1&#34;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&#34;se&#34;&gt;\x00&lt;/span&gt;&lt;span class=&#34;s1&#34;&gt;seed&lt;/span&gt;&lt;span class=&#34;se&#34;&gt;\x00&lt;/span&gt;&lt;span class=&#34;s1&#34;&gt;seed&lt;/span&gt;&lt;span class=&#34;se&#34;&gt;\x00&lt;/span&gt;&lt;span class=&#34;s1&#34;&gt;echo + + &amp;gt; .rhosts&lt;/span&gt;&lt;span class=&#34;se&#34;&gt;\x00&lt;/span&gt;&lt;span class=&#34;s1&#34;&gt;&amp;#39;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;&lt;code&gt;+ +&lt;/code&gt; 表示信任任意主机上的任意用户。这个配置非常危险，一旦写入成功，攻击者就可以直接登录受害主机&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;&lt;code&gt;+ +&lt;/code&gt;表示信任任意主机上的任意用户。这个配置非常危险，一旦写入成功，攻击者就可以直接登录受害主机&lt;/p&gt;
 &lt;h3 id=&#34;重新进行攻击&#34;&gt;重新进行攻击
 &lt;/h3&gt;&lt;p&gt;重新运行前面的三个攻击脚本&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -1607,7 +1607,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;python3 spoof_syn.py
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;攻击完成后，回到攻击机容器中切换到 &lt;code&gt;seed&lt;/code&gt; 用户，用rlogin远程登录受害者主机&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;攻击完成后，回到攻击机容器中切换到&lt;code&gt;seed&lt;/code&gt;用户，用rlogin远程登录受害者主机&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1618,9 +1618,9 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;rlogin 10.9.0.5
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;无需密码就能进入 &lt;code&gt;10.9.0.5&lt;/code&gt; 的 Shell，说明后门植入成功&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;无需密码就能进入&lt;code&gt;10.9.0.5&lt;/code&gt;的Shell，说明后门植入成功&lt;/p&gt;
 &lt;img src=&#34;6.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;进入后查看 &lt;code&gt;.rhosts&lt;/code&gt; 文件，可以看到内容变成&lt;code&gt;+ +&lt;/code&gt;，说明攻击者已经获得对受害主机的直接访问权限&lt;/p&gt;
+&lt;p&gt;进入后查看&lt;code&gt;.rhosts&lt;/code&gt;文件，可以看到内容变成&lt;code&gt;+ +&lt;/code&gt;，说明攻击者已经获得对受害主机的直接访问权限&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1631,8 +1631,8 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;7.png&#34; style=&#34;width: 60%;&#34; /&gt;
 &lt;blockquote&gt;
-&lt;p&gt;Mitnick 攻击利用了早期 TCP 协议缺乏认证的弱点，攻击者只要能伪造状态相符的包，就可能绕过登录认证，可以看出只依赖 IP 地址和信任关系是不安全的。rsh和rlogin目前已经不适合在真实环境使用，一般用 SSH 替代，还要关闭 &lt;code&gt;.rhosts&lt;/code&gt;这种静态文件的认证方式&lt;/p&gt;
-&lt;p&gt;Mitnick 攻击和TCP协议攻击的区别：TCP协议攻击在已有连接中伪造包进行欺骗，而Mitnick 攻击需要在没有连接的情况下伪造服务器连接，并盲猜受害者的TCP序列号从而建立连接&lt;/p&gt;
+&lt;p&gt;Mitnick攻击利用了早期TCP协议缺乏认证的弱点，攻击者只要能伪造状态相符的包，就可能绕过登录认证，可以看出只依赖IP地址和信任关系是不安全的。rsh和rlogin目前已经不适合在真实环境使用，一般用SSH替代，还要关闭&lt;code&gt;.rhosts&lt;/code&gt;这种静态文件的认证方式&lt;/p&gt;
+&lt;p&gt;Mitnick攻击和TCP协议攻击的区别：TCP协议攻击在已有连接中伪造包进行欺骗，而Mitnick攻击需要在没有连接的情况下伪造服务器连接，并盲猜受害者的TCP序列号从而建立连接&lt;/p&gt;
 &lt;/blockquote&gt;
 </description>
         </item>
@@ -1642,15 +1642,15 @@
         <pubDate>Mon, 25 May 2026 22:08:02 +0800</pubDate>
         
         <guid>https://th4uma.github.io/post/tcp/</guid>
-        <description>&lt;img src="https://th4uma.github.io/images/cover/tcp.jpg" alt="Featured image of post TCP协议攻击" /&gt;&lt;h2 id=&#34;实验环境&#34;&gt;实验环境
-&lt;/h2&gt;&lt;p&gt;我使用的是 Ubuntu  24.04.4，基本环境配置见&lt;a class=&#34;link&#34; href=&#34;https://th4uma.github.io/post/arp/#%e5%87%86%e5%a4%87&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+        <description>&lt;img src="https://th4uma.github.io/images/previews/757b9324d5927b81081e764e30ea65f40da92273450851366707e6528d111de3_800.webp" alt="Featured image of post TCP协议攻击" /&gt;&lt;h2 id=&#34;实验环境&#34;&gt;实验环境
+&lt;/h2&gt;&lt;p&gt;我使用的是Ubuntu  24.04.4，基本环境配置见&lt;a class=&#34;link&#34; href=&#34;https://th4uma.github.io/post/arp/#%e5%87%86%e5%a4%87&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;ARP攻击原理学习&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;网络结构如下：&lt;/p&gt;
 &lt;table&gt;
 	&lt;thead&gt;
 			&lt;tr&gt;
 					&lt;th&gt;节点&lt;/th&gt;
-					&lt;th&gt;IP 地址&lt;/th&gt;
+					&lt;th&gt;IP地址&lt;/th&gt;
 					&lt;th&gt;作用&lt;/th&gt;
 			&lt;/tr&gt;
 	&lt;/thead&gt;
@@ -1658,17 +1658,17 @@
 			&lt;tr&gt;
 					&lt;td&gt;攻击者&lt;/td&gt;
 					&lt;td&gt;&lt;code&gt;10.9.0.1&lt;/code&gt;&lt;/td&gt;
-					&lt;td&gt;发送伪造 TCP 报文进行攻击&lt;/td&gt;
+					&lt;td&gt;发送伪造TCP报文进行攻击&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;受害者&lt;/td&gt;
 					&lt;td&gt;&lt;code&gt;10.9.0.5&lt;/code&gt;&lt;/td&gt;
-					&lt;td&gt;被攻击的 Telnet 客户端&lt;/td&gt;
+					&lt;td&gt;被攻击的Telnet客户端&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;用户&lt;/td&gt;
 					&lt;td&gt;&lt;code&gt;10.9.0.6&lt;/code&gt;&lt;/td&gt;
-					&lt;td&gt;Telnet 服务端，攻击者的最终攻击目标&lt;/td&gt;
+					&lt;td&gt;Telnet服务端，攻击者的最终攻击目标&lt;/td&gt;
 			&lt;/tr&gt;
 	&lt;/tbody&gt;
 &lt;/table&gt;
@@ -1678,7 +1678,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker system prune -f
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker system prune -f
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;1.png&#34; style=&#34;width: 90%;&#34; /&gt;
@@ -1702,7 +1702,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker rm -f victim-10.9.0.5
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker rm -f victim-10.9.0.5
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;/blockquote&gt;
@@ -1713,7 +1713,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;docker exec -it seed-attacker /bin/bash
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;docker &lt;span class=&#34;nb&#34;&gt;exec&lt;/span&gt; -it seed-attacker /bin/bash
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;受害者：&lt;/p&gt;
@@ -1722,7 +1722,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;docker exec -it victim-10.9.0.5 /bin/bash
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;docker &lt;span class=&#34;nb&#34;&gt;exec&lt;/span&gt; -it victim-10.9.0.5 /bin/bash
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;用户：&lt;/p&gt;
@@ -1731,14 +1731,14 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;docker exec -it user1-10.9.0.6 /bin/bash
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;docker &lt;span class=&#34;nb&#34;&gt;exec&lt;/span&gt; -it user1-10.9.0.6 /bin/bash
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;h2 id=&#34;syn-洪泛攻击&#34;&gt;SYN 洪泛攻击
+&lt;/div&gt;&lt;h2 id=&#34;syn洪泛攻击&#34;&gt;SYN洪泛攻击
 &lt;/h2&gt;&lt;blockquote&gt;
-&lt;p&gt;正常的TCP通信是客户端向服务器发送 SYN，服务器回复 SYN-ACK，然后等待客户端发送 ACK ，收到就连接成功，这三次发送也就是三次握手&lt;/p&gt;
+&lt;p&gt;正常的TCP通信是客户端向服务器发送SYN，服务器回复SYN-ACK，然后等待客户端发送ACK ，收到就连接成功，这三次发送也就是三次握手&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;但如果攻击者一直发送大量 SYN 包而且不发送ACK完成握手，服务器就会保留大量半连接记录，数量多到半连接队列被占满时，这时如果正常用户需要连接服务器，就会因为服务器资源被占用导致没有办法连接&lt;/p&gt;
+&lt;p&gt;但如果攻击者一直发送大量SYN包而且不发送ACK完成握手，服务器就会保留大量半连接记录，数量多到半连接队列被占满时，这时如果正常用户需要连接服务器，就会因为服务器资源被占用导致没有办法连接&lt;/p&gt;
 &lt;h3 id=&#34;攻击者&#34;&gt;攻击者
 &lt;/h3&gt;&lt;p&gt;进入攻击者容器，安装编译环境&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -1747,7 +1747,7 @@
 &lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;apt-get update
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;apt-get update
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;apt-get install gcc libc6-dev -y
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
@@ -1762,13 +1762,13 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;gcc synflood.c -o synflood
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;向受害者的23端口发送大量 SYN 包&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;向受害者的23端口发送大量SYN包&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;./synflood 10.9.0.5 23
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;./synflood 10.9.0.5 &lt;span class=&#34;m&#34;&gt;23&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;h3 id=&#34;验证&#34;&gt;验证
@@ -1782,7 +1782,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;4.png&#34; style=&#34;width: 60%;&#34; /&gt;
-&lt;p&gt;在受害者容器中查看当前 TCP 连接状态，可以看到很多&lt;code&gt;SYN_RECV&lt;/code&gt;连接&lt;/p&gt;
+&lt;p&gt;在受害者容器中查看当前TCP连接状态，可以看到很多&lt;code&gt;SYN_RECV&lt;/code&gt;连接&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1791,14 +1791,14 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;netstat -nat
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;&lt;img src=&#34;5.png&#34; style=&#34;width: 100%;&#34; /&gt;&lt;code&gt;SYN_RECV&lt;/code&gt; 是服务器收到了 SYN ，回复 SYN-ACK，但还没有收到客户端的 ACK。出现大量这样的状态说明服务器半连接队列被占用，而Telnet无法连接说明队列已经被占满了，导致正常请求被丢包。这就是 SYN 洪泛攻击的效果&lt;/p&gt;
-&lt;h2 id=&#34;tcp-重置攻击&#34;&gt;TCP 重置攻击
+&lt;/div&gt;&lt;p&gt;&lt;img src=&#34;5.png&#34; style=&#34;width: 100%;&#34; /&gt;&lt;code&gt;SYN_RECV&lt;/code&gt;是服务器收到了SYN ，回复SYN-ACK，但还没有收到客户端的ACK。出现大量这样的状态说明服务器半连接队列被占用，而Telnet无法连接说明队列已经被占满了，导致正常请求被丢包。这就是SYN洪泛攻击的效果&lt;/p&gt;
+&lt;h2 id=&#34;tcp重置攻击&#34;&gt;TCP重置攻击
 &lt;/h2&gt;&lt;blockquote&gt;
-&lt;p&gt;TCP 连接建立后，只要连接的其中一方收到看起来合法的 RST 包，就会将连接关闭&lt;/p&gt;
+&lt;p&gt;TCP连接建立后，只要连接的其中一方收到看起来合法的RST包，就会将连接关闭&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;攻击者如果能伪造出源 IP、目标 IP、端口和序列号都和当前连接状态相同的 RST 报文，就能直接断开受害者与用户的连接&lt;/p&gt;
+&lt;p&gt;攻击者如果能伪造出源IP、目标IP、端口和序列号都和当前连接状态相同的RST报文，就能直接断开受害者与用户的连接&lt;/p&gt;
 &lt;h3 id=&#34;受害者&#34;&gt;受害者
-&lt;/h3&gt;&lt;p&gt;受害者连接用户，账号是 &lt;code&gt;seed&lt;/code&gt;，密码是 &lt;code&gt;dees&lt;/code&gt;&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;受害者连接用户，账号是&lt;code&gt;seed&lt;/code&gt;，密码是&lt;code&gt;dees&lt;/code&gt;&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1809,10 +1809,10 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;6.png&#34; style=&#34;width: 90%;&#34; /&gt;
 &lt;h3 id=&#34;攻击者-1&#34;&gt;攻击者
-&lt;/h3&gt;&lt;p&gt;输入&lt;code&gt;ip addr&lt;/code&gt;确认攻击者容器的网卡名，找到 &lt;code&gt;10.9.0.1&lt;/code&gt; 对应的网卡，我这里是叫&lt;code&gt;br-4e1873a46169&lt;/code&gt;&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;输入&lt;code&gt;ip addr&lt;/code&gt;确认攻击者容器的网卡名，找到&lt;code&gt;10.9.0.1&lt;/code&gt;对应的网卡，我这里是叫&lt;code&gt;br-4e1873a46169&lt;/code&gt;&lt;/p&gt;
 &lt;img src=&#34;3.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;打开攻击脚本&lt;code&gt;reset_auto.py&lt;/code&gt;，把代码末尾 &lt;code&gt;sniff()&lt;/code&gt; 函数中的 &lt;code&gt;iface&lt;/code&gt; 改成实际的网卡名，否则脚本正常运行，但实际上抓不到目标的通信流量&lt;/p&gt;
-&lt;p&gt;脚本监听用户 &lt;code&gt;10.9.0.6&lt;/code&gt; 发给受害者 &lt;code&gt;10.9.0.5&lt;/code&gt; 的 Telnet 包。抓到包后读取原包的端口和确认号，再伪造一个看起来像受害者发出的 RST 包。&lt;code&gt;flags=&amp;quot;R&amp;quot;&lt;/code&gt; 也就是重置连接，&lt;code&gt;seq=old_tcp.ack&lt;/code&gt; 是为了让伪造包的序列号合法。用户收到这个 RST 包后会认为连接被另一边关闭&lt;/p&gt;
+&lt;p&gt;打开攻击脚本&lt;code&gt;reset_auto.py&lt;/code&gt;，把代码末尾&lt;code&gt;sniff()&lt;/code&gt;函数中的&lt;code&gt;iface&lt;/code&gt;改成实际的网卡名，否则脚本正常运行，但实际上抓不到目标的通信流量&lt;/p&gt;
+&lt;p&gt;脚本监听用户&lt;code&gt;10.9.0.6&lt;/code&gt;发给受害者&lt;code&gt;10.9.0.5&lt;/code&gt;的Telnet包。抓到包后读取原包的端口和确认号，再伪造一个看起来像受害者发出的RST包。&lt;code&gt;flags=&amp;quot;R&amp;quot;&lt;/code&gt;也就是重置连接，&lt;code&gt;seq=old_tcp.ack&lt;/code&gt;是为了让伪造包的序列号合法。用户收到这个RST包后会认为连接被另一边关闭&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
@@ -1876,10 +1876,10 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;7.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;h3 id=&#34;验证-1&#34;&gt;验证
-&lt;/h3&gt;&lt;p&gt;回到受害者的 Telnet 界面，随便输入一个字符，如果攻击成功，连接会被强制关闭，这说明攻击者伪造的 RST 包被当成合法包接受了&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;回到受害者的Telnet界面，随便输入一个字符，如果攻击成功，连接会被强制关闭，这说明攻击者伪造的RST包被当成合法包接受了&lt;/p&gt;
 &lt;img src=&#34;8.png&#34; style=&#34;width: 90%;&#34; /&gt;
-&lt;h2 id=&#34;tcp-会话劫持&#34;&gt;TCP 会话劫持
-&lt;/h2&gt;&lt;p&gt;TCP 会话劫持就是向已有的连接中注入数据。Telnet 协议没有额外的加密和保护，攻击者如果能构造出和当前 TCP 状态相同的数据包，服务端就可能把注入内容当成客户端发来的数据&lt;/p&gt;
+&lt;h2 id=&#34;tcp会话劫持&#34;&gt;TCP会话劫持
+&lt;/h2&gt;&lt;p&gt;TCP会话劫持就是向已有的连接中注入数据。Telnet协议没有额外的加密和保护，攻击者如果能构造出和当前TCP状态相同的数据包，服务端就可能把注入内容当成客户端发来的数据&lt;/p&gt;
 &lt;h3 id=&#34;受害者-1&#34;&gt;受害者
 &lt;/h3&gt;&lt;p&gt;受害者连接用户&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -1891,8 +1891,8 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;h3 id=&#34;攻击者-2&#34;&gt;攻击者
-&lt;/h3&gt;&lt;p&gt;打开攻击脚本&lt;code&gt;hijacking_auto.py&lt;/code&gt;，把代码末尾 &lt;code&gt;sniff()&lt;/code&gt; 函数中的 &lt;code&gt;iface&lt;/code&gt; 改成实际的网卡名&lt;/p&gt;
-&lt;p&gt;脚本监听用户 &lt;code&gt;10.9.0.6&lt;/code&gt; 发给受害者 &lt;code&gt;10.9.0.5&lt;/code&gt; 的 Telnet 包，再伪造一个看起来像受害者发出的数据包，把创建 &lt;code&gt;/tmp/success&lt;/code&gt; 文件的命令注入到这个包中，&lt;code&gt;flags=&amp;quot;A&amp;quot;&lt;/code&gt; 表示这是一个 ACK 包&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;打开攻击脚本&lt;code&gt;hijacking_auto.py&lt;/code&gt;，把代码末尾&lt;code&gt;sniff()&lt;/code&gt;函数中的&lt;code&gt;iface&lt;/code&gt;改成实际的网卡名&lt;/p&gt;
+&lt;p&gt;脚本监听用户&lt;code&gt;10.9.0.6&lt;/code&gt;发给受害者&lt;code&gt;10.9.0.5&lt;/code&gt;的Telnet包，再伪造一个看起来像受害者发出的数据包，把创建&lt;code&gt;/tmp/success&lt;/code&gt;文件的命令注入到这个包中，&lt;code&gt;flags=&amp;quot;A&amp;quot;&lt;/code&gt;表示这是一个ACK包&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
@@ -1970,14 +1970,14 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;9.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;h3 id=&#34;验证-2&#34;&gt;验证
-&lt;/h3&gt;&lt;p&gt;攻击脚本中有这一行&lt;code&gt;newseq = old_tcp.ack + 10&lt;/code&gt;，意思是伪造包的序列号比服务端期望的客户端序列号多10。刚发出时这个包的位置偏后，服务端不会立刻处理。受害者输入10个字符后，正常连接的序列号会推进10字节，推进到伪造包对应的位置时，服务端就会执行命令。所以这里需要在受害者 Telnet 界面中连续输入10个字符来触发攻击&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;攻击脚本中有这一行&lt;code&gt;newseq = old_tcp.ack + 10&lt;/code&gt;，意思是伪造包的序列号比服务端期望的客户端序列号多10。刚发出时这个包的位置偏后，服务端不会立刻处理。受害者输入10个字符后，正常连接的序列号会推进10字节，推进到伪造包对应的位置时，服务端就会执行命令。所以这里需要在受害者Telnet界面中连续输入10个字符来触发攻击&lt;/p&gt;
 &lt;img src=&#34;11.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;然后在用户容器中查看 &lt;code&gt;/tmp/success&lt;/code&gt; 是否被创建，可以看到能找到这个文件，说明攻击成功&lt;/p&gt;
+&lt;p&gt;然后在用户容器中查看&lt;code&gt;/tmp/success&lt;/code&gt;是否被创建，可以看到能找到这个文件，说明攻击成功&lt;/p&gt;
 &lt;img src=&#34;10.png&#34; style=&#34;width: 50%;&#34; /&gt;
-&lt;h2 id=&#34;反向-shell-攻击&#34;&gt;反向 Shell 攻击
-&lt;/h2&gt;&lt;p&gt;反向 Shell 是在会话劫持基础上的进一步攻击。前面的会话劫持只是注入一条创建文件的命令，如果把注入内容改成反向连接命令，就可以让用户主动连接攻击者，然后把命令执行权限交给攻击者&lt;/p&gt;
+&lt;h2 id=&#34;反向shell攻击&#34;&gt;反向Shell攻击
+&lt;/h2&gt;&lt;p&gt;反向Shell是在会话劫持基础上的进一步攻击。前面的会话劫持只是注入一条创建文件的命令，如果把注入内容改成反向连接命令，就可以让用户主动连接攻击者，然后把命令执行权限交给攻击者&lt;/p&gt;
 &lt;h3 id=&#34;修改脚本&#34;&gt;修改脚本
-&lt;/h3&gt;&lt;p&gt;修改 &lt;code&gt;hijacking_auto.py&lt;/code&gt;，把创建文件命令改为反向 Shell 命令，这条命令会让用户把输入输出重定向到攻击者的 &lt;code&gt;9090&lt;/code&gt; 端口，效果类似远程终端&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;修改&lt;code&gt;hijacking_auto.py&lt;/code&gt;，把创建文件命令改为反向Shell命令，这条命令会让用户把输入输出重定向到攻击者的&lt;code&gt;9090&lt;/code&gt;端口，效果类似远程终端&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1987,7 +1987,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;h3 id=&#34;攻击者-3&#34;&gt;攻击者
-&lt;/h3&gt;&lt;p&gt;在攻击者容器中新开一个终端监听 &lt;code&gt;9090&lt;/code&gt; 端口&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;在攻击者容器中新开一个终端监听&lt;code&gt;9090&lt;/code&gt;端口&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2005,7 +2005,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;python3 hijacking_auto.py 10.9.0.5 10.9.0.6
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;在受害者 Telnet 界面中连续输入10个字符来触发注入&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;在受害者Telnet界面中连续输入10个字符来触发注入&lt;/p&gt;
 &lt;img src=&#34;11.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;h3 id=&#34;验证-3&#34;&gt;验证
 &lt;/h3&gt;&lt;p&gt;回到攻击者的监听窗口，如果攻击成功，可以看到&lt;code&gt;Connection received on 10.9.0.6 51962&lt;/code&gt;，后面的命令提示符也变成了&lt;code&gt;seed@099c6246dd29&lt;/code&gt;，也就是用户的容器名称，这时攻击者输入的命令会直接作用在用户的主机上&lt;/p&gt;
@@ -2024,8 +2024,8 @@
         <pubDate>Sun, 10 May 2026 19:08:02 +0800</pubDate>
         
         <guid>https://th4uma.github.io/post/icmp/</guid>
-        <description>&lt;img src="https://th4uma.github.io/images/cover/icmp.jpg" alt="Featured image of post ICMP重定向与中间人攻击" /&gt;&lt;h2 id=&#34;实验环境&#34;&gt;实验环境
-&lt;/h2&gt;&lt;p&gt;我使用的是 Ubuntu  24.04.4，基本环境配置见&lt;a class=&#34;link&#34; href=&#34;https://th4uma.github.io/post/arp/#%e5%87%86%e5%a4%87&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+        <description>&lt;img src="https://th4uma.github.io/images/previews/7d1c0fe361e3eefe64f881398398fa42a4bd727e85a923b117920c8349869040_800.webp" alt="Featured image of post ICMP重定向与中间人攻击" /&gt;&lt;h2 id=&#34;实验环境&#34;&gt;实验环境
+&lt;/h2&gt;&lt;p&gt;我使用的是Ubuntu  24.04.4，基本环境配置见&lt;a class=&#34;link&#34; href=&#34;https://th4uma.github.io/post/arp/#%e5%87%86%e5%a4%87&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;ARP攻击原理学习&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;启动实验前先清理容器环境，防止被之前的网络配置干扰&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -2033,7 +2033,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker system prune -f
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker system prune -f
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;1.png&#34; style=&#34;width: 90%;&#34; /&gt;
@@ -2074,12 +2074,12 @@
 			&lt;tr&gt;
 					&lt;td&gt;&lt;strong&gt;受害者主机&lt;/strong&gt;&lt;/td&gt;
 					&lt;td&gt;&lt;code&gt;10.9.0.5&lt;/code&gt;&lt;/td&gt;
-					&lt;td&gt;攻击目标。初始路由指向 &lt;code&gt;.11&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;攻击目标。初始路由指向&lt;code&gt;.11&lt;/code&gt;&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;&lt;strong&gt;真实路由器&lt;/strong&gt;&lt;/td&gt;
 					&lt;td&gt;&lt;code&gt;10.9.0.11&lt;/code&gt;&lt;/td&gt;
-					&lt;td&gt;连接两个网段的实际节点。它同时拥有 &lt;code&gt;10.9.0.11&lt;/code&gt; 和 &lt;code&gt;192.168.60.11&lt;/code&gt; 两个 IP&lt;/td&gt;
+					&lt;td&gt;连接两个网段的实际节点。它同时拥有&lt;code&gt;10.9.0.11&lt;/code&gt;和&lt;code&gt;192.168.60.11&lt;/code&gt;两个IP&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;&lt;strong&gt;恶意路由器&lt;/strong&gt;&lt;/td&gt;
@@ -2089,7 +2089,7 @@
 			&lt;tr&gt;
 					&lt;td&gt;&lt;strong&gt;攻击者主机&lt;/strong&gt;&lt;/td&gt;
 					&lt;td&gt;&lt;code&gt;10.9.0.105&lt;/code&gt;&lt;/td&gt;
-					&lt;td&gt;发送伪造 ICMP 重定向报文的节点&lt;/td&gt;
+					&lt;td&gt;发送伪造ICMP重定向报文的节点&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;&lt;strong&gt;目标主机&lt;/strong&gt;&lt;/td&gt;
@@ -2097,18 +2097,18 @@
 					&lt;td&gt;位于另一个网段的通信目标&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
-					&lt;td&gt;&lt;strong&gt;Docker 网关&lt;/strong&gt;&lt;/td&gt;
+					&lt;td&gt;&lt;strong&gt;Docker网关&lt;/strong&gt;&lt;/td&gt;
 					&lt;td&gt;&lt;code&gt;10.9.0.1&lt;/code&gt;&lt;/td&gt;
-					&lt;td&gt;Docker 虚拟网络的默认出口，不参与实验&lt;/td&gt;
+					&lt;td&gt;Docker虚拟网络的默认出口，不参与实验&lt;/td&gt;
 			&lt;/tr&gt;
 	&lt;/tbody&gt;
 &lt;/table&gt;
-&lt;h2 id=&#34;icmp-重定向攻击&#34;&gt;ICMP 重定向攻击
-&lt;/h2&gt;&lt;p&gt;ICMP Redirect 用于局域网优化路径。主机将数据包发送给网关时，如果网关发现存在更优的路径，会返回一个重定向报文来让主机更新路由缓存，之后的数据包就会经过新的网关。这个机制缺少认证，只要报文结构合法而且来源看似可信，就有可能被内核接受，因此可以伪造重定向来进行攻击&lt;/p&gt;
+&lt;h2 id=&#34;icmp重定向攻击&#34;&gt;ICMP重定向攻击
+&lt;/h2&gt;&lt;p&gt;ICMP Redirect用于局域网优化路径。主机将数据包发送给网关时，如果网关发现存在更优的路径，会返回一个重定向报文来让主机更新路由缓存，之后的数据包就会经过新的网关。这个机制缺少认证，只要报文结构合法而且来源看似可信，就有可能被内核接受，因此可以伪造重定向来进行攻击&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;攻击目标是修改受害者的路由缓存，让受害者发往目标主机的流量途经恶意路由器&lt;/strong&gt;&lt;/p&gt;
 &lt;h3 id=&#34;受害者&#34;&gt;受害者
 &lt;/h3&gt;&lt;blockquote&gt;
-&lt;p&gt;ICMP 重定向并不是无条件生效，需要存在对应的通信流量，否则内核可能直接忽略报文，因此必须让受害者与目标主机保持通信，这样重定向才有机会实行&lt;/p&gt;
+&lt;p&gt;ICMP重定向并不是无条件生效，需要存在对应的通信流量，否则内核可能直接忽略报文，因此必须让受害者与目标主机保持通信，这样重定向才有机会实行&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;进入受害者容器，执行ping命令且不中断&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -2124,7 +2124,7 @@
 &lt;/div&gt;&lt;img src=&#34;3.png&#34; style=&#34;width: 70%;&#34; /&gt;
 &lt;h3 id=&#34;攻击者&#34;&gt;攻击者
 &lt;/h3&gt;&lt;blockquote&gt;
-&lt;p&gt;攻击者需要伪造来自网关的 ICMP Type 5 Redirect 报文，告诉受害者访问目标时改走新的路由。需要满足两个条件：重定向报文必须伪装成网关发送，以及报文中必须包含受害者当前正在进行的通信信息。一般通过抓包监听，ARP 欺骗，局域网嗅探等获取此信息&lt;/p&gt;
+&lt;p&gt;攻击者需要伪造来自网关的ICMP Type 5 Redirect报文，告诉受害者访问目标时改走新的路由。需要满足两个条件：重定向报文必须伪装成网关发送，以及报文中必须包含受害者当前正在进行的通信信息。一般通过抓包监听，ARP欺骗，局域网嗅探等获取此信息&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;进入攻击者容器&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -2178,7 +2178,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;send&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;redirect&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;count&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;5&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;verbose&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;1&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;发送伪造的 ICMP 重定向报文&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;发送伪造的ICMP重定向报文&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2191,7 +2191,7 @@
 &lt;/h3&gt;&lt;blockquote&gt;
 &lt;p&gt;原本受害者访问目标主机时的路径为&lt;code&gt;受害者&amp;gt;网关&amp;gt;目标主机&lt;/code&gt;，攻击成功后会变成&lt;code&gt;受害者&amp;gt;攻击者&amp;gt;目标主机&lt;/code&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;攻击完成后，停止受害者机器上的 ping 命令，在受害者容器查看路由缓存&lt;/p&gt;
+&lt;p&gt;攻击完成后，停止受害者机器上的ping命令，在受害者容器查看路由缓存&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2215,8 +2215,8 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;ul&gt;
 &lt;li&gt;第一行说明默认网关是10.9.0.1&lt;/li&gt;
-&lt;li&gt;第二行说明10.9.0.x 网段就在本地，不需要经过网关，可以直接发送&lt;/li&gt;
-&lt;li&gt;第三行说明访问 192.168.60.x 网段时走静态路由10.9.0.11&lt;/li&gt;
+&lt;li&gt;第二行说明10.9.0.x网段就在本地，不需要经过网关，可以直接发送&lt;/li&gt;
+&lt;li&gt;第三行说明访问192.168.60.x网段时走静态路由10.9.0.11&lt;/li&gt;
 &lt;/ul&gt;
 &lt;img src=&#34;4.png&#34; style=&#34;width: 80%;&#34; /&gt;
 &lt;p&gt;如果攻击成功，第三行应该显示的是10.9.0.111。攻击失败了，这是Docker中复杂的网络环境，以及现代Linux对ICMP重定向更严格的校验所导致，即使攻击报文成功发送，受害者也不一定更新缓存。因此手动添加路由进行模拟即可&lt;/p&gt;
@@ -2237,8 +2237,8 @@
 &lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker ps -a
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker exec malicious-router-10.9.0.111 ip addr show eth0
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker ps -a
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker &lt;span class=&#34;nb&#34;&gt;exec&lt;/span&gt; malicious-router-10.9.0.111 ip addr show eth0
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;5.png&#34; style=&#34;width: 100%;&#34; /&gt;
@@ -2333,7 +2333,7 @@
 &lt;/div&gt;&lt;p&gt;查看受害者内核计数器，&lt;code&gt;ICMP messages failed&lt;/code&gt;为0，&lt;code&gt;ICMP redirects received&lt;/code&gt;数量很多，说明大概率是内核拒绝了请求&lt;/p&gt;
 &lt;img src=&#34;9.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;h4 id=&#34;内核&#34;&gt;内核
-&lt;/h4&gt;&lt;p&gt;Linux 内核还有一个反向路径过滤的防御机制，内核收到 &lt;code&gt;.1&lt;/code&gt; 发来的重定向包，但它会检查如果向这个地址发包，路径是否是收到包的网口，如果不符合或者路由不通就不更改，在受害者容器内进行关闭&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;Linux内核还有一个反向路径过滤的防御机制，内核收到&lt;code&gt;.1&lt;/code&gt;发来的重定向包，但它会检查如果向这个地址发包，路径是否是收到包的网口，如果不符合或者路由不通就不更改，在受害者容器内进行关闭&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2341,9 +2341,9 @@
 &lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sysctl -w net.ipv4.conf.all.accept_redirects=1
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sysctl -w net.ipv4.conf.all.secure_redirects=0
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sysctl -w net.ipv4.conf.all.rp_filter=0
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sysctl -w net.ipv4.conf.all.accept_redirects&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;m&#34;&gt;1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sysctl -w net.ipv4.conf.all.secure_redirects&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;m&#34;&gt;0&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sysctl -w net.ipv4.conf.all.rp_filter&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;m&#34;&gt;0&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;还是失败了，又把最开始的&lt;code&gt;.11&lt;/code&gt;添加回去，依旧不行，说明实验确实无法正常完成，只能进行模拟&lt;/p&gt;
@@ -2377,8 +2377,8 @@
 &lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;docker exec -it malicious-router-10.9.0.111 bash
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sysctl net.ipv4.ip_forward=0
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;docker &lt;span class=&#34;nb&#34;&gt;exec&lt;/span&gt; -it malicious-router-10.9.0.111 bash
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sysctl net.ipv4.ip_forward&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;m&#34;&gt;0&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;10.png&#34; style=&#34;width: 100%;&#34; /&gt;
@@ -2509,59 +2509,59 @@
         <pubDate>Tue, 14 Apr 2026 22:03:02 +0800</pubDate>
         
         <guid>https://th4uma.github.io/post/dns/</guid>
-        <description>&lt;img src="https://th4uma.github.io/images/cover/dns.jpg" alt="Featured image of post DNS重绑定攻击实验" /&gt;&lt;h2 id=&#34;实验环境&#34;&gt;实验环境
-&lt;/h2&gt;&lt;p&gt;我使用的是 Ubuntu  24.04.4，基本环境配置见&lt;a class=&#34;link&#34; href=&#34;https://th4uma.github.io/post/arp/#%e5%87%86%e5%a4%87&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+        <description>&lt;img src="https://th4uma.github.io/images/previews/51620761dacb75e7db244fafa06c529e08f495f19f2ddef0254a93a96ebace85_800.webp" alt="Featured image of post DNS重绑定攻击实验" /&gt;&lt;h2 id=&#34;实验环境&#34;&gt;实验环境
+&lt;/h2&gt;&lt;p&gt;我使用的是Ubuntu  24.04.4，基本环境配置见&lt;a class=&#34;link&#34; href=&#34;https://th4uma.github.io/post/arp/#%e5%87%86%e5%a4%87&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;ARP攻击原理学习&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;核心工具：Docker / Docker-Compose、Firefox浏览器、nano / vim&lt;/p&gt;
 &lt;table&gt;
 	&lt;thead&gt;
 			&lt;tr&gt;
 					&lt;th&gt;节点类型&lt;/th&gt;
-					&lt;th&gt;IP 地址&lt;/th&gt;
+					&lt;th&gt;IP地址&lt;/th&gt;
 					&lt;th&gt;域名&lt;/th&gt;
 					&lt;th&gt;作用说明&lt;/th&gt;
 			&lt;/tr&gt;
 	&lt;/thead&gt;
 	&lt;tbody&gt;
 			&lt;tr&gt;
-					&lt;td&gt;IoT 恒温器&lt;/td&gt;
+					&lt;td&gt;IoT恒温器&lt;/td&gt;
 					&lt;td&gt;192.168.60.80&lt;/td&gt;
 					&lt;td&gt;&lt;a class=&#34;link&#34; href=&#34;https://www.seedIoT32.com&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;www.seedIoT32.com&lt;/a&gt;&lt;/td&gt;
 					&lt;td&gt;位于内网，被路由器防火墙保护的目标设备&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
-					&lt;td&gt;本地 DNS 缓存服务器&lt;/td&gt;
+					&lt;td&gt;本地DNS缓存服务器&lt;/td&gt;
 					&lt;td&gt;10.9.0.53&lt;/td&gt;
 					&lt;td&gt;无&lt;/td&gt;
-					&lt;td&gt;模拟受害者网络中的 DNS 解析与缓存&lt;/td&gt;
+					&lt;td&gt;模拟受害者网络中的DNS解析与缓存&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
-					&lt;td&gt;攻击者 Web 服务器&lt;/td&gt;
+					&lt;td&gt;攻击者Web服务器&lt;/td&gt;
 					&lt;td&gt;10.9.0.180&lt;/td&gt;
 					&lt;td&gt;&lt;a class=&#34;link&#34; href=&#34;https://www.attacker32.com&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;www.attacker32.com&lt;/a&gt;&lt;/td&gt;
 					&lt;td&gt;提供恶意网页或脚本&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
-					&lt;td&gt;攻击者 DNS 服务器&lt;/td&gt;
+					&lt;td&gt;攻击者DNS服务器&lt;/td&gt;
 					&lt;td&gt;10.9.0.153&lt;/td&gt;
 					&lt;td&gt;无&lt;/td&gt;
-					&lt;td&gt;解析，实现 DNS 重绑定&lt;/td&gt;
+					&lt;td&gt;解析，实现DNS重绑定&lt;/td&gt;
 			&lt;/tr&gt;
 	&lt;/tbody&gt;
 &lt;/table&gt;
 &lt;h2 id=&#34;修改firefox浏览器的dns缓存时间&#34;&gt;修改Firefox浏览器的DNS缓存时间
 &lt;/h2&gt;&lt;blockquote&gt;
-&lt;p&gt;Firefox 浏览器默认会缓存 DNS 查询结果 60 秒。为了让 DNS 重绑定攻击能快速生效，需要人为缩短缓存时间&lt;/p&gt;
+&lt;p&gt;Firefox浏览器默认会缓存DNS查询结果60秒。为了让DNS重绑定攻击能快速生效，需要人为缩短缓存时间&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;在 Firefox 浏览器地址栏输入 &lt;code&gt;about:config&lt;/code&gt;并回车，接受风险提示，然后在搜索栏输入&lt;code&gt;network.dnsCacheExpiration&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;在Firefox浏览器地址栏输入&lt;code&gt;about:config&lt;/code&gt;并回车，接受风险提示，然后在搜索栏输入&lt;code&gt;network.dnsCacheExpiration&lt;/code&gt;&lt;/p&gt;
 &lt;img src=&#34;1.png&#34; style=&#34;width: 60%;&#34; /&gt;
 &lt;p&gt;双击出现的两个结果&lt;code&gt;network.dnsCacheExpiration&lt;/code&gt;和&lt;code&gt;network.dnsCacheExpirationGracePeriod&lt;/code&gt;，将值更改为10秒，重启浏览器使配置生效，这样可以更快触发二次解析&lt;/p&gt;
 &lt;img src=&#34;2.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;h2 id=&#34;配置本地dns服务器&#34;&gt;配置本地DNS服务器
 &lt;/h2&gt;&lt;blockquote&gt;
-&lt;p&gt;Ubuntu 24.04 使用 systemd-resolved 管理 DNS，&lt;code&gt;/etc/resolv.conf&lt;/code&gt; 是自动生成的文件，不应该直接编辑。为了完成实验，我对&lt;code&gt;resolv.conf&lt;/code&gt;进行了替换&lt;/p&gt;
+&lt;p&gt;Ubuntu 24.04使用systemd-resolved管理DNS，&lt;code&gt;/etc/resolv.conf&lt;/code&gt;是自动生成的文件，不应该直接编辑。为了完成实验，我对&lt;code&gt;resolv.conf&lt;/code&gt;进行了替换&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;备份原配置&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -2569,7 +2569,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo mv /etc/resolv.conf /etc/resolv.conf.bak
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo mv /etc/resolv.conf /etc/resolv.conf.bak
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;创建新的静态配置&lt;/p&gt;
@@ -2578,10 +2578,10 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo nano /etc/resolv.conf
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo nano /etc/resolv.conf
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;写入下面一行，这样系统所有 DNS 请求将直接发送到实验 DNS 服务器&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;写入下面一行，这样系统所有DNS请求将直接发送到实验DNS服务器&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2611,15 +2611,15 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;h2 id=&#34;修改本地host文件&#34;&gt;修改本地Host文件
 &lt;/h2&gt;&lt;blockquote&gt;
-&lt;p&gt;将 IoT 域名手动解析到内网地址&lt;/p&gt;
+&lt;p&gt;将IoT域名手动解析到内网地址&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;编辑 hosts 文件&lt;/p&gt;
+&lt;p&gt;编辑hosts文件&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo nano /etc/hosts
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo nano /etc/hosts
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;在文件末尾添加以下映射，保存并退出&lt;/p&gt;
@@ -2632,14 +2632,14 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;6.png&#34; style=&#34;width: 80%;&#34; /&gt;
-&lt;h2 id=&#34;启动-docker-容器&#34;&gt;启动 Docker 容器
-&lt;/h2&gt;&lt;p&gt;先在虚拟机里下载实验文件，如果没有 wget，也可以用浏览器下载再拖进去&lt;/p&gt;
+&lt;h2 id=&#34;启动docker容器&#34;&gt;启动Docker容器
+&lt;/h2&gt;&lt;p&gt;先在虚拟机里下载实验文件，如果没有wget，也可以用浏览器下载再拖进去&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;wget https://seedsecuritylabs.org/Labs_20.04/Files/DNS_Rebinding/Labsetup.zip
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;wget https://seedsecuritylabs.org/Labs_20.04/Files/DNS_Rebinding/Labsetup.zip
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;下载完在当前目录解压&lt;/p&gt;
@@ -2652,7 +2652,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;blockquote&gt;
-&lt;p&gt;这里一定要在 Linux 里解压，是因为 Windows 解压会把换行符从 LF 变成 CRLF，容器里的脚本在执行时就可能报 exec format error&lt;/p&gt;
+&lt;p&gt;这里一定要在Linux里解压，是因为Windows解压会把换行符从LF变成CRLF，容器里的脚本在执行时就可能报exec format error&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;解压后进入目录&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -2670,7 +2670,7 @@
 &lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker compose build
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker compose build
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker compose up -d
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
@@ -2698,13 +2698,13 @@
 &lt;p&gt;第三个失败&lt;/p&gt;
 &lt;img src=&#34;11.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;blockquote&gt;
-&lt;p&gt;前两个属于同源请求，能够成功修改温度。第三个 URL 由于与目标站点的域名不同，触发了浏览器的同源策略限制&lt;/p&gt;
+&lt;p&gt;前两个属于同源请求，能够成功修改温度。第三个URL由于与目标站点的域名不同，触发了浏览器的同源策略限制&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;按 F12 可以在控制台看到请求被拦截的 CORS 报错&lt;/p&gt;
+&lt;p&gt;按F12可以在控制台看到请求被拦截的CORS报错&lt;/p&gt;
 &lt;img src=&#34;12.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;h2 id=&#34;修改攻击脚本&#34;&gt;修改攻击脚本
 &lt;/h2&gt;&lt;blockquote&gt;
-&lt;p&gt;修改攻击者的前端脚本，使其向自身域名发送请求，从而在前端骗过 SOP 检验&lt;/p&gt;
+&lt;p&gt;修改攻击者的前端脚本，使其向自身域名发送请求，从而在前端骗过SOP检验&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;进入攻击者容器：&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -2712,10 +2712,10 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker exec -it attacker-www-10.9.0.180 /bin/bash
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker &lt;span class=&#34;nb&#34;&gt;exec&lt;/span&gt; -it attacker-www-10.9.0.180 /bin/bash
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;修改 JS 脚本&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;修改JS脚本&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2744,19 +2744,19 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker restart attacker-www-10.9.0.180
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;刷新攻击页面。此时同源策略已放行，F12 控制台不再报错，但温度仍未改变。因为请求实际发给了攻击者的外网 Web 服务器，而不是真正的 IoT 靶机，返回状态码&lt;code&gt;405 METHOD NOT ALLOWED&lt;/code&gt;&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;刷新攻击页面。此时同源策略已放行，F12控制台不再报错，但温度仍未改变。因为请求实际发给了攻击者的外网Web服务器，而不是真正的IoT靶机，返回状态码&lt;code&gt;405 METHOD NOT ALLOWED&lt;/code&gt;&lt;/p&gt;
 &lt;img src=&#34;17.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;h2 id=&#34;dns-重绑定攻击&#34;&gt;DNS 重绑定攻击
+&lt;h2 id=&#34;dns重绑定攻击&#34;&gt;DNS重绑定攻击
 &lt;/h2&gt;&lt;blockquote&gt;
-&lt;p&gt;篡改攻击者的 DNS A 记录，将域名解析结果从 Web 服务器切换为内网 IoT 设备&lt;/p&gt;
+&lt;p&gt;篡改攻击者的DNS A记录，将域名解析结果从Web服务器切换为内网IoT设备&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;进入攻击者 DNS 容器&lt;/p&gt;
+&lt;p&gt;进入攻击者DNS容器&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker exec -it attacker-ns-10.9.0.153 /bin/bash
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker &lt;span class=&#34;nb&#34;&gt;exec&lt;/span&gt; -it attacker-ns-10.9.0.153 /bin/bash
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;编辑区域配置文件&lt;/p&gt;
@@ -2769,8 +2769,8 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;ul&gt;
-&lt;li&gt;将 TTL 设为比较小的值，让缓存更快更新&lt;/li&gt;
-&lt;li&gt;找到 www 对应的记录，将 IP 篡改为 IoT 靶机 IP，保存退出&lt;/li&gt;
+&lt;li&gt;将TTL设为比较小的值，让缓存更快更新&lt;/li&gt;
+&lt;li&gt;找到www对应的记录，将IP篡改为IoT靶机IP，保存退出&lt;/li&gt;
 &lt;/ul&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
@@ -2781,7 +2781,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;18.png&#34; style=&#34;width: 90%;&#34; /&gt;
-&lt;p&gt;重新加载 DNS 配置，清空缓存&lt;/p&gt;
+&lt;p&gt;重新加载DNS配置，清空缓存&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2790,7 +2790,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-gdscript3&#34; data-lang=&#34;gdscript3&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;rndc&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;reload&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;attacker32&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;.&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;com&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;重新进入攻击者 DNS 容器&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;重新进入攻击者DNS容器&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2811,46 +2811,46 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;h2 id=&#34;攻击效果&#34;&gt;攻击效果
-&lt;/h2&gt;&lt;p&gt;返回受害者浏览器。由于步骤一设置了 10s 的缓存过期时间，当倒计时脚本重新发起请求时，浏览器重新发起了 DNS 查询，获取到了篡改后的 IoT 设备 IP&lt;/p&gt;
+&lt;/h2&gt;&lt;p&gt;返回受害者浏览器。由于步骤一设置了10s的缓存过期时间，当倒计时脚本重新发起请求时，浏览器重新发起了DNS查询，获取到了篡改后的IoT设备IP&lt;/p&gt;
 &lt;p&gt;由于浏览器只核对请求的域名是否一致，也就是 &lt;a class=&#34;link&#34; href=&#34;https://www.attacker32.com&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
-    &gt;www.attacker32.com&lt;/a&gt;，因此 SOP 予以放行。最终，请求成功穿透防火墙打入内网靶机，将温度修改至 88 度&lt;/p&gt;
+    &gt;www.attacker32.com&lt;/a&gt;，因此 SOP予以放行。最终，请求成功穿透防火墙打入内网靶机，将温度修改至88度&lt;/p&gt;
 &lt;img src=&#34;19.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;h2 id=&#34;结论&#34;&gt;结论
 &lt;/h2&gt;&lt;p&gt;&lt;strong&gt;实验原理&lt;/strong&gt;：&lt;/p&gt;
-&lt;p&gt;IoT 设备部署在内网，外部无法直接访问，同时浏览器同源策略限制跨域请求。DNS 重绑定的核心在于浏览器只校验域名是否一致，而不关心该域名解析到的 IP 是否发生变化。&lt;/p&gt;
-&lt;p&gt;在本实验中，攻击者借助低 TTL 和 DNS 重新解析，将浏览器从访问外网服务器引导至内网设备，实现了对 IoT 设备的越权操作。本质上浏览器被利用为攻击者的代理，从而绕过了网络边界防护&lt;/p&gt;
+&lt;p&gt;IoT设备部署在内网，外部无法直接访问，同时浏览器同源策略限制跨域请求。DNS重绑定的核心在于浏览器只校验域名是否一致，而不关心该域名解析到的IP是否发生变化。&lt;/p&gt;
+&lt;p&gt;在本实验中，攻击者借助低TTL和DNS重新解析，将浏览器从访问外网服务器引导至内网设备，实现了对IoT设备的越权操作。本质上浏览器被利用为攻击者的代理，从而绕过了网络边界防护&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;攻击过程&lt;/strong&gt;：&lt;/p&gt;
-&lt;p&gt;受害者缩短浏览器 DNS 缓存时间，使解析更快更新，而攻击者知道内网IoT设备的IP地址&lt;/p&gt;
+&lt;p&gt;受害者缩短浏览器DNS缓存时间，使解析更快更新，而攻击者知道内网IoT设备的IP地址&lt;/p&gt;
 &lt;p&gt;受害者访问了攻击者的恶意域名，浏览器加载页面并执行其中的脚本。攻击脚本尝试访问IoT设备但因为跨域被同源策略拦截&lt;/p&gt;
 &lt;p&gt;攻击者将脚本的请求域名改成当前页面的域名，请求在同源策略下被允许，但此时域名仍然解析到攻击者服务器，请求实际是发给攻击者端&lt;/p&gt;
-&lt;p&gt;攻击者修改DNS服务器中的配置，缩短TTL并将域名指向 IoT 设备。这样当浏览器缓存过期再次解析时，得到的是内网 IP。脚本继续向同一个域名发请求，但目标已经变成 IoT 设备，从而完成对内网设备的攻击&lt;/p&gt;
+&lt;p&gt;攻击者修改DNS服务器中的配置，缩短TTL并将域名指向IoT设备。这样当浏览器缓存过期再次解析时，得到的是内网IP。脚本继续向同一个域名发请求，但目标已经变成IoT设备，从而完成对内网设备的攻击&lt;/p&gt;
 &lt;h2 id=&#34;踩坑记录&#34;&gt;踩坑记录
-&lt;/h2&gt;&lt;h3 id=&#34;resolvconf-路径不存在&#34;&gt;resolvconf 路径不存在
-&lt;/h3&gt;&lt;p&gt;将系统 DNS 指向实验环境中的 DNS 服务器&lt;/p&gt;
+&lt;/h2&gt;&lt;h3 id=&#34;resolvconf路径不存在&#34;&gt;resolvconf路径不存在
+&lt;/h3&gt;&lt;p&gt;将系统DNS指向实验环境中的DNS服务器&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo nano /etc/resolvconf/resolv.conf.d/head
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo nano /etc/resolvconf/resolv.conf.d/head
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;提示此文件不存在&lt;/p&gt;
 &lt;img src=&#34;3.png&#34; style=&#34;width: 55%;&#34; /&gt;
 &lt;p&gt;查看resolvconf文件夹，发现连这个文件夹都不存在，判断是ubuntu版本不同导致目录结构不同&lt;/p&gt;
 &lt;img src=&#34;4.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;h3 id=&#34;etcresolvconf-无法修改&#34;&gt;/etc/resolv.conf 无法修改
+&lt;h3 id=&#34;etcresolvconf无法修改&#34;&gt;/etc/resolv.conf无法修改
 &lt;/h3&gt;&lt;p&gt;查看&lt;code&gt;/etc/resolv.conf&lt;/code&gt;发现虽然文件存在但不可以编辑&lt;/p&gt;
 &lt;img src=&#34;5.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;可以看到这一行&lt;code&gt;This is /run/systemd/resolve/stub-resolv.conf managed by man:systemd-resolved&amp;gt;&lt;/code&gt;，说明当前 DNS 由&lt;code&gt;systemd-resolved&lt;/code&gt;管理&lt;/p&gt;
-&lt;h3 id=&#34;修改-resolvedconf-不生效&#34;&gt;修改 resolved.conf 不生效
+&lt;p&gt;可以看到这一行&lt;code&gt;This is /run/systemd/resolve/stub-resolv.conf managed by man:systemd-resolved&amp;gt;&lt;/code&gt;，说明当前DNS由&lt;code&gt;systemd-resolved&lt;/code&gt;管理&lt;/p&gt;
+&lt;h3 id=&#34;修改resolvedconf不生效&#34;&gt;修改resolved.conf不生效
 &lt;/h3&gt;&lt;p&gt;我修改了&lt;code&gt;systemd-resolved&lt;/code&gt;配置&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo nano /etc/systemd/resolved.conf
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo nano /etc/systemd/resolved.conf
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;添加这一行&lt;/p&gt;
@@ -2868,10 +2868,10 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo systemctl restart systemd-resolved
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo systemctl restart systemd-resolved
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;使用 &lt;code&gt;resolvectl status&lt;/code&gt; 查看，发现 DNS 并未生效&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;使用&lt;code&gt;resolvectl status&lt;/code&gt;查看，发现DNS并未生效&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2884,23 +2884,23 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;7.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;blockquote&gt;
-&lt;p&gt;这是因为 systemd-resolved 的优先级机制中，网卡 DNS 配置优先级高于 resolved.conf 配置，也就是说网卡（ens33）直接覆盖了刚刚写的 DNS&lt;/p&gt;
+&lt;p&gt;这是因为systemd-resolved的优先级机制中，网卡DNS配置优先级高于resolved.conf配置，也就是说网卡（ens33）直接覆盖了刚刚写的DNS&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;h3 id=&#34;resolvectl-dns-是临时方案&#34;&gt;resolvectl dns 是临时方案
-&lt;/h3&gt;&lt;p&gt;手动指定网卡 DNS&lt;/p&gt;
+&lt;h3 id=&#34;resolvectl-dns是临时方案&#34;&gt;resolvectl dns是临时方案
+&lt;/h3&gt;&lt;p&gt;手动指定网卡DNS&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo resolvectl dns ens33 10.9.0.53
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo resolvectl dns ens33 10.9.0.53
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;这个命令是&lt;strong&gt;临时的&lt;/strong&gt;，重启就没了，好处是适合实验，不影响环境&lt;/p&gt;
 &lt;img src=&#34;8.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;h3 id=&#34;attacker-域名解析到-godaddy&#34;&gt;attacker 域名解析到 GoDaddy
+&lt;h3 id=&#34;attacker域名解析到godaddy&#34;&gt;attacker域名解析到GoDaddy
 &lt;/h3&gt;&lt;p&gt;在浏览器中访问&lt;a class=&#34;link&#34; href=&#34;http://www.attacker32.com&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
-    &gt;www.attacker32.com&lt;/a&gt;，发现显示 GoDaddy 停放页&lt;/p&gt;
+    &gt;www.attacker32.com&lt;/a&gt;，发现显示 GoDaddy停放页&lt;/p&gt;
 &lt;img src=&#34;13.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;p&gt;通过命令验证：&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -2930,18 +2930,18 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;http://10.9.0.180
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;可以正常访问，说明 Web 服务运行正常&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;可以正常访问，说明Web服务运行正常&lt;/p&gt;
 &lt;img src=&#34;15.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;清理 systemd-resolved 缓存&lt;/p&gt;
+&lt;p&gt;清理systemd-resolved缓存&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo resolvectl flush-caches
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo resolvectl flush-caches
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;直接查询实验 DNS，返回正确结果 &lt;code&gt;10.9.0.180&lt;/code&gt;，说明容器服务正常&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;直接查询实验DNS，返回正确结果&lt;code&gt;10.9.0.180&lt;/code&gt;，说明容器服务正常&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2953,7 +2953,7 @@
 &lt;/div&gt;&lt;img src=&#34;16.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;p&gt;尝试清除浏览器缓存，关闭安全浏览和doh都无效，访问域名会提示不安全一秒左右，然后跳转到错误的页面。最后通过替换&lt;code&gt;resolv.conf&lt;/code&gt;使域名可以正常访问&lt;/p&gt;
 &lt;h3 id=&#34;攻击者域名未重绑定iot设备&#34;&gt;攻击者域名未重绑定iot设备
-&lt;/h3&gt;&lt;p&gt;重新加载 DNS 配置，清空缓存这一步我输入了下面的命令，但回到浏览器发现依旧报错405&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;重新加载DNS配置，清空缓存这一步我输入了下面的命令，但回到浏览器发现依旧报错405&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2966,7 +2966,7 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;最后尝试先执行第一个命令，然后exit退出并重新进入容器，再执行第二个命令，问题解决&lt;/p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;这是因为在连续输入命令时，BIND 服务的配置还没有重新加载完成就执行了清空缓存，导致实际上并没有起作用，本地 DNS 仍然缓存了旧的解析记录&lt;/p&gt;
+&lt;p&gt;这是因为在连续输入命令时，BIND服务的配置还没有重新加载完成就执行了清空缓存，导致实际上并没有起作用，本地DNS仍然缓存了旧的解析记录&lt;/p&gt;
 &lt;/blockquote&gt;
 </description>
         </item>
@@ -2976,11 +2976,11 @@
         <pubDate>Sat, 11 Apr 2026 14:03:02 +0800</pubDate>
         
         <guid>https://th4uma.github.io/post/arp/</guid>
-        <description>&lt;img src="https://th4uma.github.io/images/cover/arp.jpg" alt="Featured image of post ARP攻击原理学习" /&gt;&lt;h2 id=&#34;准备&#34;&gt;准备
+        <description>&lt;img src="https://th4uma.github.io/images/previews/72797209304a9fe7e0146aab16b921c4387d75bc9715555c2425d3cd28bcad83_800.webp" alt="Featured image of post ARP攻击原理学习" /&gt;&lt;h2 id=&#34;准备&#34;&gt;准备
 &lt;/h2&gt;&lt;h3 id=&#34;基本环境&#34;&gt;基本环境
 &lt;/h3&gt;&lt;p&gt;我使用的是Ubuntu 24.04.4 LTS 64位 的虚拟机&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;CPU：4 核&lt;/li&gt;
+&lt;li&gt;CPU：4核&lt;/li&gt;
 &lt;li&gt;内存：8GB&lt;/li&gt;
 &lt;li&gt;硬盘：50GB&lt;/li&gt;
 &lt;li&gt;网络：NAT模式&lt;/li&gt;
@@ -2993,7 +2993,7 @@
 &lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo apt update
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo apt update
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo apt upgrade -y
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
@@ -3003,10 +3003,10 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-gdscript3&#34; data-lang=&#34;gdscript3&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;sudo&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;apt&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;install&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;git&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;curl&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;net&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;tools&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;apt&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;transport&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;https&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;ca&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;certificates&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;software&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;properties&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;common&lt;/span&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo apt install git curl net-tools apt-transport-https ca-certificates software-properties-common
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;添加 Docker 的官方 GPG 密钥&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;添加Docker的官方GPG密钥&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -3017,7 +3017,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg docker.gpg
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;将 Docker 的稳定版仓库添加到 APT 源中，再次更新软件源以包含 Docker 仓库中的包&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;将Docker的稳定版仓库添加到APT源中，再次更新软件源以包含Docker仓库中的包&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -3028,7 +3028,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo apt update
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;安装 Docker CE 社区版、Docker CE CLI 和 Containerd&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;安装Docker CE社区版、Docker CE CLI和Containerd&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -3037,7 +3037,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo apt install -y docker-ce docker-ce-cli containerd.io
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;启动 Docker 服务并设置为开机自启&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;启动Docker服务并设置为开机自启&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -3069,7 +3069,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;head -n 5 /usr/local/bin/docker-compose
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;head -n &lt;span class=&#34;m&#34;&gt;5&lt;/span&gt; /usr/local/bin/docker-compose
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;显示Not Found，说明没有安装成功，卸载并重装&lt;/p&gt;
@@ -3080,20 +3080,20 @@
 &lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo rm -f /usr/local/bin/docker-compose
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo rm -f /usr/local/bin/docker-compose
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo rm -f /usr/bin/docker-compose
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo rm -f /bin/docker-compose
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;/blockquote&gt;
 &lt;h3 id=&#34;实验环境&#34;&gt;实验环境
-&lt;/h3&gt;&lt;p&gt;使用 git 下载实验文件&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;使用git下载实验文件&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;git clone https://github.com/seed-labs/seed-labs.git
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;git clone https://github.com/seed-labs/seed-labs.git
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;启动实验环境：&lt;/p&gt;
@@ -3111,7 +3111,7 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;blockquote&gt;
 &lt;p&gt;&lt;strong&gt;遇到问题：docker compose一切正常，但这里却报错&lt;code&gt;/usr/local/bin/docker-compose:行 1:Not:未找到命令&lt;/code&gt;&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;判断是因为命令指向旧路径，清理 hash 缓存&lt;/p&gt;
+&lt;p&gt;判断是因为命令指向旧路径，清理hash缓存&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -3120,13 +3120,13 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;hash -r
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;让 &lt;code&gt;docker-compose&lt;/code&gt; 指向新版&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;让&lt;code&gt;docker-compose&lt;/code&gt;指向新版&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo ln -s /usr/bin/docker /usr/local/bin/docker-compose
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo ln -s /usr/bin/docker /usr/local/bin/docker-compose
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;&lt;strong&gt;之后又报错：&lt;/strong&gt;&lt;/p&gt;
@@ -3143,7 +3143,7 @@
 &lt;/div&gt;&lt;p&gt;判断是执行权限不足，命令前加sudo解决&lt;/p&gt;
 &lt;img src=&#34;2.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;p&gt;&lt;strong&gt;出现这个警告：the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;是因为&lt;code&gt;docker-compose.yml&lt;/code&gt; 文件中的 &lt;code&gt;version:&lt;/code&gt; 字段在 Docker Compose v1.27.0+ 和 v2 中已经被弃用，不再需要指定，因此手动编辑删除即可&lt;/p&gt;
+&lt;p&gt;是因为&lt;code&gt;docker-compose.yml&lt;/code&gt;文件中的&lt;code&gt;version:&lt;/code&gt;字段在Docker Compose v1.27.0+ 和v2中已经被弃用，不再需要指定，因此手动编辑删除即可&lt;/p&gt;
 &lt;img src=&#34;4.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;/blockquote&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -3151,7 +3151,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker ps
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker ps
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;记录三个主机：&lt;/p&gt;
@@ -3161,21 +3161,21 @@
 &lt;li&gt;Attacker：10.9.0.105&lt;/li&gt;
 &lt;/ul&gt;
 &lt;img src=&#34;3.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;h2 id=&#34;arp-缓存投毒&#34;&gt;ARP 缓存投毒
-&lt;/h2&gt;&lt;p&gt;ARP 协议用于建立 IP 地址到 MAC 地址的映射关系，但这个协议是无状态的，而且没有认证机制。主机在接收到 ARP 报文后，会直接根据其中的 IP-MAC 映射更新本地缓存，不会验证真实性&lt;/p&gt;
-&lt;p&gt;这意味着攻击者可以通过构造伪造的 ARP 报文，欺骗受害主机修改缓存，从而影响数据的实际转发路径&lt;/p&gt;
-&lt;h3 id=&#34;arp-request-进行缓存投毒&#34;&gt;ARP Request 进行缓存投毒
+&lt;h2 id=&#34;arp缓存投毒&#34;&gt;ARP缓存投毒
+&lt;/h2&gt;&lt;p&gt;ARP协议用于建立IP地址到MAC地址的映射关系，但这个协议是无状态的，而且没有认证机制。主机在接收到ARP报文后，会直接根据其中的IP-MAC映射更新本地缓存，不会验证真实性&lt;/p&gt;
+&lt;p&gt;这意味着攻击者可以通过构造伪造的ARP报文，欺骗受害主机修改缓存，从而影响数据的实际转发路径&lt;/p&gt;
+&lt;h3 id=&#34;arp-request进行缓存投毒&#34;&gt;ARP Request进行缓存投毒
 &lt;/h3&gt;&lt;blockquote&gt;
-&lt;p&gt;实验目标：使 Host A 错误地将伪造 IP 10.9.0.99 映射到攻击者指定的 MAC 地址&lt;/p&gt;
-&lt;p&gt;方法：构造 ARP 请求包，广播伪造数据包&lt;/p&gt;
+&lt;p&gt;实验目标：使Host A错误地将伪造IP 10.9.0.99映射到攻击者指定的MAC地址&lt;/p&gt;
+&lt;p&gt;方法：构造ARP请求包，广播伪造数据包&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;进入容器 M&lt;/p&gt;
+&lt;p&gt;进入容器M&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker exec -it M-10.9.0.105 bash
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo docker &lt;span class=&#34;nb&#34;&gt;exec&lt;/span&gt; -it M-10.9.0.105 bash
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;切换到共享目录并创建攻击脚本&lt;/p&gt;
@@ -3217,7 +3217,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;blockquote&gt;
-&lt;p&gt;虽然 ARP Request 本质是查询，但很多情况下，只要报文中包含 IP-MAC 映射信息，仍然可能被写入缓存。因此可以利用伪造的 ARP Request 实现缓存投毒。&lt;/p&gt;
+&lt;p&gt;虽然ARP Request本质是查询，但很多情况下，只要报文中包含IP-MAC映射信息，仍然可能被写入缓存。因此可以利用伪造的ARP Request实现缓存投毒。&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;运行脚本&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -3226,7 +3226,7 @@
 &lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;chmod +x arp_request.py
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;chmod +x arp_request.py
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;./arp_request.py
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
@@ -3241,7 +3241,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;6.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;打开另一个终端，进入容器 A 查看 ARP 缓存&lt;/p&gt;
+&lt;p&gt;打开另一个终端，进入容器A查看ARP缓存&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -3252,18 +3252,18 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;arp -n
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;Host A 出现伪造 IP 10.9.0.99，对应攻击者 MAC 地址&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;Host A出现伪造IP 10.9.0.99，对应攻击者MAC地址&lt;/p&gt;
 &lt;img src=&#34;7.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;blockquote&gt;
-&lt;p&gt;结论：ARP Request 可直接生成伪造缓存，ARP 缓存更新并不严格依赖于请求响应关系，只要报文格式合法，就可能被信任并写入缓存。当 Host A 向该 IP 发起通信时，会把数据发到攻击者的 MAC&lt;/p&gt;
+&lt;p&gt;结论：ARP Request可直接生成伪造缓存，ARP缓存更新并不严格依赖于请求响应关系，只要报文格式合法，就可能被信任并写入缓存。当Host A向该IP发起通信时，会把数据发到攻击者的MAC&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;h3 id=&#34;arp-reply-投毒&#34;&gt;ARP Reply 投毒
+&lt;h3 id=&#34;arp-reply投毒&#34;&gt;ARP Reply投毒
 &lt;/h3&gt;&lt;blockquote&gt;
-&lt;p&gt;实验目标：验证未经请求的 ARP Reply 报文能否篡改受害者的 ARP 缓存&lt;/p&gt;
-&lt;p&gt;方法：构造 ARP 返回包，广播伪造数据包，分别针对 Host A 缓存中存在和不存在的 IP 进行测试&lt;/p&gt;
+&lt;p&gt;实验目标：验证未经请求的ARP Reply报文能否篡改受害者的ARP缓存&lt;/p&gt;
+&lt;p&gt;方法：构造ARP返回包，广播伪造数据包，分别针对Host A缓存中存在和不存在的IP进行测试&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h4 id=&#34;缓存中不存在ip&#34;&gt;缓存中不存在IP
-&lt;/h4&gt;&lt;p&gt;在容器M构造 ARP Reply 包&lt;code&gt;op=2 &lt;/code&gt;，宣告一个 Host A 缓存中不存在的 IP&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;在容器M构造ARP Reply包&lt;code&gt;op=2 &lt;/code&gt;，宣告一个Host A缓存中不存在的IP&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -3306,14 +3306,14 @@
 &lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;chmod +x arp_reply.py
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;chmod +x arp_reply.py
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;./arp_reply.py
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;在容器 A 查看 ARP 缓存，缓存没有新增&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;在容器A查看ARP缓存，缓存没有新增&lt;/p&gt;
 &lt;img src=&#34;7.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;h4 id=&#34;缓存中存在ip&#34;&gt;缓存中存在IP
-&lt;/h4&gt;&lt;p&gt;在容器M构造 ARP Reply 包，宣告一个 Host A 缓存中存在的 IP，但修改 MAC 地址&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;在容器M构造ARP Reply包，宣告一个Host A缓存中存在的IP，但修改MAC地址&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -3359,23 +3359,23 @@
 &lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;chmod +x arp_reply.py
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;chmod +x arp_reply.py
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;./arp_reply.py
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;在容器 A 查看 ARP 缓存， MAC 被篡改&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;在容器A查看ARP缓存， MAC被篡改&lt;/p&gt;
 &lt;img src=&#34;8.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;blockquote&gt;
-&lt;p&gt;结论：Linux 在处理 ARP Reply 时通常不会为未请求的 IP 创建新的缓存项，但允许更新已有条目&lt;/p&gt;
+&lt;p&gt;结论：Linux在处理ARP Reply时通常不会为未请求的IP创建新的缓存项，但允许更新已有条目&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h3 id=&#34;arp无端报文&#34;&gt;ARP无端报文
 &lt;/h3&gt;&lt;blockquote&gt;
-&lt;p&gt;实验目标：测试源 IP 和目的 IP 相同的特殊广播 ARP 报文的投毒效果&lt;/p&gt;
-&lt;p&gt;方法：在攻击者 M 中发送无端 ARP 广播包，分别针对 Host A 缓存中存在和不存在的 IP 进行测试&lt;/p&gt;
+&lt;p&gt;实验目标：测试源IP和目的IP相同的特殊广播ARP报文的投毒效果&lt;/p&gt;
+&lt;p&gt;方法：在攻击者M中发送无端ARP广播包，分别针对Host A缓存中存在和不存在的IP进行测试&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;Gratuitous ARP 本质是主机主动广播自己的 IP-MAC 映射，用于更新网络中其他主机的缓存&lt;/p&gt;
+&lt;p&gt;Gratuitous ARP本质是主机主动广播自己的IP-MAC映射，用于更新网络中其他主机的缓存&lt;/p&gt;
 &lt;h4 id=&#34;缓存中不存在ip-1&#34;&gt;缓存中不存在IP
-&lt;/h4&gt;&lt;p&gt;在容器M构造 ARP Gratuitous 包&lt;code&gt;psrc=pdst&lt;/code&gt;，宣告一个 Host A 缓存中不存在的 IP&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;在容器M构造ARP Gratuitous包&lt;code&gt;psrc=pdst&lt;/code&gt;，宣告一个Host A缓存中不存在的IP&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -3420,14 +3420,14 @@
 &lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;chmod +x arp_gratuitous.py
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;chmod +x arp_gratuitous.py
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;./arp_gratuitous.py
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;在容器 A 查看 ARP 缓存，缓存没有新增&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;在容器A查看ARP缓存，缓存没有新增&lt;/p&gt;
 &lt;img src=&#34;8.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;h4 id=&#34;缓存中存在ip-1&#34;&gt;缓存中存在IP
-&lt;/h4&gt;&lt;p&gt;在容器M构造 ARP Gratuitous 包，宣告一个 Host A 缓存中存在的 IP，但修改 MAC 地址&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;在容器M构造ARP Gratuitous包，宣告一个Host A缓存中存在的IP，但修改MAC地址&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -3472,19 +3472,19 @@
 &lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;chmod +x arp_gratuitous.py
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;chmod +x arp_gratuitous.py
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;./arp_gratuitous.py
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;在容器 A 查看 ARP 缓存， MAC 被篡改&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;在容器A查看ARP缓存， MAC被篡改&lt;/p&gt;
 &lt;img src=&#34;9.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;blockquote&gt;
-&lt;p&gt;结论：与上一个实验完全一致。无端 ARP 只能更新受害者缓存中已有的记录，无法凭空捏造新记录&lt;/p&gt;
+&lt;p&gt;结论：与上一个实验完全一致。无端ARP只能更新受害者缓存中已有的记录，无法凭空捏造新记录&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;h2 id=&#34;telnet-中间人攻击&#34;&gt;Telnet 中间人攻击
+&lt;h2 id=&#34;telnet中间人攻击&#34;&gt;Telnet中间人攻击
 &lt;/h2&gt;&lt;h3 id=&#34;双向投毒&#34;&gt;双向投毒
 &lt;/h3&gt;&lt;blockquote&gt;
-&lt;p&gt;要实现中间人攻击，欺骗单一主机是不够的。攻击者必须同时欺骗通信双方，持续发送 ARP 伪造包，使   A 认为 B 的 MAC 是攻击者，B 认为 A 的 MAC 是攻击者&lt;/p&gt;
+&lt;p&gt;要实现中间人攻击，欺骗单一主机是不够的。攻击者必须同时欺骗通信双方，持续发送ARP伪造包，使A认为B的MAC是攻击者，B认为A的MAC是攻击者&lt;/p&gt;
 &lt;p&gt;这样双方的二层转发路径被劫持，所有流量都会先到达攻击者，再由攻击者转发&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;在容器M构造投毒脚本&lt;/p&gt;
@@ -3552,21 +3552,21 @@
 &lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;chmod +x arp_poisoning_mitm.py 
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;chmod +x arp_poisoning_mitm.py 
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;./arp_poisoning_mitm.py 
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;10.png&#34; style=&#34;width: 80%;&#34; /&gt;
-&lt;p&gt;容器 A 查看 ARP 缓存，可以发现显示的是容器B的IP地址和攻击者的MAC&lt;/p&gt;
+&lt;p&gt;容器A查看ARP缓存，可以发现显示的是容器B的IP地址和攻击者的MAC&lt;/p&gt;
 &lt;img src=&#34;11.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;容器 B 查看 ARP 缓存，可以发现显示的是容器A的IP地址和攻击者的MAC&lt;/p&gt;
+&lt;p&gt;容器B查看ARP缓存，可以发现显示的是容器A的IP地址和攻击者的MAC&lt;/p&gt;
 &lt;img src=&#34;12.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;blockquote&gt;
-&lt;p&gt;ARP 缓存是有状态和生命周期的，且会被正常 ARP 报文刷新，因此攻击者必须持续高频发送伪造报文与合法更新竞争，才能维持投毒效果&lt;/p&gt;
+&lt;p&gt;ARP缓存是有状态和生命周期的，且会被正常ARP报文刷新，因此攻击者必须持续高频发送伪造报文与合法更新竞争，才能维持投毒效果&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;h3 id=&#34;ip-转发&#34;&gt;IP 转发
+&lt;h3 id=&#34;ip转发&#34;&gt;IP转发
 &lt;/h3&gt;&lt;blockquote&gt;
-&lt;p&gt;投毒完成后，攻击者已经成为链路中的中间节点，如果不开启 IP 转发，相当于数据被截获但不再继续转发，从而表现为网络中断，包被 M 直接丢弃了&lt;/p&gt;
+&lt;p&gt;投毒完成后，攻击者已经成为链路中的中间节点，如果不开启IP转发，相当于数据被截获但不再继续转发，从而表现为网络中断，包被M直接丢弃了&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;原来的终端不动，重新打开一个终端，进入容器M，关闭IP转发&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -3574,7 +3574,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sysctl net.ipv4.ip_forward=0
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sysctl net.ipv4.ip_forward&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;m&#34;&gt;0&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;主机A ping主机B，发现大量丢包&lt;/p&gt;
@@ -3585,7 +3585,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sysctl net.ipv4.ip_forward=1
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sysctl net.ipv4.ip_forward&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;m&#34;&gt;1&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;主机A ping主机B，发现没有丢包&lt;/p&gt;
@@ -3599,14 +3599,14 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;tcpdump -i eth0 icmp
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;可以看到大量 ICMP 重定向消息&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;可以看到大量ICMP重定向消息&lt;/p&gt;
 &lt;img src=&#34;15.png&#34; style=&#34;width: 90%;&#34; /&gt;
 &lt;blockquote&gt;
-&lt;p&gt;M 开启了转发，所以包能到达 B。但 M 发现 A 其实可以直接联系 B（在同一个子网 ），于是 M 遵守 ICMP 协议提醒 A 走错了路。&lt;/p&gt;
+&lt;p&gt;M开启了转发，所以包能到达B。但M发现A其实可以直接联系B（在同一个子网 ），于是M遵守ICMP协议提醒A走错了路。&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h3 id=&#34;数据篡改&#34;&gt;数据篡改
 &lt;/h3&gt;&lt;blockquote&gt;
-&lt;p&gt;在攻击者 M 中关闭IP转发，随后通过 Python 篡改脚本来实现篡改信息内容的目的，拦截 Host A 与 Host B 之间的 Telnet 流量，并将用户输入的所有字母篡改为 &lt;code&gt;A&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;在攻击者M中关闭IP转发，随后通过Python篡改脚本来实现篡改信息内容的目的，拦截Host A与Host B之间的Telnet流量，并将用户输入的所有字母篡改为&lt;code&gt;A&lt;/code&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;在容器M构造脚本&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -3676,7 +3676,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;sniff&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;nb&#34;&gt;filter&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;&amp;#34;tcp&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;prn&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;process&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;store&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;mi&#34;&gt;0&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;问题在于直接修改捕获到的原始数据包并重新发送，没有区分原始流量和自己注入的流量，很容易导致同一个包被反复抓取处理，还破坏了 TCP 连接的正常状态，导致了无响应。解决方法是获取攻击者网卡 MAC 地址并在处理前加一行 if 判断跳过自身发出的包&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;问题在于直接修改捕获到的原始数据包并重新发送，没有区分原始流量和自己注入的流量，很容易导致同一个包被反复抓取处理，还破坏了TCP连接的正常状态，导致了无响应。解决方法是获取攻击者网卡MAC地址并在处理前加一行if判断跳过自身发出的包&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;blockquote&gt;
 &lt;details&gt;
@@ -3747,10 +3747,10 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;sniff&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;iface&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;s1&#34;&gt;&amp;#39;eth0&amp;#39;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;nb&#34;&gt;filter&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;f&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;prn&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;spoof_pkt&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;后来发现问题不只是字符替换本身。虽然已经改成重新构造数据包再替换 payload，但 TCP 连接还是会卡顿甚至疯狂重传。原因是修改 payload 后，TCP 的序列号和确认号会受到影响。如果数据长度变化，但没有同步处理 seq 和 ack，通信双方就会认为对方的数据不对，开始不断重传。另外发包后如果没有过滤自身发出的数据包，脚本还会把自己注入的包再次抓回来，形成循环导致卡死&lt;/p&gt;
-&lt;p&gt;把 sniff 的 &lt;code&gt;store=0&lt;/code&gt; 打开减少缓存占用，再通过 MAC 地址和流量方向过滤掉自己注入的数据包，同时尽量使用等长替换，连接稳定了很多&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;后来发现问题不只是字符替换本身。虽然已经改成重新构造数据包再替换payload，但TCP连接还是会卡顿甚至疯狂重传。原因是修改payload后，TCP的序列号和确认号会受到影响。如果数据长度变化，但没有同步处理seq和ack，通信双方就会认为对方的数据不对，开始不断重传。另外发包后如果没有过滤自身发出的数据包，脚本还会把自己注入的包再次抓回来，形成循环导致卡死&lt;/p&gt;
+&lt;p&gt;把sniff的&lt;code&gt;store=0&lt;/code&gt;打开减少缓存占用，再通过MAC地址和流量方向过滤掉自己注入的数据包，同时尽量使用等长替换，连接稳定了很多&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;TCP 连接会校验序列号与确认号，中间人修改数据必须保证长度和序列号不变才能保持连接。最终代码如下：&lt;/p&gt;
+&lt;p&gt;TCP连接会校验序列号与确认号，中间人修改数据必须保证长度和序列号不变才能保持连接。最终代码如下：&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
@@ -3841,7 +3841,7 @@
 &lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sysctl net.ipv4.ip_forward=0
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sysctl net.ipv4.ip_forward&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;m&#34;&gt;0&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;chmod +x mitm_tcp.py
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;./mitm_tcp.py
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
@@ -3855,22 +3855,22 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;telnet 10.9.0.6
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;在登陆这里输入任何字符都会变成 A，说明数据在传输过程中被修改&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;在登陆这里输入任何字符都会变成A，说明数据在传输过程中被修改&lt;/p&gt;
 &lt;img src=&#34;16.png&#34; style=&#34;width: 60%;&#34; /&gt;
-&lt;h2 id=&#34;netcat-中间人攻击&#34;&gt;Netcat 中间人攻击
+&lt;h2 id=&#34;netcat中间人攻击&#34;&gt;Netcat中间人攻击
 &lt;/h2&gt;&lt;blockquote&gt;
-&lt;p&gt;实验目标：在不中断 TCP 连接的前提下，精准拦截 Netcat 通信并篡改信息内容&lt;/p&gt;
+&lt;p&gt;实验目标：在不中断TCP连接的前提下，精准拦截Netcat通信并篡改信息内容&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;由于 Netcat 需要完成 TCP 三次握手，为避免 Python 脚本处理过慢导致握手超时，首先在攻击者 M 中开启内核转发&lt;/p&gt;
+&lt;p&gt;由于Netcat需要完成TCP三次握手，为避免Python脚本处理过慢导致握手超时，首先在攻击者M中开启内核转发&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sysctl net.ipv4.ip_forward=1
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sysctl net.ipv4.ip_forward&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;m&#34;&gt;1&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;主机 B 终端开启 Netcat 监听：&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;主机B终端开启Netcat监听：&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -3879,7 +3879,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;nc -lp 9090
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;主机 A 终端发起 Netcat 连接：&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;主机A终端发起Netcat连接：&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -3888,9 +3888,9 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;nc 10.9.0.6 9090
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;测试：在 A 输入任意信息，确认 B 能收到，说明连接已建立。之后保持这两个窗口开启&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;测试：在A输入任意信息，确认B能收到，说明连接已建立。之后保持这两个窗口开启&lt;/p&gt;
 &lt;img src=&#34;17.png&#34; style=&#34;width: 60%;&#34; /&gt;
-&lt;p&gt;在攻击者 M 中关闭内核转发来切断原生路由，并立即启动中间人脚本接管会话&lt;/p&gt;
+&lt;p&gt;在攻击者M中关闭内核转发来切断原生路由，并立即启动中间人脚本接管会话&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;经过测试发现，此环境下即使不先开启再关闭IP转发，而是全程保持关闭状态，脚本依然可以完成篡改&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -3900,7 +3900,7 @@
 &lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sysctl net.ipv4.ip_forward=0
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sysctl net.ipv4.ip_forward&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;m&#34;&gt;0&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;./mitm_tcp.py
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
@@ -3909,15 +3909,15 @@
 &lt;h2 id=&#34;结论&#34;&gt;结论
 &lt;/h2&gt;&lt;p&gt;攻击效果：&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;通过 ARP 投毒实现链路劫持，使通信流量强制经过攻击者&lt;/li&gt;
-&lt;li&gt;在 Telnet / Netcat 明文通信中成功篡改应用层数据&lt;/li&gt;
+&lt;li&gt;通过ARP投毒实现链路劫持，使通信流量强制经过攻击者&lt;/li&gt;
+&lt;li&gt;在Telnet / Netcat明文通信中成功篡改应用层数据&lt;/li&gt;
 &lt;li&gt;在关闭转发时可造成通信中断，体现拒绝服务效果&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;防御方法:&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;使用静态 ARP 或 DAI 防止缓存被篡改&lt;/li&gt;
-&lt;li&gt;避免使用 Telnet / Netcat 等明文协议&lt;/li&gt;
-&lt;li&gt;通过 HTTPS / SSH 等加密协议防止中间人读取或修改数据&lt;/li&gt;
+&lt;li&gt;使用静态ARP或DAI防止缓存被篡改&lt;/li&gt;
+&lt;li&gt;避免使用Telnet / Netcat等明文协议&lt;/li&gt;
+&lt;li&gt;通过HTTPS / SSH等加密协议防止中间人读取或修改数据&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h2 id=&#34;参考&#34;&gt;参考
 &lt;/h2&gt;&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://zhuanlan.zhihu.com/p/29053435112&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
@@ -3934,7 +3934,7 @@
         <pubDate>Tue, 17 Feb 2026 23:35:02 +0800</pubDate>
         
         <guid>https://th4uma.github.io/post/streaming/</guid>
-        <description>&lt;img src="https://th4uma.github.io/images/cover/st1.jpg" alt="Featured image of post Sunshine&#43;Moonlight远程串流" /&gt;&lt;h2 id=&#34;前言&#34;&gt;前言
+        <description>&lt;img src="https://th4uma.github.io/images/previews/50eaa8d6f95c1a187c5ff4717286281408bd84b1ea1f966e523346fa86536a62_800.webp" alt="Featured image of post Sunshine&#43;Moonlight远程串流" /&gt;&lt;h2 id=&#34;前言&#34;&gt;前言
 &lt;/h2&gt;&lt;p&gt;平时上课我喜欢带上笔记本学习，但笔记本的续航只能撑四节课，而且很沉，再带上电源的话，电脑包就完全成了一个累赘，而平板就是一个好选择。在工作室时有时学累了想打游戏，由于笔记本性能不足，就需要连接寝室里的台式来玩&lt;/p&gt;
 &lt;p&gt;因此在不改变目前设备位置与数量的情况下，我需要串流来实现我的需求&lt;/p&gt;
 &lt;h2 id=&#34;准备&#34;&gt;准备
@@ -3963,7 +3963,7 @@
 &lt;/h2&gt;&lt;blockquote&gt;
 &lt;p&gt;WOL（Wake on LAN）可以通过网络控制电脑开机，这样就解决了电脑关机情况下在外无法随时串流的问题&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;&lt;strong&gt;前提条件：&lt;/strong&gt; 主板和网卡必须支持 WOL，需要使用有线网卡&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;前提条件：&lt;/strong&gt; 主板和网卡必须支持WOL，需要使用有线网卡&lt;/p&gt;
 &lt;h3 id=&#34;主机端设置&#34;&gt;主机端设置
 &lt;/h3&gt;&lt;p&gt;开机进入BIOS，进入高级模式，将&lt;code&gt;由PCI-E设备唤醒&lt;/code&gt;设置为&lt;code&gt;开启&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;WOL需要网卡待机供电，因此将ErP设置为&lt;code&gt;关闭&lt;/code&gt;&lt;/p&gt;
@@ -4019,21 +4019,21 @@
         <pubDate>Mon, 16 Feb 2026 01:03:02 +0800</pubDate>
         
         <guid>https://th4uma.github.io/post/op_add/</guid>
-        <description>&lt;img src="https://th4uma.github.io/images/cover/op1.jpg" alt="Featured image of post OpenWrt插件推荐与配置" /&gt;&lt;h2 id=&#34;adguardhome&#34;&gt;AdGuardHome
+        <description>&lt;img src="https://th4uma.github.io/images/previews/d03bce18514f782182229e54db8c124a131e37b7a73961891747ba8710a814a3_800.webp" alt="Featured image of post OpenWrt插件推荐与配置" /&gt;&lt;h2 id=&#34;adguardhome&#34;&gt;AdGuardHome
 &lt;/h2&gt;&lt;blockquote&gt;
-&lt;p&gt;作用：广告过滤，恶意域名阻断，提升 DNS 稳定性&lt;/p&gt;
+&lt;p&gt;作用：广告过滤，恶意域名阻断，提升DNS稳定性&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h3 id=&#34;openwrt设置&#34;&gt;OpenWrt设置
 &lt;/h3&gt;&lt;p&gt;&lt;code&gt;网络&amp;gt;DHCP/DNS&amp;gt;设置及端口&amp;gt;DNS 服务器端口&lt;/code&gt;设置为&lt;code&gt;5353&lt;/code&gt;&lt;/p&gt;
 &lt;img src=&#34;op19.png&#34; style=&#34;width: 70%;&#34; /&gt;
 &lt;p&gt;&lt;code&gt;网络&amp;gt;接口&amp;gt;LAN&amp;gt;DHCP 服务器&amp;gt;高级设置&amp;gt;DHCP 选项&lt;/code&gt;设置为&lt;code&gt;6,路由器LAN口地址&lt;/code&gt;&lt;/p&gt;
 &lt;img src=&#34;op20.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;在软件包里搜索 &lt;code&gt;adguardhome&lt;/code&gt; 安装&lt;/p&gt;
+&lt;p&gt;在软件包里搜索&lt;code&gt;adguardhome&lt;/code&gt;安装&lt;/p&gt;
 &lt;h3 id=&#34;adguardhome配置&#34;&gt;AdGuardHome配置
 &lt;/h3&gt;&lt;p&gt;访问&lt;a class=&#34;link&#34; href=&#34;http://192.168.10.1:3000&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;http://路由器IP:3000&lt;/a&gt;，WEB端口设置成&lt;code&gt;3000&lt;/code&gt;，监听端口设置成&lt;code&gt;53&lt;/code&gt;，接着按照提示进行设置，直到进入主界面&lt;/p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;默认 53 端口由 dnsmasq 占用，上一步已将其改为 5353，释放了 53 端口。由于 DHCP 已向客户端下发 192.168.10.1 作为 DNS 服务器地址，客户端的 DNS 请求会发送至路由器 53 端口，因此由 AdGuardHome 处理&lt;/p&gt;
+&lt;p&gt;默认53端口由dnsmasq占用，上一步已将其改为5353，释放了53端口。由于DHCP已向客户端下发192.168.10.1作为DNS服务器地址，客户端的DNS请求会发送至路由器53端口，因此由AdGuardHome处理&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;img src=&#34;op17.png&#34; style=&#34;width: 60%;&#34; /&gt;
 &lt;p&gt;进入&lt;code&gt;设置&amp;gt;DNS设置&amp;gt;上游DNS服务器&lt;/code&gt;，更改服务器地址&lt;/p&gt;
@@ -4058,19 +4058,19 @@
 &lt;img src=&#34;op18.png&#34; style=&#34;width: 80%;&#34; /&gt;
 &lt;ul&gt;
 &lt;li&gt;
-&lt;p&gt;Bootstrap DNS 服务器的作用只是解析上游 DoT/​DoH 技术 DNS 服务器的域名，所以建议改成本地运营商DNS&lt;/p&gt;
+&lt;p&gt;Bootstrap DNS服务器的作用只是解析上游DoT/​DoH技术DNS服务器的域名，所以建议改成本地运营商DNS&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;速度限制建议设置为0&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;启用 EDNS ：有助于获取到更合适的 CDN IP地址，建议勾选&lt;/p&gt;
+&lt;p&gt;启用EDNS ：有助于获取到更合适的CDN IP地址，建议勾选&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;启用 DNSSEC : 用于校验 DNS 记录的签名，防止 DNS 缓存被投毒，建议勾选。勾选后会在日志页面请求列显示小绿锁图标&lt;/p&gt;
+&lt;p&gt;启用DNSSEC : 用于校验DNS记录的签名，防止DNS缓存被投毒，建议勾选。勾选后会在日志页面请求列显示小绿锁图标&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;禁用 IPv6 ：丢弃 IPv6 的 DNS 查询。在本地网络和网站都支持 IPv6 会优先使用 IPv6 去访问网站，但大多数地区的 IPv6 网络体验都一般。还有一些代理软件对 IPv6 支持不佳，如果没有特殊需求，勾选即可&lt;/p&gt;
+&lt;p&gt;禁用IPv6 ：丢弃IPv6的DNS查询。在本地网络和网站都支持IPv6会优先使用IPv6去访问网站，但大多数地区的IPv6网络体验都一般。还有一些代理软件对IPv6支持不佳，如果没有特殊需求，勾选即可&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;DNS缓存配置根据自己设备配置来，空间足够的可以设置大一点，勾选乐观缓存&lt;/p&gt;
@@ -4095,11 +4095,11 @@
     &gt;桌面端&lt;/a&gt;  &lt;a class=&#34;link&#34; href=&#34;https://cdn.jsdelivr.net/gh/sbwml/halflife-list@master/ad.txt&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;移动端&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://raw.githubusercontent.com/banbendalao/ADgk/master/ADgk.txt&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
-    &gt;ADgk&lt;/a&gt;：适用于 AdGuard for Android 的去广告规则&lt;/li&gt;
+    &gt;ADgk&lt;/a&gt;：适用于AdGuard for Android的去广告规则&lt;/li&gt;
 &lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://raw.githubusercontent.com/banbendalao/ADgk/master/kill-baidu-ad.txt&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;百度搜索优化&lt;/a&gt;：搜索结果内屏蔽百家号&lt;/li&gt;
 &lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://www.i-dont-care-about-cookies.eu/abp/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
-    &gt;i-dont-care-about-cookies&lt;/a&gt;屏蔽网站的 cookies 相关的警告&lt;/li&gt;
+    &gt;i-dont-care-about-cookies&lt;/a&gt;屏蔽网站的cookies相关的警告&lt;/li&gt;
 &lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://raw.githubusercontent.com/zsakvo/AdGuard-Custom-Rule/master/rule/zhihu-strict.txt&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;知乎过滤器 严格版&lt;/a&gt; —— 去除开屏、时间轴、首页推荐、回答列表、回答底部及评论区广告，个人中心VIP横幅&lt;/li&gt;
 &lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://raw.githubusercontent.com/cjx82630/cjxlist/master/cjx-annoyance.txt&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
@@ -4161,7 +4161,7 @@
 &lt;img src=&#34;op28.jpg&#34; style=&#34;width: 30%;&#34; /&gt;
 &lt;img src=&#34;op30.png&#34; style=&#34;width: 60%;&#34; /&gt;
 &lt;h3 id=&#34;延迟大的原因分析&#34;&gt;延迟大的原因分析
-&lt;/h3&gt;&lt;p&gt;查看网络信息，可以看到当前设备加入的 ZeroTier 网络信息，意思是 OpenWrt 已经成功加入了一个名为 &lt;code&gt;111&lt;/code&gt; 的私有 ZeroTier 网络，分配到的虚拟 IP 是 &lt;code&gt;10.10.160.241&lt;/code&gt;，网络正常&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;查看网络信息，可以看到当前设备加入的ZeroTier网络信息，意思是OpenWrt已经成功加入了一个名为&lt;code&gt;111&lt;/code&gt;的私有ZeroTier网络，分配到的虚拟IP是&lt;code&gt;10.10.160.241&lt;/code&gt;，网络正常&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -4171,7 +4171,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;op31.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;查看peers，从官网中可以知道&lt;code&gt;775372d612&lt;/code&gt; 是我设备的ID，状态是 &lt;code&gt;RELAY&lt;/code&gt;，延迟 -1，说明我要通信的设备目前不能直连，只能通过 ZeroTier 的中继服务器转发。ZeroTier的中继服务器在国外，这也是延迟极大的原因&lt;/p&gt;
+&lt;p&gt;查看peers，从官网中可以知道&lt;code&gt;775372d612&lt;/code&gt;是我设备的ID，状态是&lt;code&gt;RELAY&lt;/code&gt;，延迟 -1，说明我要通信的设备目前不能直连，只能通过ZeroTier的中继服务器转发。ZeroTier的中继服务器在国外，这也是延迟极大的原因&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -4197,7 +4197,7 @@
 &lt;img src=&#34;op35.png&#34; style=&#34;width: 80%;&#34; /&gt;
 &lt;img src=&#34;op36.png&#34; style=&#34;width: 60%;&#34; /&gt;
 &lt;blockquote&gt;
-&lt;p&gt;最终我选择使用ZeroTier远程 SSH 访问路由器，而内网设备则通过皎月连来串流&lt;/p&gt;
+&lt;p&gt;最终我选择使用ZeroTier远程SSH访问路由器，而内网设备则通过皎月连来串流&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h2 id=&#34;wake-on-lan&#34;&gt;Wake on Lan
 &lt;/h2&gt;&lt;blockquote&gt;
@@ -4226,8 +4226,8 @@ hostname为虚拟局域网给OpenWrt设备分配的IP地址&lt;/p&gt;
 &lt;p&gt;然后输入密码即可登录到路由器后台&lt;/p&gt;
 &lt;img src=&#34;op40.jpg&#34; style=&#34;width: 40%;&#34; /&gt;
 &lt;h3 id=&#34;唤醒&#34;&gt;唤醒
-&lt;/h3&gt;&lt;p&gt;OpenWRT官方提供了两种唤醒工具，wol 和 etherwake，二选一即可&lt;/p&gt;
-&lt;p&gt;opkg安装&lt;code&gt;etherwake&lt;/code&gt;，或 &lt;code&gt;luci-app-wol&lt;/code&gt; 软件包和 &lt;code&gt;luci-i18n-wol-zh-cn&lt;/code&gt; 语言包&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;OpenWRT官方提供了两种唤醒工具，wol和etherwake，二选一即可&lt;/p&gt;
+&lt;p&gt;opkg安装&lt;code&gt;etherwake&lt;/code&gt;，或&lt;code&gt;luci-app-wol&lt;/code&gt;软件包和&lt;code&gt;luci-i18n-wol-zh-cn&lt;/code&gt;语言包&lt;/p&gt;
 &lt;p&gt;SSH输入下面的命令来唤醒目标主机&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;wol：&lt;/strong&gt; /usr/bin/wol -i &amp;lt;目标主机所在局域网的广播地址&amp;gt; &amp;lt;目标机网卡MAC地址&amp;gt;&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -4254,8 +4254,8 @@ hostname为虚拟局域网给OpenWrt设备分配的IP地址&lt;/p&gt;
 &lt;p&gt;作用：科学上网&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h3 id=&#34;安装&#34;&gt;安装
-&lt;/h3&gt;&lt;p&gt;OpenWrt进入&lt;code&gt;系统&amp;gt;软件包&lt;/code&gt;卸载原来的dnsmasq。因为 OpenClash 依赖的是功能更完整的 dnsmasq-full，两个软件包提供相同的文件，不能同时存在，opkg 会阻止直接覆盖安装&lt;/p&gt;
-&lt;p&gt;进入软路由终端，复制下面的命令安装OpenClash需要的依赖包。我的系统是 OpenWrt 24.10，这一版本默认使用 &lt;code&gt;firewall4&lt;/code&gt;，其底层基于 &lt;code&gt;nftables&lt;/code&gt;，因此需要安装 nftables 相关依赖&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;OpenWrt进入&lt;code&gt;系统&amp;gt;软件包&lt;/code&gt;卸载原来的dnsmasq。因为OpenClash依赖的是功能更完整的dnsmasq-full，两个软件包提供相同的文件，不能同时存在，opkg会阻止直接覆盖安装&lt;/p&gt;
+&lt;p&gt;进入软路由终端，复制下面的命令安装OpenClash需要的依赖包。我的系统是OpenWrt 24.10，这一版本默认使用&lt;code&gt;firewall4&lt;/code&gt;，其底层基于&lt;code&gt;nftables&lt;/code&gt;，因此需要安装nftables相关依赖&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -4285,9 +4285,9 @@ hostname为虚拟局域网给OpenWrt设备分配的IP地址&lt;/p&gt;
 &lt;p&gt;OpenWrt进入&lt;code&gt;系统&amp;gt;软件包&amp;gt;上传软件包&lt;/code&gt;，将刚刚下载的软件包上传并安装&lt;/p&gt;
 &lt;img src=&#34;op46.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;blockquote&gt;
-&lt;p&gt;可能的报错：无法执行 opkg install 命令：Error: XHR request aborted by browser&lt;/p&gt;
+&lt;p&gt;可能的报错：无法执行opkg install命令：Error: XHR request aborted by browser&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;原因：在 OpenWrt 或 ImmortalWrt 的 LuCI 后台安装软件包时，如果安装过程较长或网络延迟较高，浏览器端可能因为 XHR 请求超时而中断请求。此时页面会提示安装失败，但实际上后台的 opkg 进程可能仍在继续运行并完成安装。等待一段时间后重启路由器，通常可以看到 OpenClash 已经安装完成&lt;/p&gt;
+&lt;p&gt;原因：在OpenWrt或ImmortalWrt的LuCI后台安装软件包时，如果安装过程较长或网络延迟较高，浏览器端可能因为XHR请求超时而中断请求。此时页面会提示安装失败，但实际上后台的opkg进程可能仍在继续运行并完成安装。等待一段时间后重启路由器，通常可以看到OpenClash已经安装完成&lt;/p&gt;
 &lt;img src=&#34;op47.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;h3 id=&#34;配置&#34;&gt;配置
 &lt;/h3&gt;&lt;p&gt;进入&lt;code&gt;系统&amp;gt;服务&amp;gt;OpenClash&lt;/code&gt;，这里提示内核未安装，选择一个可访问的下载源安装即可&lt;/p&gt;
@@ -4296,17 +4296,17 @@ hostname为虚拟局域网给OpenWrt设备分配的IP地址&lt;/p&gt;
 &lt;img src=&#34;op51.png&#34; style=&#34;width: 60%;&#34; /&gt;
 &lt;p&gt;进入&lt;code&gt;OpenClash&amp;gt;插件设置&amp;gt;模式设置&lt;/code&gt;，点击&lt;code&gt;切换页面到Fake-IP模式&lt;/code&gt;&lt;/p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;Fake-IP 是 Clash 推荐的 DNS 工作模式，能够提高分流效率并减少 DNS 污染问题&lt;/p&gt;
+&lt;p&gt;Fake-IP是Clash推荐的DNS工作模式，能够提高分流效率并减少DNS污染问题&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;img src=&#34;op49.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;p&gt;建议启用绕过中国大陆区域IP，以减少直连流量进入内核带来的性能损耗，进入&lt;code&gt;流量控制&lt;/code&gt;进行如图设置&lt;/p&gt;
-&lt;p&gt;启用后，GeoSite 数据库中分类为 &lt;code&gt;CN&lt;/code&gt; 的域名，且解析 IP 位于中国大陆 IP 段范围内的流量，将不进入内核&lt;/p&gt;
+&lt;p&gt;启用后，GeoSite数据库中分类为&lt;code&gt;CN&lt;/code&gt;的域名，且解析IP位于中国大陆IP段范围内的流量，将不进入内核&lt;/p&gt;
 &lt;img src=&#34;op52.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;p&gt;进入&lt;code&gt;GEO数据库订阅&lt;/code&gt;，勾选&lt;code&gt;自动更新 GeoIP MMDB 数据库&lt;/code&gt;、&lt;code&gt;自动更新 GeoIP Dat 数据库&lt;/code&gt;、&lt;code&gt;自动更新 GeoSite 数据库&lt;/code&gt;&lt;/p&gt;
 &lt;img src=&#34;op50.png&#34; style=&#34;width: 90%;&#34; /&gt;
-&lt;p&gt;&lt;code&gt;大陆白名单订阅&lt;/code&gt;中用于直连分流的 IP 白名单必须保持更新，按照图中设置即可&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;大陆白名单订阅&lt;/code&gt;中用于直连分流的IP白名单必须保持更新，按照图中设置即可&lt;/p&gt;
 &lt;img src=&#34;op53.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;&lt;code&gt;版本更新&lt;/code&gt;建议选择 &lt;code&gt;master&lt;/code&gt; 版本，稳定性最佳。然后点击下方的检查更新，将内核和主程序更新为最新版&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;版本更新&lt;/code&gt;建议选择&lt;code&gt;master&lt;/code&gt;版本，稳定性最佳。然后点击下方的检查更新，将内核和主程序更新为最新版&lt;/p&gt;
 &lt;img src=&#34;op54.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;p&gt;最后更新配置并启动，查看日志发现启动成功，说明配置完成，之后可以通过&lt;code&gt;运行状态&amp;gt;控制面板&lt;/code&gt;来管理OpenClash&lt;/p&gt;
 &lt;img src=&#34;op55.png&#34; style=&#34;width: 100%;&#34; /&gt;
@@ -4315,7 +4315,7 @@ hostname为虚拟局域网给OpenWrt设备分配的IP地址&lt;/p&gt;
     &gt;Home · vernesong/OpenClash Wiki&lt;/a&gt;这个教程，写的非常详细明了&lt;/p&gt;
 &lt;h2 id=&#34;其他&#34;&gt;其他
 &lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;luci-app-ttyd&lt;/code&gt;：模拟终端，可以直接在浏览器里面使用 SSH 进入路由器后台&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;luci-app-ttyd&lt;/code&gt;：模拟终端，可以直接在浏览器里面使用SSH进入路由器后台&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;luci-app-filebrowser&lt;/code&gt;：可以对文件进行管理&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;luci-app-nlbwmon&lt;/code&gt;：网络带宽统计&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;curl&lt;/code&gt;：命令行网络工具，用来和服务器进行数据交互&lt;/li&gt;
@@ -4349,7 +4349,7 @@ hostname为虚拟局域网给OpenWrt设备分配的IP地址&lt;/p&gt;
         <pubDate>Mon, 08 Dec 2025 12:03:02 +0800</pubDate>
         
         <guid>https://th4uma.github.io/post/pve_op/</guid>
-        <description>&lt;img src="https://th4uma.github.io/images/cover/op.jpg" alt="Featured image of post OpenWrt 在 ProxmoxVE 上的安装和基本配置" /&gt;&lt;h2 id=&#34;准备&#34;&gt;准备
+        <description>&lt;img src="https://th4uma.github.io/images/previews/49c9625b71e14eff37e6192b1265139a70dd93f147c64098dc31d8f8f6b0eaf4_800.webp" alt="Featured image of post OpenWrt 在 ProxmoxVE 上的安装和基本配置" /&gt;&lt;h2 id=&#34;准备&#34;&gt;准备
 &lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://th4uma.github.io/post/aio/#%e5%ba%95%e5%b1%82%e7%b3%bb%e7%bb%9f%e5%ae%89%e8%a3%85%e4%b8%8e%e9%85%8d%e7%bd%ae&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
@@ -4397,7 +4397,7 @@ hostname为虚拟局域网给OpenWrt设备分配的IP地址&lt;/p&gt;
 &lt;h2 id=&#34;网络配置&#34;&gt;网络配置
 &lt;/h2&gt;&lt;h3 id=&#34;虚拟网络拓扑&#34;&gt;虚拟网络拓扑
 &lt;/h3&gt;&lt;blockquote&gt;
-&lt;p&gt;在路由器中，WAN口连接上游网络，LAN口提供局域网服务。在 PVE 虚拟机中运行 OpenWrt 时，需要先为虚拟机分配物理网卡，让 OpenWrt 识别并设置对应的WAN或LAN口，从而形成完整网络&lt;/p&gt;
+&lt;p&gt;在路由器中，WAN口连接上游网络，LAN口提供局域网服务。在PVE虚拟机中运行OpenWrt时，需要先为虚拟机分配物理网卡，让OpenWrt识别并设置对应的WAN或LAN口，从而形成完整网络&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;进入&lt;code&gt;pve&amp;gt;系统&amp;gt;网络&amp;gt;创建&amp;gt;Linux Bridge&lt;/code&gt;，然后选择好桥接端口，依次添加所有网口后，重启PVE&lt;/p&gt;
 &lt;img src=&#34;aio31.png&#34; style=&#34;width: 100%;&#34; /&gt;
@@ -4412,17 +4412,17 @@ hostname为虚拟局域网给OpenWrt设备分配的IP地址&lt;/p&gt;
 &lt;img src=&#34;aio33.png&#34; style=&#34;width: 70%;&#34; /&gt;
 &lt;h3 id=&#34;更改默认lan-ip&#34;&gt;更改默认LAN IP
 &lt;/h3&gt;&lt;blockquote&gt;
-&lt;p&gt;OpenWrt 默认使用 &lt;strong&gt;192.168.1.1&lt;/strong&gt; 并开启 DHCP，直接接入原有网络往往会与光猫或旧主路由冲突。因为我准备让 OpenWrt 成为新的主路由，所以只需在首次启动后把 LAN 地址改成计划使用的网段。完成修改并重启后，就可以安全接入主网络，不会再出现地址或 DHCP 冲突&lt;/p&gt;
+&lt;p&gt;OpenWrt默认使用 &lt;strong&gt;192.168.1.1&lt;/strong&gt; 并开启DHCP，直接接入原有网络往往会与光猫或旧主路由冲突。因为我准备让OpenWrt成为新的主路由，所以只需在首次启动后把LAN地址改成计划使用的网段。完成修改并重启后，就可以安全接入主网络，不会再出现地址或DHCP冲突&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;输入&lt;code&gt;vi /etc/config/network&lt;/code&gt;，进入vi编辑画面后按&lt;code&gt;i&lt;/code&gt;进入编辑状态，对LAN IP进行修改，我这里改成了&lt;code&gt;192.168.10.1&lt;/code&gt;&lt;/p&gt;
 &lt;img src=&#34;aio34.png&#34; style=&#34;width: 50%;&#34; /&gt;
 &lt;p&gt;修改完毕后，按ESC键退出编辑模式，这时输入&lt;code&gt;:wq&lt;/code&gt; ，然后enter保存，最后输入&lt;code&gt;reboot&lt;/code&gt;重启&lt;/p&gt;
 &lt;p&gt;浏览器访问设置的IP进入OpenWrt管理界面，输入密码登录，&lt;a class=&#34;link&#34; href=&#34;https://th4uma.github.io/post/aio/#%e9%99%84%e7%ae%a1%e7%90%86%e7%95%8c%e9%9d%a2%e6%97%a0%e6%b3%95%e8%bf%9b%e5%85%a5%e7%9a%84%e8%a7%a3%e5%86%b3%e6%96%b9%e6%b3%95&#34; &gt;若无法访问可尝试此方法&lt;/a&gt;&lt;/p&gt;
 &lt;img src=&#34;aio37.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;h3 id=&#34;pve-管理地址迁移&#34;&gt;PVE 管理地址迁移
+&lt;h3 id=&#34;pve管理地址迁移&#34;&gt;PVE管理地址迁移
 &lt;/h3&gt;&lt;blockquote&gt;
-&lt;p&gt;PVE 的管理口和 OpenWrt 的 LAN 默认不在同一个网段，设备进入 LAN 后就访问不到 PVE。把 PVE 管理 IP 改到 LAN 网段，任何 LAN 口就都能同时管理 PVE 和 OpenWrt&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;注意：在修改 vmbr0 前，必须确认 OpenWrt LAN 已经绑定到 vmbr0，否则 PVE 会直接从网络消失&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;PVE的管理口和OpenWrt的LAN默认不在同一个网段，设备进入LAN后就访问不到PVE。把PVE管理IP改到LAN网段，任何LAN口就都能同时管理PVE和OpenWrt&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;注意：在修改vmbr0前，必须确认OpenWrt LAN已经绑定到vmbr0，否则PVE会直接从网络消失&lt;/strong&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;进入&lt;code&gt;pve&amp;gt;系统&amp;gt;网络&amp;gt;vmbr0&lt;/code&gt;，做如图修改，此时新的管理地址变成了&lt;code&gt;https://192.168.10.99:8006/&lt;/code&gt;，当你可以同时进入OpenWRT和PVE的管理界面时，说明设置成功&lt;/p&gt;
 &lt;img src=&#34;op1.png&#34; style=&#34;width: 80%;&#34; /&gt;
@@ -4477,8 +4477,8 @@ hostname为虚拟局域网给OpenWrt设备分配的IP地址&lt;/p&gt;
 &lt;img src=&#34;op3.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;p&gt;用网线将WAN口连接到光猫或者上级路由器，WAN这里显示IP地址说明配置完成，这时候就可以上网了&lt;/p&gt;
 &lt;img src=&#34;op7.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;h3 id=&#34;设置时区和-ntp&#34;&gt;设置时区和 NTP
-&lt;/h3&gt;&lt;p&gt;在&lt;code&gt;系统&amp;gt;常规设置&lt;/code&gt;里把时区改成 &lt;code&gt;Asia/Shanghai&lt;/code&gt;&lt;/p&gt;
+&lt;h3 id=&#34;设置时区和ntp&#34;&gt;设置时区和NTP
+&lt;/h3&gt;&lt;p&gt;在&lt;code&gt;系统&amp;gt;常规设置&lt;/code&gt;里把时区改成&lt;code&gt;Asia/Shanghai&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;在&lt;code&gt;系统&amp;gt;时间同步&lt;/code&gt;里删除默认的NTP服务器，换成速度更快的&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
@@ -4610,9 +4610,9 @@ hostname为虚拟局域网给OpenWrt设备分配的IP地址&lt;/p&gt;
 &lt;/h3&gt;&lt;p&gt;由于校园网不支持IPv6，如果不禁用，会无法访问支持IPv6的网站&lt;/p&gt;
 &lt;p&gt;在&lt;code&gt;网络&amp;gt;接口&lt;/code&gt;中，删除&lt;code&gt;WAN6&lt;/code&gt;这个接口&lt;/p&gt;
 &lt;img src=&#34;op41.png&#34; style=&#34;width: 90%;&#34; /&gt;
-&lt;p&gt;在&lt;code&gt;LAN&amp;gt;编辑&amp;gt;DHCP服务器&amp;gt;IPv6设置&lt;/code&gt;中，将&lt;code&gt;RA 服务&lt;/code&gt;，&lt;code&gt;DHCPv6 服务&lt;/code&gt; ，&lt;code&gt;NDP 代理&lt;/code&gt; 选择 &lt;code&gt;已禁用&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;在&lt;code&gt;LAN&amp;gt;编辑&amp;gt;DHCP服务器&amp;gt;IPv6设置&lt;/code&gt;中，将&lt;code&gt;RA 服务&lt;/code&gt;，&lt;code&gt;DHCPv6 服务&lt;/code&gt; ，&lt;code&gt;NDP 代理&lt;/code&gt;选择&lt;code&gt;已禁用&lt;/code&gt;&lt;/p&gt;
 &lt;img src=&#34;op42.png&#34; style=&#34;width: 90%;&#34; /&gt;
-&lt;p&gt;然后点击&lt;code&gt;高级设置&lt;/code&gt;，把 &lt;code&gt;IPv6 分配长度&lt;/code&gt;选择&lt;code&gt;已禁用&lt;/code&gt;，最后保存并应用&lt;/p&gt;
+&lt;p&gt;然后点击&lt;code&gt;高级设置&lt;/code&gt;，把&lt;code&gt;IPv6 分配长度&lt;/code&gt;选择&lt;code&gt;已禁用&lt;/code&gt;，最后保存并应用&lt;/p&gt;
 &lt;img src=&#34;op43.png&#34; style=&#34;width: 70%;&#34; /&gt;
 &lt;p&gt;在&lt;code&gt;网络&amp;gt;防火墙&amp;gt;通信规则&lt;/code&gt;中，把所有为&lt;code&gt;入站IPv6&lt;/code&gt;或&lt;code&gt;转发IPv6&lt;/code&gt;或&lt;code&gt;出站IPv6&lt;/code&gt;的&lt;code&gt;启用&lt;/code&gt;放弃勾选，然后保存并应用&lt;/p&gt;
 &lt;img src=&#34;op44.png&#34; style=&#34;width: 100%;&#34; /&gt;
@@ -4678,7 +4678,7 @@ hostname为虚拟局域网给OpenWrt设备分配的IP地址&lt;/p&gt;
         <pubDate>Thu, 16 Oct 2025 16:42:39 +0800</pubDate>
         
         <guid>https://th4uma.github.io/post/aio/</guid>
-        <description>&lt;img src="https://th4uma.github.io/images/cover/aio.jpg" alt="Featured image of post J4125 小主机 All in One 搭建" /&gt;&lt;h2 id=&#34;前言&#34;&gt;前言
+        <description>&lt;img src="https://th4uma.github.io/images/previews/c27b8b6a7ddd7d815abd2a7dad3c14c8f135dcf8e03c4ad0e704a73e477afbcf_800.webp" alt="Featured image of post J4125 小主机 All in One 搭建" /&gt;&lt;h2 id=&#34;前言&#34;&gt;前言
 &lt;/h2&gt;&lt;p&gt;大一期间没有办校园卡，宿舍一直靠手机热点上网，网速不稳定、流量受限，还经常断网，使用体验很差。暑假终于办了校园卡，准备认真折腾一下寝室网络，目标是稳定、多功能、可扩展&lt;/p&gt;
 &lt;h2 id=&#34;背景与目标&#34;&gt;背景与目标
 &lt;/h2&gt;&lt;h3 id=&#34;网络条件&#34;&gt;网络条件
@@ -4689,7 +4689,7 @@ hostname为虚拟局域网给OpenWrt设备分配的IP地址&lt;/p&gt;
 &lt;/ul&gt;
 &lt;h3 id=&#34;功能需求&#34;&gt;功能需求
 &lt;/h3&gt;&lt;blockquote&gt;
-&lt;p&gt;我的需求包括广告过滤、科学上网、Docker 等功能，由于设备较多，我还需要一台 NAS 来实现数据共享。所以All in one符合我的需求&lt;/p&gt;
+&lt;p&gt;我的需求包括广告过滤、科学上网、Docker等功能，由于设备较多，我还需要一台NAS来实现数据共享。所以All in one符合我的需求&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;&lt;strong&gt;All in one（AIO）&lt;/strong&gt; 是一种将多台设备功能整合到同一硬件上、各系统相互独立又可同时运行的方案&lt;/p&gt;
 &lt;p&gt;一般情况使用x86架构的设备作为硬件平台，虚拟机系统来做底层，将软路由、NAS、HTPC等系统安装到同一台物理机中，并且同时运行。对于我这种新手来说，All in one的好处就是能用较低成本体验不同系统的功能，并逐步找到最适合自己的方案&lt;/p&gt;
@@ -4704,32 +4704,32 @@ hostname为虚拟局域网给OpenWrt设备分配的IP地址&lt;/p&gt;
 &lt;li&gt;120 G 固态、8 G 内存&lt;/li&gt;
 &lt;li&gt;红米 AC2100 作为 AP&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;总花费 450 元&lt;/p&gt;
+&lt;p&gt;总花费450元&lt;/p&gt;
 &lt;img src=&#34;aio1.jpg&#34; style=&#34;width: 70%;&#34; /&gt;
 &lt;img src=&#34;aio2.jpg&#34; style=&#34;width: 70%;&#34; /&gt;
 &lt;h3 id=&#34;底层虚拟机系统选择&#34;&gt;底层虚拟机系统选择
 &lt;/h3&gt;&lt;blockquote&gt;
-&lt;p&gt;虚拟机分为两种类型：Type 1 和 Type 2。Type 1 虚拟机管理程序（如 Proxmox VE、ESXi）直接运行在硬件之上，没有宿主系统，性能更高、更稳定，常用于服务器或实验环境；Type 2 （如 VirtualBox、VMware Workstation）则依赖已有操作系统运行，启动方便但性能略低，更适合个人电脑或临时测试。常用的all in one虚拟机系统有PVE、ESXi、Windows Server + Hyper-v&lt;/p&gt;
+&lt;p&gt;虚拟机分为两种类型：Type 1和Type 2。Type 1虚拟机管理程序（如Proxmox VE、ESXi）直接运行在硬件之上，没有宿主系统，性能更高、更稳定，常用于服务器或实验环境；Type 2 （如VirtualBox、VMware Workstation）则依赖已有操作系统运行，启动方便但性能略低，更适合个人电脑或临时测试。常用的all in one虚拟机系统有PVE、ESXi、Windows Server + Hyper-v&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;&lt;strong&gt;ESXi&lt;/strong&gt; 属于企业级虚拟化系统，稳定且上手难度低。系统是官方定制的 Linux，只运行 VMware 自家的虚拟化层，不允许太多修改，虚拟机性能损耗较低，适合需要长期稳定运行的环境&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;PVE（Proxmox VE）&lt;/strong&gt; 基于 Debian 的开源虚拟化平台，底层是 KVM。功能和玩法多，硬件兼容性强，快照与LXC 容器等功能对初学者很友好。适合喜欢折腾的人，灵活但风险也高，上手难度较大。因为是完整的 Linux 系统再加虚拟化层，性能上略低于 ESXi&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Hyper-V&lt;/strong&gt; 集成在 Windows Server 里。和 Windows 环境结合紧密，部署方便，适合内部测试和办公虚拟机。对 Linux 支持一般，系统体积大，不适合轻量化环境。稳定性介于两者之间，可玩性有限&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;ESXi&lt;/strong&gt; 属于企业级虚拟化系统，稳定且上手难度低。系统是官方定制的Linux，只运行VMware自家的虚拟化层，不允许太多修改，虚拟机性能损耗较低，适合需要长期稳定运行的环境&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;PVE（Proxmox VE）&lt;/strong&gt; 基于Debian的开源虚拟化平台，底层是KVM。功能和玩法多，硬件兼容性强，快照与LXC容器等功能对初学者很友好。适合喜欢折腾的人，灵活但风险也高，上手难度较大。因为是完整的Linux系统再加虚拟化层，性能上略低于ESXi&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Hyper-V&lt;/strong&gt; 集成在Windows Server里。和Windows环境结合紧密，部署方便，适合内部测试和办公虚拟机。对Linux支持一般，系统体积大，不适合轻量化环境。稳定性介于两者之间，可玩性有限&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;生命在于折腾，而且企业环境的稳定性我也用不上，所以我最终选择了PVE&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h3 id=&#34;上层服务系统选择&#34;&gt;上层服务系统选择
 &lt;/h3&gt;&lt;h4 id=&#34;软路由&#34;&gt;软路由
 &lt;/h4&gt;&lt;p&gt;&lt;strong&gt;OpenWrt&lt;/strong&gt; 是完全开源的路由系统，插件丰富，可定制度高，硬件支持广泛，更新活跃，但需要一定学习成本，适合不喜欢闭源，希望全部自定义的人&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;iKuai&lt;/strong&gt; 基于 Linux 内核，定位家庭与小型企业，界面清晰，配置流程简单，适合缺乏技术基础，但需要使用较完整网络管理功能的人&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;ImmortalWrt&lt;/strong&gt; 是 OpenWrt 的一个分支，更关注国内网络环境与性能表现。社区交流热度高，文档相对较少，适合具备一定基础并希望进一步提升网络体验的人&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;iStoreOS&lt;/strong&gt; 也是 OpenWrt 的分支，强调轻量化和易用性，界面现代，应用商店方便实用，但深度玩法有限，硬件适配范围稍窄，适合希望快速部署，以家庭使用为主的人&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;iKuai&lt;/strong&gt; 基于Linux内核，定位家庭与小型企业，界面清晰，配置流程简单，适合缺乏技术基础，但需要使用较完整网络管理功能的人&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;ImmortalWrt&lt;/strong&gt; 是OpenWrt的一个分支，更关注国内网络环境与性能表现。社区交流热度高，文档相对较少，适合具备一定基础并希望进一步提升网络体验的人&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;iStoreOS&lt;/strong&gt; 也是OpenWrt的分支，强调轻量化和易用性，界面现代，应用商店方便实用，但深度玩法有限，硬件适配范围稍窄，适合希望快速部署，以家庭使用为主的人&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;我对折腾比较感兴趣，准备深入学习一下软路由，而且有一点电子洁癖，不希望被安装没有用或者不知道的插件，所以选择了原版OpenWrt&lt;/p&gt;
 &lt;p&gt;考虑到把网络搞崩的风险，之后可能会加入ikuai当主路由，OpenWrt作为旁路由&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h4 id=&#34;nas&#34;&gt;NAS
-&lt;/h4&gt;&lt;p&gt;&lt;strong&gt;飞牛 OS&lt;/strong&gt; 更偏向家庭存储，功能集中在文件共享与照片备份。系统资源占用较低，对硬件要求不高，可在小型主机或旧设备上稳定运行，适用于需要基础 NAS 能力且不爱折腾的人&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;黑群晖&lt;/strong&gt; 依托 DSM 的完整生态体系，套件数量丰富，有多种功能。非官方安装在硬件兼容性方面存在一定不确定性，需要额外进行适配与测试。整体功能完善，适合重视系统完整度并具备一定折腾能力的人&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;&lt;strong&gt;飞牛OS&lt;/strong&gt; 更偏向家庭存储，功能集中在文件共享与照片备份。系统资源占用较低，对硬件要求不高，可在小型主机或旧设备上稳定运行，适用于需要基础NAS能力且不爱折腾的人&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;黑群晖&lt;/strong&gt; 依托DSM的完整生态体系，套件数量丰富，有多种功能。非官方安装在硬件兼容性方面存在一定不确定性，需要额外进行适配与测试。整体功能完善，适合重视系统完整度并具备一定折腾能力的人&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;TrueNAS&lt;/strong&gt; 面向高可靠性的存储场景，系统结构偏向专业化，对内存与处理器性能有较高要求，可玩性与可调参数显著多于前面的系统，更适合硬件条件充足，希望深入学习NAS与数据管理的人&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;综上来看黑群晖最适合我，既可以折腾又不会太难入门，而且网上教程非常多&lt;/p&gt;
@@ -4798,7 +4798,7 @@ hostname为虚拟局域网给OpenWrt设备分配的IP地址&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;&lt;code&gt;Management interface&lt;/code&gt;为用于管理pve的端口，建议设定在之后打算用作lan的网口&lt;/p&gt;
 &lt;p&gt;&lt;code&gt;Hostname(FQDN)&lt;/code&gt;为当前小主机在局域网中的主机名，不要设置成现有的网站名字，我的是&lt;code&gt;pve.j4125&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;&lt;code&gt;IP Address(CIDR)&lt;/code&gt;为小主机的管理IP地址，安装完成后，这个地址会被设置成&lt;strong&gt;静态地址&lt;/strong&gt;，修改起来比较麻烦，建议&lt;strong&gt;提前修改&lt;/strong&gt;为想要的 IP 地址&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;IP Address(CIDR)&lt;/code&gt;为小主机的管理IP地址，安装完成后，这个地址会被设置成&lt;strong&gt;静态地址&lt;/strong&gt;，修改起来比较麻烦，建议&lt;strong&gt;提前修改&lt;/strong&gt;为想要的IP地址&lt;/p&gt;
 &lt;p&gt;&lt;code&gt;Gateway&lt;/code&gt;为网关，连接路由器的情况下会自动填写&lt;/p&gt;
 &lt;p&gt;&lt;code&gt;DNS Server&lt;/code&gt;为DNS服务器，可保持默认&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -4896,15 +4896,15 @@ hostname为虚拟局域网给OpenWrt设备分配的IP地址&lt;/p&gt;
 &lt;/h3&gt;&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://th4uma.github.io/post/pve_nas&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;Proxmox VE 安装与部署黑群晖&lt;/a&gt;&lt;/p&gt;
 &lt;h2 id=&#34;曾经的失败尝试&#34;&gt;曾经的失败尝试
-&lt;/h2&gt;&lt;h3 id=&#34;路由器-openwrt-方案&#34;&gt;路由器 OpenWRT 方案
-&lt;/h3&gt;&lt;p&gt;最开始因为不熟悉校园网结构，打算先在路由器上刷 OpenWRT 学习。计划后续将软路由独立出来，让路由器只做 AP，最终选用 H3C NX30 Pro&lt;/p&gt;
+&lt;/h2&gt;&lt;h3 id=&#34;路由器openwrt方案&#34;&gt;路由器OpenWRT方案
+&lt;/h3&gt;&lt;p&gt;最开始因为不熟悉校园网结构，打算先在路由器上刷OpenWRT学习。计划后续将软路由独立出来，让路由器只做AP，最终选用H3C NX30 Pro&lt;/p&gt;
 &lt;h4 id=&#34;准备-1&#34;&gt;准备
 &lt;/h4&gt;&lt;ul&gt;
 &lt;li&gt;
 &lt;p&gt;H3C NX30 Pro 路由器&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;有网口的 Windows 电脑&lt;/p&gt;
+&lt;p&gt;有网口的Windows电脑&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://th4uma.github.io/NX30Pro.zip&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
@@ -4912,8 +4912,8 @@ hostname为虚拟局域网给OpenWrt设备分配的IP地址&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;h4 id=&#34;开启ssh&#34;&gt;开启ssh
-&lt;/h4&gt;&lt;p&gt;确保路由器是联网的，NX30 Pro 默认开启 telnet，默认的地址是 192.168.124.1，端口是 99&lt;/p&gt;
-&lt;p&gt;打开 Termius 选择&lt;code&gt;New Host&lt;/code&gt;，Address 填写&lt;code&gt;192.168.124.1&lt;/code&gt;，取消勾选&lt;code&gt;SSH&lt;/code&gt;，勾选&lt;code&gt;Telnet&lt;/code&gt;，Port 端口填写上&lt;code&gt;99&lt;/code&gt;，用户名是&lt;code&gt;H3C&lt;/code&gt;，密码为后台登录密码&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;确保路由器是联网的，NX30 Pro默认开启telnet，默认的地址是192.168.124.1，端口是99&lt;/p&gt;
+&lt;p&gt;打开Termius选择&lt;code&gt;New Host&lt;/code&gt;，Address填写&lt;code&gt;192.168.124.1&lt;/code&gt;，取消勾选&lt;code&gt;SSH&lt;/code&gt;，勾选&lt;code&gt;Telnet&lt;/code&gt;，Port端口填写上&lt;code&gt;99&lt;/code&gt;，用户名是&lt;code&gt;H3C&lt;/code&gt;，密码为后台登录密码&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;意外情况：这款路由器2025年8月厂家安装了新版V100R009系统，封闭了telnet 99端口且无法降级，因此无法免拆刷机。由于更新时间较短，网上几乎无资料，我选择路由器的时候并没有发现这种情况，最终只能放弃该方案&lt;/p&gt;
 &lt;/blockquote&gt;

@@ -13,7 +13,7 @@
         <pubDate>Fri, 30 Oct 2026 13:48:02 +0800</pubDate>
         
         <guid>https://th4uma.github.io/post/hmwork/</guid>
-        <description>&lt;img src="https://th4uma.github.io/post/hmwork/cover.png" alt="Featured image of post 网络安全基础实验记录" /&gt;&lt;h2 id=&#34;ld_preload劫持动态链接函数&#34;&gt;&lt;code&gt;LD_PRELOAD&lt;/code&gt;劫持动态链接函数
+        <description>&lt;img src="https://th4uma.github.io/images/previews/362c651ceb31467560862d55b7b76667c6af14acd52a7def71b148ab81b00371_800.webp" alt="Featured image of post 网络安全基础实验记录" /&gt;&lt;h2 id=&#34;ld_preload劫持动态链接函数&#34;&gt;&lt;code&gt;LD_PRELOAD&lt;/code&gt;劫持动态链接函数
 &lt;/h2&gt;&lt;blockquote&gt;
 &lt;p&gt;程序使用库函数时，可以采用静态链接或动态链接两种方式。静态链接会在编译阶段将所需的库代码链接进可执行文件，动态链接是在程序运行时加载共享库。动态链接器有&lt;code&gt;LD_PRELOAD&lt;/code&gt;和&lt;code&gt;LD_LIBRARY_PATH&lt;/code&gt;两个环境变量，其中&lt;code&gt;LD_LIBRARY_PATH&lt;/code&gt;可以增加共享库的搜索目录，&lt;code&gt;LD_PRELOAD&lt;/code&gt;可以指定优先加载的共享库，让程序优先使用其中实现的同名函数&lt;/p&gt;
 &lt;blockquote&gt;
@@ -853,7 +853,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bat&#34; data-lang=&#34;bat&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;ipconfig /all
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;&lt;img src=&#34;C:%5cUsers%5c25219%5cAppData%5cRoaming%5cTypora%5ctypora-user-images%5cimage-20261126173737396.png&#34;
+&lt;/div&gt;&lt;p&gt;&lt;img src=&#34;C:%5cUsers%5c25219%5cAppData%5cRoaming%5cTypora%5ctypora-user-images%5cimage-20261126173737396.png&#34; data-original=&#34;c:\Users\25219\AppData\Roaming\Typora\typora-user-images\image-20261126173737396.png&#34;
 	
 	
 	
@@ -929,18 +929,18 @@
         <pubDate>Wed, 22 Apr 2026 21:45:02 +0800</pubDate>
         
         <guid>https://th4uma.github.io/post/linux_kernel/</guid>
-        <description>&lt;img src="https://th4uma.github.io/images/cover/lk.jpg" alt="Featured image of post Linux 内核编译及添加系统调用" /&gt;&lt;h2 id=&#34;前言&#34;&gt;前言
+        <description>&lt;img src="https://th4uma.github.io/images/previews/8d74cebb4d2c7ecd8d8c7f3e3851dae8ff628740d81102042c7c58a219bbd75e_800.webp" alt="Featured image of post Linux 内核编译及添加系统调用" /&gt;&lt;h2 id=&#34;前言&#34;&gt;前言
 &lt;/h2&gt;&lt;p&gt;这学期上了一门挺感兴趣的操作系统课，课程实践内容就是标题。但问题来了，教程里面给的是华为云和openEuler发行版的教程，这让我很不理解。毋庸置疑这项任务是非常有学习价值的，但这种冷门发行版很多操作都和主流发行版不同，与其说是学习，不如说是照本宣科完成一项死板的任务。而之后真正需要用到的时候，又要重新学习一遍其他发行版的流程，无形中增加了学习成本。不过毕竟大学的教育就是这样，不合理的教学已经司空见惯了&lt;/p&gt;
-&lt;p&gt;好在这次实验的核心其实和发行版关系不大，重点在于内核编译流程和系统调用的原理，只要保证方法正确，换环境不会影响结果。为了不让自己失去动力，从而随便糊弄过去，错失了宝贵的课堂学习机会，我就直接在 Ubuntu 上做了一遍&lt;/p&gt;
+&lt;p&gt;好在这次实验的核心其实和发行版关系不大，重点在于内核编译流程和系统调用的原理，只要保证方法正确，换环境不会影响结果。为了不让自己失去动力，从而随便糊弄过去，错失了宝贵的课堂学习机会，我就直接在Ubuntu上做了一遍&lt;/p&gt;
 &lt;h2 id=&#34;环境&#34;&gt;环境
 &lt;/h2&gt;&lt;p&gt;我使用的是Ubuntu 24.04.4 LTS 64位 的虚拟机&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;CPU：4 核&lt;/li&gt;
+&lt;li&gt;CPU：4核&lt;/li&gt;
 &lt;li&gt;内存：8GB&lt;/li&gt;
 &lt;li&gt;硬盘：50GB&lt;/li&gt;
 &lt;li&gt;网络：NAT模式&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;img src=&#34;https://th4uma.github.io/post/arp/1.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://th4uma.github.io/post/arp/1.png&#34; data-original=&#34;https://th4uma.github.io/post/arp/1.png&#34;
 	
 	
 	
@@ -977,13 +977,13 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;h2 id=&#34;内核编译&#34;&gt;内核编译
 &lt;/h2&gt;&lt;h3 id=&#34;获取源码&#34;&gt;获取源码
-&lt;/h3&gt;&lt;p&gt;从Linux内核官方归档网站下载源码。我下载的是 &lt;code&gt;5.15.148&lt;/code&gt;版本&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;从Linux内核官方归档网站下载源码。我下载的是&lt;code&gt;5.15.148&lt;/code&gt;版本&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;wget https://cdn.kernel.org/pub/linux/kernel/v5.x/linux-5.15.148.tar.xz
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;wget https://cdn.kernel.org/pub/linux/kernel/v5.x/linux-5.15.148.tar.xz
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;解压源码&lt;/p&gt;
@@ -992,7 +992,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;tar -xvf linux-5.15.148.tar.xz
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;tar -xvf linux-5.15.148.tar.xz
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;h3 id=&#34;配置内核&#34;&gt;配置内核
@@ -1066,9 +1066,9 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;可以看到&lt;code&gt;bzImage      - Compressed kernel image (arch/x86/boot/bzImage)&lt;/code&gt;，这就是编译生成的内核镜像&lt;/p&gt;
 &lt;img src=&#34;2.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;执行编译，这里 &lt;code&gt;$(nproc)&lt;/code&gt; 是自动获取的 CPU 核数，这样可以同时运行多个编译任务，加快编译速度&lt;/p&gt;
+&lt;p&gt;执行编译，这里 &lt;code&gt;$(nproc)&lt;/code&gt;是自动获取的CPU核数，这样可以同时运行多个编译任务，加快编译速度&lt;/p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;执行命令进行编译前务必确认剩余存储大于20G，否则很可能由于存储不足导致编译失败，可以执行 &lt;code&gt;df -h&lt;/code&gt; 查看 &lt;code&gt;/&lt;/code&gt; 分区&lt;/p&gt;
+&lt;p&gt;执行命令进行编译前务必确认剩余存储大于20G，否则很可能由于存储不足导致编译失败，可以执行&lt;code&gt;df -h&lt;/code&gt;查看&lt;code&gt;/&lt;/code&gt;分区&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
@@ -1272,7 +1272,7 @@
 &lt;/div&gt;&lt;p&gt;重启后进入刚刚编译好的内核，GRUB中可以看到有两个相同版本号的内核，其中一个有&lt;code&gt;.old&lt;/code&gt;后缀，这个就是修改源码前第一次编译的内核，选择没有后缀的内核进入&lt;/p&gt;
 &lt;img src=&#34;15.png&#34; style=&#34;width: 90%;&#34; /&gt;
 &lt;h2 id=&#34;进行测试&#34;&gt;进行测试
-&lt;/h2&gt;&lt;p&gt;创建一个测试程序 &lt;code&gt;syscall_t.c&lt;/code&gt;&lt;/p&gt;
+&lt;/h2&gt;&lt;p&gt;创建一个测试程序&lt;code&gt;syscall_t.c&lt;/code&gt;&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1309,7 +1309,7 @@
 &lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;gcc syscall_t.c -o syscall_t
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;gcc syscall_t.c -o syscall_t
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;./syscall_t
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
@@ -1319,22 +1319,22 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo dmesg | grep Student
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo dmesg &lt;span class=&#34;p&#34;&gt;|&lt;/span&gt; grep Student
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;blockquote&gt;
 &lt;p&gt;grep后面应该写想要搜索的日志或输出中的关键词，而不是程序名。这一步需要加sudo，是因为普通用户默认不可访问内核日志&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;看到刚才 &lt;code&gt;printk&lt;/code&gt; 的内容，就说明调用成功&lt;/p&gt;
+&lt;p&gt;看到刚才&lt;code&gt;printk&lt;/code&gt;的内容，就说明调用成功&lt;/p&gt;
 &lt;img src=&#34;14.png&#34; style=&#34;width: 90%;&#34; /&gt;
 &lt;blockquote&gt;
 &lt;p&gt;现象：进入这个内核以后，图形界面一直特别卡，操作延迟在一秒左右，查看系统监视器，发现CPU的四个核心轮流占用百分百，某一个核心运行的时候其他的几乎不工作&lt;/p&gt;
 &lt;img src=&#34;16.png&#34; style=&#34;width: 80%;&#34; /&gt;
-&lt;p&gt;可能原因：内核没有加载显卡驱动，桌面环境的所有图形计算都使用 CPU。而图形渲染是单线程，从而导致 CPU 满载。Linux 调度器会在不同 CPU 核之间迁移这个线程，也就是多个核心轮流100%占用&lt;/p&gt;
+&lt;p&gt;可能原因：内核没有加载显卡驱动，桌面环境的所有图形计算都使用CPU。而图形渲染是单线程，从而导致CPU满载。Linux调度器会在不同CPU核之间迁移这个线程，也就是多个核心轮流100%占用&lt;/p&gt;
 &lt;p&gt;这是缺少图形驱动导致的性能问题，不是内核编译错误&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;实验成功后，在源码目录执行 &lt;code&gt;make clean&lt;/code&gt; 清除编译文件&lt;/p&gt;
-&lt;h2 id=&#34;附ubuntu-和-openeuler-的差异&#34;&gt;附：Ubuntu 和 openEuler 的差异
+&lt;p&gt;实验成功后，在源码目录执行&lt;code&gt;make clean&lt;/code&gt;清除编译文件&lt;/p&gt;
+&lt;h2 id=&#34;附ubuntu和openeuler的差异&#34;&gt;附：Ubuntu和openEuler的差异
 &lt;/h2&gt;&lt;table&gt;
 	&lt;thead&gt;
 			&lt;tr&gt;
@@ -1361,8 +1361,8 @@
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;&lt;strong&gt;设备树 (DTB)&lt;/strong&gt;&lt;/td&gt;
-					&lt;td&gt;需要编译 &lt;code&gt;dtbs&lt;/code&gt;&lt;/td&gt;
-					&lt;td&gt;x86平台不需要编译 &lt;code&gt;dtbs&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;需要编译&lt;code&gt;dtbs&lt;/code&gt;&lt;/td&gt;
+					&lt;td&gt;x86平台不需要编译&lt;code&gt;dtbs&lt;/code&gt;&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;&lt;strong&gt;系统调用表位置&lt;/strong&gt;&lt;/td&gt;
@@ -1372,7 +1372,7 @@
 			&lt;tr&gt;
 					&lt;td&gt;&lt;strong&gt;调用约定&lt;/strong&gt;&lt;/td&gt;
 					&lt;td&gt;依赖ARM64特定的调用约定和寄存器&lt;/td&gt;
-					&lt;td&gt;依赖 x86_64 调用约定与 &lt;code&gt;SYSCALL_DEFINE&lt;/code&gt; 宏&lt;/td&gt;
+					&lt;td&gt;依赖x86_64调用约定与&lt;code&gt;SYSCALL_DEFINE&lt;/code&gt;宏&lt;/td&gt;
 			&lt;/tr&gt;
 	&lt;/tbody&gt;
 &lt;/table&gt;
@@ -1384,15 +1384,15 @@
         <pubDate>Wed, 15 Apr 2026 21:31:02 +0800</pubDate>
         
         <guid>https://th4uma.github.io/post/arch_after/</guid>
-        <description>&lt;img src="https://th4uma.github.io/images/cover/arch.jpg" alt="Featured image of post Arch Linux &#43; KDE Plasma 基本设置与美化" /&gt;&lt;h2 id=&#34;前言&#34;&gt;前言
+        <description>&lt;img src="https://th4uma.github.io/images/previews/427d7b517bea04b1e0f0dbde45de4c103aa1212f9156eb8bd45e3af3a0c194db_800.webp" alt="Featured image of post Arch Linux &#43; KDE Plasma 基本设置与美化" /&gt;&lt;h2 id=&#34;前言&#34;&gt;前言
 &lt;/h2&gt;&lt;p&gt;新装好的系统就像毛坯房一样，能用但不好用，所以最基本的配置和美化还是要有的&lt;/p&gt;
-&lt;p&gt;Arch Linux 采用滚动更新，也就是没有固定的大版本，持续推送更新。好处是比较灵活，但更容易滚挂，解决方法是常更新，比如每天开机后更新一次。系统使用 Pacman 作为包管理器，滚动更新的命令是&lt;/p&gt;
+&lt;p&gt;Arch Linux采用滚动更新，也就是没有固定的大版本，持续推送更新。好处是比较灵活，但更容易滚挂，解决方法是常更新，比如每天开机后更新一次。系统使用Pacman作为包管理器，滚动更新的命令是&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo pacman -Syu
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo pacman -Syu
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;&lt;code&gt;-S（--sync）&lt;/code&gt;：同步软件包数据库并安装/升级软件包&lt;/p&gt;
@@ -1403,7 +1403,7 @@
 &lt;/h3&gt;&lt;h4 id=&#34;字体&#34;&gt;字体
 &lt;/h4&gt;&lt;p&gt;下载常用的中文字体，这一步是为了避免中文显示为方框或乱码&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;Google Noto Fonts 系列：&lt;code&gt;noto-fonts&lt;/code&gt;、&lt;code&gt;noto-fonts-cjk&lt;/code&gt;、&lt;code&gt;noto-fonts-emoji&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Google Noto Fonts系列：&lt;code&gt;noto-fonts&lt;/code&gt;、&lt;code&gt;noto-fonts-cjk&lt;/code&gt;、&lt;code&gt;noto-fonts-emoji&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;思源黑体：&lt;code&gt;adobe-source-han-sans-otc-fonts&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;文泉驿：&lt;code&gt;wqy-microhei&lt;/code&gt;、&lt;code&gt;wqy-zenhei&lt;/code&gt;&lt;/li&gt;
 &lt;/ul&gt;
@@ -1412,11 +1412,11 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo pacman -S noto-fonts noto-fonts-cjk noto-fonts-emoji adobe-source-han-sans-otc-fonts wqy-microhei wqy-zenhei
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo pacman -S noto-fonts noto-fonts-cjk noto-fonts-emoji adobe-source-han-sans-otc-fonts wqy-microhei wqy-zenhei
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;h4 id=&#34;设置中文区域&#34;&gt;设置中文区域
-&lt;/h4&gt;&lt;p&gt;在当前用户目录创建 &lt;code&gt;.xprofile&lt;/code&gt;&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;在当前用户目录创建&lt;code&gt;.xprofile&lt;/code&gt;&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1444,13 +1444,13 @@
 &lt;p&gt;如果需要在桌面环境中启用中文显示，可以通过图形界面进行设置。点击开始菜单的&lt;code&gt;System settings&lt;/code&gt;，找到&lt;code&gt;Region&amp;amp;Language&lt;/code&gt;选项，进入后点击&lt;code&gt;add more&lt;/code&gt;，找到简体中文并添加，最后重启来应用设置&lt;/p&gt;
 &lt;img src=&#34;1.png&#34; style=&#34;width: 80%;&#34; /&gt;
 &lt;h4 id=&#34;输入法&#34;&gt;输入法
-&lt;/h4&gt;&lt;p&gt;安装 fcitx5 输入法及中文支持&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;安装fcitx5输入法及中文支持&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-gdscript3&#34; data-lang=&#34;gdscript3&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;sudo&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;pacman&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;S&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;fcitx5&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;im&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;fcitx5&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;chinese&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;addons&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;fcitx5&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;-&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;configtool&lt;/span&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo pacman -S fcitx5-im fcitx5-chinese-addons fcitx5-configtool
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;配置环境变量，编辑文件&lt;/p&gt;
@@ -1459,7 +1459,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo vim /etc/environment
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo vim /etc/environment
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;在文件中添加以下内容&lt;/p&gt;
@@ -1501,11 +1501,11 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo pacman -S pipewire pipewire-pulse wireplumber bluedevil
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo pacman -S pipewire pipewire-pulse wireplumber bluedevil
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;blockquote&gt;
-&lt;p&gt;bluedevil 只适用于 KDE，GNOME / i3 应该用 blueman&lt;/p&gt;
+&lt;p&gt;bluedevil只适用于KDE，GNOME / i3应该用blueman&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h3 id=&#34;快照&#34;&gt;快照
 &lt;/h3&gt;&lt;p&gt;根目录使用btrfs文件格式，最重要的功能就是快照，这样哪怕把系统搞崩了也可以随时恢复，非常方便&lt;/p&gt;
@@ -1516,10 +1516,10 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo pacman -S rsync util-linux btrfs-progs
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo pacman -S rsync util-linux btrfs-progs
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;通过 AUR 助手安装 Timeshift&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;通过AUR助手安装Timeshift&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1547,19 +1547,19 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;timeshift-launcher
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;选择快照类型，由于之前的系统根分区设置了btrfs格式，所以这里选择btrfs，而Rsync适用于 ext4、XFS 等其他文件系统。快照位置默认就是系统分区，无需修改&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;选择快照类型，由于之前的系统根分区设置了btrfs格式，所以这里选择btrfs，而Rsync适用于ext4、XFS等其他文件系统。快照位置默认就是系统分区，无需修改&lt;/p&gt;
 &lt;img src=&#34;10.png&#34; style=&#34;width: 48%;&#34; /&gt;
 &lt;img src=&#34;5.png&#34; style=&#34;width: 48%;&#34; /&gt;
 &lt;p&gt;之后是设置快照数量。快照过多会占用大量磁盘空间，建议按照下面的数量设置：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;
-&lt;p&gt;每日快照：3-5 个&lt;/p&gt;
+&lt;p&gt;每日快照：3-5个&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;每周快照：2-4 个&lt;/p&gt;
+&lt;p&gt;每周快照：2-4个&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;每月快照：1-2 个&lt;/p&gt;
+&lt;p&gt;每月快照：1-2个&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;blockquote&gt;
@@ -1641,15 +1641,15 @@
 &lt;p&gt;更换其他主题，我观察到每个主题在登录界面出现之前，都会经过这个黑屏界面，判断应该是显卡驱动或者依赖缺失导致的卡死&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h3 id=&#34;zsh&#34;&gt;Zsh
-&lt;/h3&gt;&lt;p&gt;zsh 基本兼容 bash，但功能更丰富，比如：&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;zsh基本兼容bash，但功能更丰富，比如：&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;tab 补全更强&lt;/li&gt;
+&lt;li&gt;tab补全更强&lt;/li&gt;
 &lt;li&gt;目录跳转更智能&lt;/li&gt;
 &lt;li&gt;支持大小写自动修正&lt;/li&gt;
 &lt;li&gt;主题系统丰富&lt;/li&gt;
 &lt;li&gt;插件生态完整&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h4 id=&#34;安装-zsh&#34;&gt;安装 Zsh
+&lt;h4 id=&#34;安装zsh&#34;&gt;安装Zsh
 &lt;/h4&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1658,7 +1658,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo pacman -S zsh
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;将zsh设置为默认 shell&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;将zsh设置为默认shell&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1667,9 +1667,9 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;chsh -s /bin/zsh
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;首次启动 zsh 时会生成配置文件，在这个界面输入 &lt;code&gt;0&lt;/code&gt; 就会在当前用户主目录下创建一个空 &lt;code&gt;.zshrc&lt;/code&gt; 文件，这是zsh 的配置文件&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;首次启动zsh时会生成配置文件，在这个界面输入&lt;code&gt;0&lt;/code&gt;就会在当前用户主目录下创建一个空&lt;code&gt;.zshrc&lt;/code&gt;文件，这是zsh的配置文件&lt;/p&gt;
 &lt;img src=&#34;16.png&#34; style=&#34;width: 80%;&#34; /&gt;
-&lt;p&gt;安装 oh-my-zsh&lt;/p&gt;
+&lt;p&gt;安装oh-my-zsh&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1700,7 +1700,7 @@
 &lt;li&gt;zsh-completions：增强补全能力&lt;/li&gt;
 &lt;li&gt;zsh-syntax-highlighting：命令语法高亮，正确绿色，错误红色&lt;/li&gt;
 &lt;li&gt;z：内置文件夹快捷跳转插件&lt;/li&gt;
-&lt;li&gt;extract：内置插件，使用 &lt;code&gt;x&lt;/code&gt; 命令即可解压任意压缩文件&lt;/li&gt;
+&lt;li&gt;extract：内置插件，使用&lt;code&gt;x&lt;/code&gt;命令即可解压任意压缩文件&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;安装powerlevel10k主题&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -1741,7 +1741,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;plugins=(git z zsh-autosuggestions zsh-syntax-highlighting extract)
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;zsh-completions 需要初始化补全系统，在文件中添加&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;zsh-completions需要初始化补全系统，在文件中添加&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1767,24 +1767,24 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;327 files changed, 25891 insertions(+), 25895 deletions(-)
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;为了解决这个问题，建议将 Git 配置为在提交时将 CRLF 转换为 LF，但在检出时不执行自动转换。这样既避免了换行符导致的程序报错，又可以不每次切换系统都显示文件全部更新&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;为了解决这个问题，建议将Git配置为在提交时将CRLF转换为LF，但在检出时不执行自动转换。这样既避免了换行符导致的程序报错，又可以不每次切换系统都显示文件全部更新&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;git config --global core.autocrlf input
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;git config --global core.autocrlf input
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;ul&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;code&gt;core.autocrlf true&lt;/code&gt; 会在提交时把 &lt;code&gt;CRLF&lt;/code&gt; 转为 &lt;code&gt;LF&lt;/code&gt;，在检出时再转换回 &lt;code&gt;CRLF&lt;/code&gt;，适合跨平台使用&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;core.autocrlf true&lt;/code&gt;会在提交时把&lt;code&gt;CRLF&lt;/code&gt;转为&lt;code&gt;LF&lt;/code&gt;，在检出时再转换回&lt;code&gt;CRLF&lt;/code&gt;，适合跨平台使用&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;code&gt;core.autocrlf false&lt;/code&gt; 会保持文件原有的换行符，不做转换，适合操作系统一致的场景&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;core.autocrlf false&lt;/code&gt;会保持文件原有的换行符，不做转换，适合操作系统一致的场景&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;code&gt;core.autocrlf input&lt;/code&gt; 只会在提交时转换 &lt;code&gt;CRLF&lt;/code&gt; 为 &lt;code&gt;LF&lt;/code&gt;，检出时不做任何转换，适合只使用 &lt;code&gt;LF&lt;/code&gt; 换行符的环境&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;core.autocrlf input&lt;/code&gt;只会在提交时转换&lt;code&gt;CRLF&lt;/code&gt;为&lt;code&gt;LF&lt;/code&gt;，检出时不做任何转换，适合只使用&lt;code&gt;LF&lt;/code&gt;换行符的环境&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;验证一下，如果输出&lt;code&gt;input&lt;/code&gt;说明设置成功&lt;/p&gt;
@@ -1793,7 +1793,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;git config --get core.autocrlf
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;git config --get core.autocrlf
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;h3 id=&#34;科学上网&#34;&gt;科学上网
@@ -1806,11 +1806,11 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;curl -x http://127.0.0.1:7890 https://www.google.com
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;curl -x http://127.0.0.1:7890 https://www.google.com
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;28.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;查看端口信息，可以看到 7890 端口处于监听状态，说明代理是启动的&lt;/p&gt;
+&lt;p&gt;查看端口信息，可以看到7890端口处于监听状态，说明代理是启动的&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1826,11 +1826,11 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;curl -v -x http://127.0.0.1:7890 https://www.google.com
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;curl -v -x http://127.0.0.1:7890 https://www.google.com
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;26.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;在 FlClash 中将 global 模式下的 &lt;code&gt;DIRECT&lt;/code&gt; 改为代理节点再测试，这次连接正常，但浏览器依旧无法访问&lt;/p&gt;
+&lt;p&gt;在FlClash中将global模式下的&lt;code&gt;DIRECT&lt;/code&gt;改为代理节点再测试，这次连接正常，但浏览器依旧无法访问&lt;/p&gt;
 &lt;img src=&#34;30.png&#34; style=&#34;width: 25%;&#34; /&gt;
 &lt;img src=&#34;29.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;p&gt;使用浏览器强制代理，还是没有效果&lt;/p&gt;
@@ -1846,7 +1846,7 @@
 &lt;p&gt;curl返回正常说明代理没有问题，浏览器强制指定代理之后还是打不开，说明并不是系统代理没有对浏览器生效，而是浏览器本身的问题&lt;/p&gt;
 &lt;p&gt;浏览器和curl的区别在于：curl通过指定的代理连接，而Chrome默认开启的QUIC是UDP连接，不一定走HTTP代理，而是直连服务器，从而绕过代理&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;尝试启动浏览器时禁用 QUIC，访问成功，因此是QUIC导致的问题&lt;/p&gt;
+&lt;p&gt;尝试启动浏览器时禁用QUIC，访问成功，因此是QUIC导致的问题&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1864,19 +1864,19 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;chrome://flags
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;然后搜索quic，在结果中将&lt;code&gt;Experimental QUIC protocol&lt;/code&gt; 设置为 &lt;code&gt;Disabled&lt;/code&gt;，重启浏览器生效&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;然后搜索quic，在结果中将&lt;code&gt;Experimental QUIC protocol&lt;/code&gt;设置为&lt;code&gt;Disabled&lt;/code&gt;，重启浏览器生效&lt;/p&gt;
 &lt;img src=&#34;31.png&#34; style=&#34;width: 90%;&#34; /&gt;
 &lt;h3 id=&#34;续航优化&#34;&gt;续航优化
 &lt;/h3&gt;&lt;p&gt;由于这台笔记本的用途基本是带出去上课，电池管理便极为重要，而arch默认的电源优化可以说几乎为0，仅仅4小时左右就没电了，因此我对电源进行了优化&lt;/p&gt;
 &lt;p&gt;首先是在系统自带的电源管理中进行简单的设置。这里容易被忽略的一点是桌面的小组件，可以减少小组件数量或者每个小组件的刷新时间来省电&lt;/p&gt;
-&lt;p&gt;更深入的电源管理我使用的是TLP，首先安装 &lt;code&gt;tlp&lt;/code&gt;、&lt;code&gt;tlp-pd&lt;/code&gt;、&lt;code&gt;tlp-rdw&lt;/code&gt;。&lt;code&gt;tlp&lt;/code&gt; 是核心省电服务，&lt;code&gt;tlp-pd&lt;/code&gt; 用来让桌面环境的电源模式切换器通过 TLP 后端工作，&lt;code&gt;tlp-rdw&lt;/code&gt; 是无线设备切换相关组件&lt;/p&gt;
+&lt;p&gt;更深入的电源管理我使用的是TLP，首先安装&lt;code&gt;tlp&lt;/code&gt;、&lt;code&gt;tlp-pd&lt;/code&gt;、&lt;code&gt;tlp-rdw&lt;/code&gt;。&lt;code&gt;tlp&lt;/code&gt;是核心省电服务，&lt;code&gt;tlp-pd&lt;/code&gt;用来让桌面环境的电源模式切换器通过TLP后端工作，&lt;code&gt;tlp-rdw&lt;/code&gt;是无线设备切换相关组件&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo pacman -Syu
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo pacman -Syu
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo pacman -S tlp tlp-pd tlp-rdw
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
@@ -1889,9 +1889,9 @@
 &lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo systemctl enable --now tlp.service
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo systemctl enable --now tlp-pd.service
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo systemctl enable NetworkManager-dispatcher.service
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo systemctl &lt;span class=&#34;nb&#34;&gt;enable&lt;/span&gt; --now tlp.service
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo systemctl &lt;span class=&#34;nb&#34;&gt;enable&lt;/span&gt; --now tlp-pd.service
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo systemctl &lt;span class=&#34;nb&#34;&gt;enable&lt;/span&gt; NetworkManager-dispatcher.service
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo systemctl mask systemd-rfkill.service systemd-rfkill.socket
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
@@ -1906,25 +1906,25 @@
 	&lt;tbody&gt;
 			&lt;tr&gt;
 					&lt;td&gt;&lt;code&gt;tlp.service&lt;/code&gt;&lt;/td&gt;
-					&lt;td&gt;TLP 主服务，负责启动后应用电源策略&lt;/td&gt;
+					&lt;td&gt;TLP主服务，负责启动后应用电源策略&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;&lt;code&gt;tlp-pd.service&lt;/code&gt;&lt;/td&gt;
-					&lt;td&gt;TLP Profiles Daemon，让桌面环境显示并切换 TLP 的性能、省电模式&lt;/td&gt;
+					&lt;td&gt;TLP Profiles Daemon，让桌面环境显示并切换TLP的性能、省电模式&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;&lt;code&gt;NetworkManager-dispatcher.service&lt;/code&gt;&lt;/td&gt;
-					&lt;td&gt;给 &lt;code&gt;tlp-rdw&lt;/code&gt; 用，处理 Wi-Fi、蓝牙、WWAN 这类无线设备事件&lt;/td&gt;
+					&lt;td&gt;给&lt;code&gt;tlp-rdw&lt;/code&gt;用，处理Wi-Fi、蓝牙、WWAN这类无线设备事件&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;&lt;code&gt;mask systemd-rfkill&lt;/code&gt;&lt;/td&gt;
-					&lt;td&gt;避免 systemd 自己保存和恢复无线开关状态，和 TLP 的无线设备切换逻辑打架&lt;/td&gt;
+					&lt;td&gt;避免systemd自己保存和恢复无线开关状态，和TLP的无线设备切换逻辑打架&lt;/td&gt;
 			&lt;/tr&gt;
 	&lt;/tbody&gt;
 &lt;/table&gt;
 &lt;h2 id=&#34;kde美化&#34;&gt;KDE美化
 &lt;/h2&gt;&lt;h3 id=&#34;分辨率&#34;&gt;分辨率
-&lt;/h3&gt;&lt;p&gt;先生成 modeline&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;先生成modeline&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1933,9 +1933,9 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;cvt 2560 1440 144
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;可以看到类似的输出，记住最后面的 Modeline&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;可以看到类似的输出，记住最后面的Modeline&lt;/p&gt;
 &lt;img src=&#34;19.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;将它加入 xrandr，注意此处新模式的名字不能与现有模式的一样&lt;/p&gt;
+&lt;p&gt;将它加入xrandr，注意此处新模式的名字不能与现有模式的一样&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1944,7 +1944,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;xrandr --newmode &amp;#34;2560_1440_144_first&amp;#34; 808.75 2560 2792 3072 3584 1440 1443 1448 1568 -hsync +vsync
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;然后查当前屏幕输出口名称，常见是 &lt;code&gt;eDP-1&lt;/code&gt;（笔记本）或 &lt;code&gt;DP-1 / HDMI-1&lt;/code&gt;&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;然后查当前屏幕输出口名称，常见是&lt;code&gt;eDP-1&lt;/code&gt;（笔记本）或&lt;code&gt;DP-1 / HDMI-1&lt;/code&gt;&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1972,7 +1972,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;xrandr --output DP-1 --mode 2560_1440_144_first
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;一般情况下这一步成功后设置便完成了，但我这里出现了报错，查看 xrandr &amp;ndash;verbose 的输出后发现模式确实被成功注册，但无法实际应用这个分辨率&lt;img src=&#34;21.png&#34; style=&#34;width: 100%;&#34; /&gt;&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;一般情况下这一步成功后设置便完成了，但我这里出现了报错，查看xrandr &amp;ndash;verbose的输出后发现模式确实被成功注册，但无法实际应用这个分辨率&lt;img src=&#34;21.png&#34; style=&#34;width: 100%;&#34; /&gt;&lt;/p&gt;
 &lt;img src=&#34;23.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;p&gt;尝试降低分辨率到120hz，依旧报错&lt;/p&gt;
 &lt;img src=&#34;22.png&#34; style=&#34;width: 100%;&#34; /&gt;
@@ -1985,16 +1985,16 @@
 &lt;/h3&gt;&lt;blockquote&gt;
 &lt;p&gt;突然发现我的界面非常暗，大概是windows的百分之八十亮度，但控制面板的亮度已经设置成百分百了，估计是亮度映射有问题&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;我选择使用 brightnessctl 工具来调整亮度&lt;/p&gt;
+&lt;p&gt;我选择使用brightnessctl工具来调整亮度&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo pacman -S brightnessctl
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo pacman -S brightnessctl
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;增加亮度 10%&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;增加亮度10%&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2023,7 +2023,7 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;本以为还需要修改映射才能设置成功，但重启以后发现亮度正常，控制面板调整亮度也不会出现突然变暗的情况，说明映射自动设置成功了，完美结束&lt;/p&gt;
 &lt;h3 id=&#34;主题&#34;&gt;主题
-&lt;/h3&gt;&lt;p&gt;在系统设置的&lt;code&gt;颜色和主题&lt;/code&gt;中点击 &lt;code&gt;获取新部件&lt;/code&gt;然后选择自己喜欢的安装并应用即可，我的配置是：&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;在系统设置的&lt;code&gt;颜色和主题&lt;/code&gt;中点击&lt;code&gt;获取新部件&lt;/code&gt;然后选择自己喜欢的安装并应用即可，我的配置是：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;
 &lt;p&gt;欢迎屏幕：Simple tux&lt;/p&gt;
@@ -2049,7 +2049,7 @@
 &lt;h3 id=&#34;桌面布局&#34;&gt;桌面布局
 &lt;/h3&gt;&lt;p&gt;更改桌面布局，本质上就是调整面板和小组件的位置以及样式&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;KDE 桌面中无论是菜单栏还是顶栏，本质上都是面板&lt;/li&gt;
+&lt;li&gt;KDE桌面中无论是菜单栏还是顶栏，本质上都是面板&lt;/li&gt;
 &lt;li&gt;面板上的元素，如时钟，托盘图标都是小组件&lt;/li&gt;
 &lt;li&gt;小组件可以放置在面板里，也可以直接放在桌面上&lt;/li&gt;
 &lt;/ul&gt;
@@ -2060,7 +2060,7 @@
 &lt;img src=&#34;13.png&#34; style=&#34;width: 60%;&#34; /&gt;
 &lt;h3 id=&#34;其他设置&#34;&gt;其他设置
 &lt;/h3&gt;&lt;p&gt;&lt;strong&gt;以空会话启动：&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;默认情况下，KDE 桌面环境中关机之后再开机会恢复先前保存的会话，可以打开 &lt;code&gt;系统设置&amp;gt;开机与关机&amp;gt;桌面会话&lt;/code&gt;，将 &lt;code&gt;登入时&lt;/code&gt; 的选项改为 &lt;code&gt;以空会话启动&lt;/code&gt;，然后应用&lt;/p&gt;
+&lt;p&gt;默认情况下，KDE桌面环境中关机之后再开机会恢复先前保存的会话，可以打开&lt;code&gt;系统设置&amp;gt;开机与关机&amp;gt;桌面会话&lt;/code&gt;，将&lt;code&gt;登入时&lt;/code&gt;的选项改为&lt;code&gt;以空会话启动&lt;/code&gt;，然后应用&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;窗口管理：&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;进入&lt;code&gt;设置&amp;gt;窗口管理&amp;gt;桌面特效&lt;/code&gt;，可以设置透明度，动画等&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;电源管理：&lt;/strong&gt;&lt;/p&gt;
@@ -2100,7 +2100,7 @@
         <pubDate>Thu, 19 Mar 2026 15:03:02 +0800</pubDate>
         
         <guid>https://th4uma.github.io/post/archlinux/</guid>
-        <description>&lt;img src="https://th4uma.github.io/images/cover/linux.jpg" alt="Featured image of post Arch Linux &#43; Windows双系统安装与配置" /&gt;&lt;h2 id=&#34;前言&#34;&gt;前言
+        <description>&lt;img src="https://th4uma.github.io/images/previews/14c6679fb1e229f95eeb5140d5d594b24e22d4ed8e0cbc805cb7d1d4ec6c943a_800.webp" alt="Featured image of post Arch Linux &#43; Windows双系统安装与配置" /&gt;&lt;h2 id=&#34;前言&#34;&gt;前言
 &lt;/h2&gt;&lt;p&gt;一直很想学Linux，但由于平时很忙，再加上我很讨厌背概念这种枯燥的学习，就一直没有开始。前段时间灵机一动，可以通过安装配置Arch Linux的过程来顺便学习，配置完成后还能作为主力系统使用&lt;/p&gt;
 &lt;p&gt;我准备在我的笔记本上安装，目前有一块500g的固态装了Windows，一块1T的固态作为资料盘，这次准备在不影响Windows的情况下，在1T固态中安装ArchLinux并和Windows共用资料分区&lt;/p&gt;
 &lt;h2 id=&#34;准备&#34;&gt;准备
@@ -2110,7 +2110,7 @@
 &lt;/blockquote&gt;
 &lt;p&gt;按下&lt;code&gt;Win+R&lt;/code&gt;，输入&lt;code&gt;msinfo32&lt;/code&gt;后回车打开系统信息，查看&lt;code&gt;BIOS模式&lt;/code&gt;是&lt;code&gt;UEFI&lt;/code&gt;还是&lt;code&gt;Legacy&lt;/code&gt;，后面的操作都基于&lt;code&gt;UEFI&lt;/code&gt;进行&lt;/p&gt;
 &lt;img src=&#34;1.png&#34; style=&#34;width: 50%;&#34; /&gt;
-&lt;h3 id=&#34;设置-windows-时区偏移&#34;&gt;设置 Windows 时区偏移
+&lt;h3 id=&#34;设置windows时区偏移&#34;&gt;设置Windows时区偏移
 &lt;/h3&gt;&lt;blockquote&gt;
 &lt;p&gt;Windows默认将硬件时钟当作本地时间，而Linux默认将硬件时钟当作UTC时间，这会导致双系统时间错乱。解决办法是在Windows里将硬件时间设置为UTC&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -2123,7 +2123,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;reg add &lt;span class=&#34;s2&#34;&gt;&amp;#34;HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\TimeZoneInformation&amp;#34;&lt;/span&gt; /v RealTimeIsUniversal /d &lt;span class=&#34;m&#34;&gt;1&lt;/span&gt; /t REG_DWORD /f
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;改完后可以确认一下，按 &lt;code&gt;Win + R&lt;/code&gt;  输入 &lt;code&gt;regedit&lt;/code&gt; 回车，进入下面的路径&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;改完后可以确认一下，按&lt;code&gt;Win + R&lt;/code&gt;输入&lt;code&gt;regedit&lt;/code&gt;回车，进入下面的路径&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2144,7 +2144,7 @@
 &lt;/div&gt;&lt;img src=&#34;5.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;h3 id=&#34;禁用快速启动和安全启动&#34;&gt;禁用快速启动和安全启动
 &lt;/h3&gt;&lt;blockquote&gt;
-&lt;p&gt;Windows的快速启动本质是将关机改为休眠。如果双系统中的其一进入休眠状态，这时启动另一个系统，那么休眠系统中挂载的磁盘不能被挂载在另一个系统上，这样会导致文件系统错误。而如果 Windows 和 Linux 使用同一个 EFI 系统分区，可能导致NTFS分区处于未完全关闭状态，从而在Linux中挂载时报错甚至损坏数据，因此需要禁用快速启动&lt;/p&gt;
+&lt;p&gt;Windows的快速启动本质是将关机改为休眠。如果双系统中的其一进入休眠状态，这时启动另一个系统，那么休眠系统中挂载的磁盘不能被挂载在另一个系统上，这样会导致文件系统错误。而如果Windows和Linux使用同一个EFI系统分区，可能导致NTFS分区处于未完全关闭状态，从而在Linux中挂载时报错甚至损坏数据，因此需要禁用快速启动&lt;/p&gt;
 &lt;p&gt;默认安装的Arch Linux没有配置安全启动，因此需要同时关闭Windows的这个模式。如果需要用到，那么可以在安装后进行额外配置&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;进入&lt;code&gt;控制面板&amp;gt;系统和安全&amp;gt;电源选项&amp;gt;选择电源按钮的功能&lt;/code&gt;，点击&lt;code&gt;更改当前不可用的设置&lt;/code&gt;，然后取消勾选&lt;code&gt;启用快速启动&lt;/code&gt;，并将休眠关闭&lt;/p&gt;
@@ -2178,7 +2178,7 @@
 &lt;img src=&#34;https://th4uma.github.io/post/aio/aio4.png&#34; style=&#34;width:60%;&#34;&gt;
 &lt;h3 id=&#34;准备空闲的磁盘空间&#34;&gt;准备空闲的磁盘空间
 &lt;/h3&gt;&lt;blockquote&gt;
-&lt;p&gt;由于我的1T固态中只有一个分区，因此我选择从空闲空间中压缩一部分空间来安装 Arch Linux。如果有多个分区可以考虑转移资料并删除其中一个分区&lt;/p&gt;
+&lt;p&gt;由于我的1T固态中只有一个分区，因此我选择从空闲空间中压缩一部分空间来安装Arch Linux。如果有多个分区可以考虑转移资料并删除其中一个分区&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;我使用的是微PE系统中的DiskGenius。首先选中需要压缩的分区，然后右键菜单栏点击调整分区大小&lt;/p&gt;
 &lt;img src=&#34;7.jpg&#34; style=&#34;width: 80%;&#34; /&gt;
@@ -2205,8 +2205,8 @@
 &lt;p&gt;安装ArchLinux需要全程联网，有三种常用的方式&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;直接插网线连接网络&lt;/li&gt;
-&lt;li&gt;如果电脑有无线网卡，可以通过 archiso 中的 iwd 连接 WiFi&lt;/li&gt;
-&lt;li&gt;Android 手机给电脑 USB 共享网络&lt;/li&gt;
+&lt;li&gt;如果电脑有无线网卡，可以通过archiso中的iwd连接WiFi&lt;/li&gt;
+&lt;li&gt;Android手机给电脑USB共享网络&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;我这里使用的是iwctl连接WiFi，先进入iwctl&lt;/p&gt;
@@ -2241,7 +2241,7 @@
 &lt;/div&gt;&lt;blockquote&gt;
 &lt;p&gt;这里遇到了报错，原因是网卡被rfkill禁用，是关闭状态&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;如果报错 &lt;code&gt;No station on device: &#39;wlan0&#39;&lt;/code&gt; ，可以检查 &lt;code&gt;device&lt;/code&gt; 的 &lt;code&gt;Powered&lt;/code&gt; 状态，如果是 &lt;code&gt;off&lt;/code&gt;，需要&lt;code&gt;Ctrl+c&lt;/code&gt; 退出 iwctl，再通过下面的命令将&lt;code&gt;wlan0&lt;/code&gt;的电源打开&lt;/p&gt;
+&lt;p&gt;如果报错&lt;code&gt;No station on device: &#39;wlan0&#39;&lt;/code&gt; ，可以检查&lt;code&gt;device&lt;/code&gt;的&lt;code&gt;Powered&lt;/code&gt;状态，如果是&lt;code&gt;off&lt;/code&gt;，需要&lt;code&gt;Ctrl+c&lt;/code&gt;退出iwctl，再通过下面的命令将&lt;code&gt;wlan0&lt;/code&gt;的电源打开&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2260,7 +2260,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;12.jpg&#34; style=&#34;width: 90%;&#34; /&gt;
-&lt;p&gt;再重新进入 &lt;code&gt;iwctl&lt;/code&gt;，连接 WiFi。&lt;code&gt;device&lt;/code&gt;替换成电脑网卡的设备名，&lt;code&gt;SSID&lt;/code&gt;替换成想连接的 WiFi 名，如果 WiFi 有密码，这里会提示输入密码&lt;/p&gt;
+&lt;p&gt;再重新进入&lt;code&gt;iwctl&lt;/code&gt;，连接WiFi。&lt;code&gt;device&lt;/code&gt;替换成电脑网卡的设备名，&lt;code&gt;SSID&lt;/code&gt;替换成想连接的WiFi名，如果WiFi有密码，这里会提示输入密码&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2272,7 +2272,7 @@
 &lt;/div&gt;&lt;blockquote&gt;
 &lt;p&gt;注意：shell不能识别中文，因此WiFi的名称和密码只能由字母数字和常见符号组成，名称中包含空格需要用双引号包裹。如果不符合命名规范，修改SSID后等待信息刷新，重新连接即可&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;连接后输入 &lt;code&gt;exit&lt;/code&gt; 退出iwctl，测试是否成功联网，ping一下任意可直连的网址&lt;/p&gt;
+&lt;p&gt;连接后输入&lt;code&gt;exit&lt;/code&gt;退出iwctl，测试是否成功联网，ping一下任意可直连的网址&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2303,7 +2303,7 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;14.jpg&#34; style=&#34;width: 70%;&#34; /&gt;
 &lt;blockquote&gt;
-&lt;p&gt;&lt;code&gt;timedatectl&lt;/code&gt; 的 NTP 同步依赖于网络。如果 &lt;code&gt;ping&lt;/code&gt; 不通，这个服务即使显示 &lt;code&gt;active&lt;/code&gt;，时间也可能无法同步成功。建议检查一下&lt;code&gt;System clock synchronized: yes&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;timedatectl&lt;/code&gt;的NTP同步依赖于网络。如果&lt;code&gt;ping&lt;/code&gt;不通，这个服务即使显示&lt;code&gt;active&lt;/code&gt;，时间也可能无法同步成功。建议检查一下&lt;code&gt;System clock synchronized: yes&lt;/code&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h2 id=&#34;磁盘分区与挂载&#34;&gt;磁盘分区与挂载
 &lt;/h2&gt;&lt;p&gt;这部分是整个安装过程中最麻烦最复杂的部分，一定要细心配置&lt;/p&gt;
@@ -2313,15 +2313,15 @@
 &lt;p&gt;或者输入&lt;code&gt;lsblk&lt;/code&gt;，查看当前电脑磁盘的简要状态&lt;/p&gt;
 &lt;img src=&#34;16.jpg&#34; style=&#34;width: 70%;&#34; /&gt;
 &lt;blockquote&gt;
-&lt;p&gt;&lt;code&gt;/dev/sdX&lt;/code&gt;：代表通过 SATA / USB 接口连接的存储设备，可能是机械硬盘或 SATA 固态&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;/dev/sdX&lt;/code&gt;：代表通过SATA / USB接口连接的存储设备，可能是机械硬盘或SATA固态&lt;/p&gt;
 &lt;p&gt;&lt;code&gt;/dev/nvme0n1&lt;/code&gt; ：代表NVMe SSD&lt;/p&gt;
-&lt;p&gt;&lt;code&gt;/dev/mmcblk0&lt;/code&gt; ：代表eMMC 存储&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;/dev/mmcblk0&lt;/code&gt; ：代表eMMC存储&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;blockquote&gt;
-&lt;p&gt;以&lt;code&gt;/dev/nvme0n1p1&lt;/code&gt; 中的数字为例：&lt;/p&gt;
+&lt;p&gt;以&lt;code&gt;/dev/nvme0n1p1&lt;/code&gt;中的数字为例：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;code&gt;nvme&lt;/code&gt; ：设备类型&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;0&lt;/code&gt; ：第几个 NVMe 控制器&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;0&lt;/code&gt; ：第几个NVMe控制器&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;n1&lt;/code&gt; ： 该控制器下的第几个命名空间&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;p1&lt;/code&gt; ： 第几个分区&lt;/li&gt;
 &lt;/ul&gt;
@@ -2329,29 +2329,29 @@
 &lt;p&gt;我即将分区的盘是&lt;code&gt;/dev/nvme1n1&lt;/code&gt;，这里只会显示已分区的空间，所以看不到空闲空间&lt;/p&gt;
 &lt;h3 id=&#34;分区方案&#34;&gt;分区方案
 &lt;/h3&gt;&lt;blockquote&gt;
-&lt;p&gt;安装 Linux 时，需要将磁盘划分为不同分区，用来存放系统启动文件和用户文件等。常见的分区方法包含启动分区、交换分区、根分区&lt;/p&gt;
+&lt;p&gt;安装Linux时，需要将磁盘划分为不同分区，用来存放系统启动文件和用户文件等。常见的分区方法包含启动分区、交换分区、根分区&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;首先确定根分区的格式，常见的格式有&lt;code&gt;btrfs&lt;/code&gt;和&lt;code&gt;ext4&lt;/code&gt;。&lt;code&gt;btrfs&lt;/code&gt; 是一个现代化的文件系统，支持快照和自修复等高级功能，适合喜欢折腾的人。而 &lt;code&gt;ext4&lt;/code&gt; 是一个稳定且性能优越的文件系统，适合追求稳定的人。我这里选用的是&lt;code&gt;btrfs&lt;/code&gt;。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;启动分区 &lt;code&gt;/boot&lt;/code&gt;&lt;/strong&gt;：&lt;/p&gt;
-&lt;p&gt;这是存放启动程序和内核文件的分区。在 UEFI 模式下，必须创建&lt;code&gt;EFI 系统分区&lt;/code&gt;，通常挂载到 &lt;code&gt;/boot&lt;/code&gt;，建议分配1G。在 BIOS 模式下，可以直接将启动文件存放在根分区中，通常不需要单独分区。如果是双系统安装，可以使用 Windows 的 EFI 分区，但 Windows 的 EFI 分区通常很小（100MB），可能不够用，并且 Windows 更新可能会修改 EFI 引导项，导致默认启动项被覆盖。因此更好的方法是为 Linux 创建单独的 EFI 分区&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;交换分区 &lt;code&gt;/swap&lt;/code&gt;&lt;/strong&gt;：&lt;/p&gt;
-&lt;p&gt;交换分区类似于 Linux 的虚拟内存，当物理内存不足时，系统会使用它来存储暂时不活跃的数据。如果物理内存充足，可能几乎用不到swap。这个分区不是必须的，交换文件也可以作为替代方案&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;根分区 &lt;code&gt;/&lt;/code&gt;&lt;/strong&gt;：&lt;/p&gt;
-&lt;p&gt;根分区用于存放操作系统及其所有文件。如果不单独划分 &lt;code&gt;/home&lt;/code&gt;，用户数据也会存放在根分区。建议为根分区分配至少 20GB，根据需求和剩余空间进行调整&lt;/p&gt;
+&lt;p&gt;首先确定根分区的格式，常见的格式有&lt;code&gt;btrfs&lt;/code&gt;和&lt;code&gt;ext4&lt;/code&gt;。&lt;code&gt;btrfs&lt;/code&gt;是一个现代化的文件系统，支持快照和自修复等高级功能，适合喜欢折腾的人。而&lt;code&gt;ext4&lt;/code&gt;是一个稳定且性能优越的文件系统，适合追求稳定的人。我这里选用的是&lt;code&gt;btrfs&lt;/code&gt;。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;启动分区&lt;code&gt;/boot&lt;/code&gt;&lt;/strong&gt;：&lt;/p&gt;
+&lt;p&gt;这是存放启动程序和内核文件的分区。在UEFI模式下，必须创建&lt;code&gt;EFI 系统分区&lt;/code&gt;，通常挂载到&lt;code&gt;/boot&lt;/code&gt;，建议分配1G。在BIOS模式下，可以直接将启动文件存放在根分区中，通常不需要单独分区。如果是双系统安装，可以使用Windows的EFI分区，但Windows的EFI分区通常很小（100MB），可能不够用，并且Windows更新可能会修改EFI引导项，导致默认启动项被覆盖。因此更好的方法是为Linux创建单独的EFI分区&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;交换分区&lt;code&gt;/swap&lt;/code&gt;&lt;/strong&gt;：&lt;/p&gt;
+&lt;p&gt;交换分区类似于Linux的虚拟内存，当物理内存不足时，系统会使用它来存储暂时不活跃的数据。如果物理内存充足，可能几乎用不到swap。这个分区不是必须的，交换文件也可以作为替代方案&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;根分区&lt;code&gt;/&lt;/code&gt;&lt;/strong&gt;：&lt;/p&gt;
+&lt;p&gt;根分区用于存放操作系统及其所有文件。如果不单独划分&lt;code&gt;/home&lt;/code&gt;，用户数据也会存放在根分区。建议为根分区分配至少20GB，根据需求和剩余空间进行调整&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;btrfs子卷&lt;/strong&gt;：&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;由于我选择了 &lt;strong&gt;btrfs&lt;/strong&gt; 作为根分区的格式，因此可以利用子卷这个功能来实现分区隔离。类似在根分区这个大分区中划出多个小分区。&lt;/p&gt;
-&lt;p&gt;与传统的物理分区不同，子卷是动态共享空间的。这样就不需要考虑给每个子卷分配多大空间的问题，只要硬盘有剩余空间，子卷都能自动使用。同时重装系统时只需格式化 &lt;code&gt;@&lt;/code&gt; 子卷， &lt;code&gt;@home&lt;/code&gt; 中的数据依然会被完整保留。&lt;/p&gt;
+&lt;p&gt;与传统的物理分区不同，子卷是动态共享空间的。这样就不需要考虑给每个子卷分配多大空间的问题，只要硬盘有剩余空间，子卷都能自动使用。同时重装系统时只需格式化&lt;code&gt;@&lt;/code&gt;子卷， &lt;code&gt;@home&lt;/code&gt;中的数据依然会被完整保留。&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;ul&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;strong&gt;@&lt;/strong&gt;： 这是挂载为根目录 &lt;code&gt;/&lt;/code&gt; 的子卷，用于存放操作系统文件。在 btrfs 架构中，一般将系统文件放在独立的 &lt;code&gt;@&lt;/code&gt; 子卷中，系统崩溃时可以方便地进行快照还原，而不会影响到其他子卷。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;@&lt;/strong&gt;： 这是挂载为根目录&lt;code&gt;/&lt;/code&gt;的子卷，用于存放操作系统文件。在btrfs架构中，一般将系统文件放在独立的&lt;code&gt;@&lt;/code&gt;子卷中，系统崩溃时可以方便地进行快照还原，而不会影响到其他子卷。&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;strong&gt;@home&lt;/strong&gt;： 这是挂载为 &lt;code&gt;/home&lt;/code&gt; 的子卷，用于存放个人数据、配置文件和下载内容，与系统文件分离，方便重装系统时保留个人文件&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;@home&lt;/strong&gt;： 这是挂载为&lt;code&gt;/home&lt;/code&gt;的子卷，用于存放个人数据、配置文件和下载内容，与系统文件分离，方便重装系统时保留个人文件&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;strong&gt;@swap&lt;/strong&gt; (可选)：如果你没有划分独立的物理交换分区，也可以在 btrfs 分区内创建一个子卷来存放交换文件&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;@swap&lt;/strong&gt; (可选)：如果你没有划分独立的物理交换分区，也可以在btrfs分区内创建一个子卷来存放交换文件&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;strong&gt;推荐的分区方式&lt;/strong&gt;&lt;/p&gt;
@@ -2497,10 +2497,10 @@
 &lt;/div&gt;&lt;img src=&#34;39.jpg&#34; style=&#34;width: 75%;&#34; /&gt;
 &lt;h3 id=&#34;挂载&#34;&gt;挂载
 &lt;/h3&gt;&lt;blockquote&gt;
-&lt;p&gt;在Live USB安装环境中，内存系统已经有了一个自己的根目录 &lt;code&gt;/&lt;/code&gt;。如果直接把硬盘分区挂载到 &lt;code&gt;/&lt;/code&gt;，会覆盖掉安装环境正在运行的文件，导致系统崩溃。&lt;/p&gt;
-&lt;p&gt;因此安装环境提供了一个名为 &lt;code&gt;/mnt&lt;/code&gt; 的空目录作为临时挂载点，用于在安装过程中挂载新系统的分区。所以挂载时的目录前都会有&lt;code&gt;/mnt&lt;/code&gt;，而当安装完成进入新系统的时候，这个目录就会消失&lt;/p&gt;
+&lt;p&gt;在Live USB安装环境中，内存系统已经有了一个自己的根目录&lt;code&gt;/&lt;/code&gt;。如果直接把硬盘分区挂载到&lt;code&gt;/&lt;/code&gt;，会覆盖掉安装环境正在运行的文件，导致系统崩溃。&lt;/p&gt;
+&lt;p&gt;因此安装环境提供了一个名为&lt;code&gt;/mnt&lt;/code&gt;的空目录作为临时挂载点，用于在安装过程中挂载新系统的分区。所以挂载时的目录前都会有&lt;code&gt;/mnt&lt;/code&gt;，而当安装完成进入新系统的时候，这个目录就会消失&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;&lt;strong&gt;注意：挂载分区一定要遵循顺序，先挂载根分区到 &lt;code&gt;/mnt&lt;/code&gt;，再挂载其他分区。否则可能遇到安装完成后无法启动系统的问题&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;注意：挂载分区一定要遵循顺序，先挂载根分区到&lt;code&gt;/mnt&lt;/code&gt;，再挂载其他分区。否则可能遇到安装完成后无法启动系统的问题&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;挂载根目录&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
@@ -2572,7 +2572,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;systemctl stop reflector.service 
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;systemctl stop reflector.service 
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;复查，可以看到&lt;code&gt;Active:inactive(dead)&lt;/code&gt;&lt;/p&gt;
@@ -2581,7 +2581,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;systemctl status reflector.service 
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;systemctl status reflector.service 
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;21.jpg&#34; style=&#34;width: 80%;&#34; /&gt;
@@ -2597,7 +2597,7 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;按&lt;code&gt;i&lt;/code&gt;进行编辑，在文件第一行插入清华源&lt;/p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;Pacman 会从上到下尝试，第一行成功后就不会再找后面的&lt;/p&gt;
+&lt;p&gt;Pacman会从上到下尝试，第一行成功后就不会再找后面的&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;blockquote&gt;
 &lt;p&gt;这里我首先参考教程换了cernet源，但下载时会报错找不到文件，而且速度极慢，说明至少在我的环境中，这个源不可用，因此我最后改成了清华源&lt;/p&gt;
@@ -2630,21 +2630,21 @@
 			&lt;tr&gt;
 					&lt;td&gt;&lt;strong&gt;base-devel&lt;/strong&gt;&lt;/td&gt;
 					&lt;td&gt;开发工具包&lt;/td&gt;
-					&lt;td&gt;包含 &lt;code&gt;gcc&lt;/code&gt;, &lt;code&gt;make&lt;/code&gt; 等，AUR 编译必装&lt;/td&gt;
+					&lt;td&gt;包含&lt;code&gt;gcc&lt;/code&gt;, &lt;code&gt;make&lt;/code&gt;等，AUR编译必装&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;&lt;strong&gt;linux&lt;/strong&gt;&lt;/td&gt;
-					&lt;td&gt;Linux 内核&lt;/td&gt;
+					&lt;td&gt;Linux内核&lt;/td&gt;
 					&lt;td&gt;主线内核&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;&lt;strong&gt;linux-zen&lt;/strong&gt;&lt;/td&gt;
-					&lt;td&gt;Linux 内核&lt;/td&gt;
+					&lt;td&gt;Linux内核&lt;/td&gt;
 					&lt;td&gt;偏向性能优化&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;&lt;strong&gt;linux-lts&lt;/strong&gt;&lt;/td&gt;
-					&lt;td&gt;Linux 内核&lt;/td&gt;
+					&lt;td&gt;Linux内核&lt;/td&gt;
 					&lt;td&gt;提供长期支持版本&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
@@ -2660,22 +2660,22 @@
 			&lt;tr&gt;
 					&lt;td&gt;&lt;strong&gt;networkmanager&lt;/strong&gt;&lt;/td&gt;
 					&lt;td&gt;网络管理服务&lt;/td&gt;
-					&lt;td&gt;自动处理 WiFi 和有线连接&lt;/td&gt;
+					&lt;td&gt;自动处理WiFi和有线连接&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;&lt;strong&gt;btrfs-progs&lt;/strong&gt;&lt;/td&gt;
-					&lt;td&gt;Btrfs 文件系统工具&lt;/td&gt;
+					&lt;td&gt;Btrfs文件系统工具&lt;/td&gt;
 					&lt;td&gt;Btrfs必装的工具&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;&lt;strong&gt;intel-ucode&lt;/strong&gt;&lt;/td&gt;
-					&lt;td&gt;Intel CPU 微代码更新&lt;/td&gt;
-					&lt;td&gt;提升 CPU 稳定性和安全性（AMD 用户换成 &lt;code&gt;amd-ucode&lt;/code&gt;）&lt;/td&gt;
+					&lt;td&gt;Intel CPU微代码更新&lt;/td&gt;
+					&lt;td&gt;提升CPU稳定性和安全性（AMD用户换成&lt;code&gt;amd-ucode&lt;/code&gt;）&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;&lt;strong&gt;ntfs-3g&lt;/strong&gt;&lt;/td&gt;
-					&lt;td&gt;NTFS 读写支持&lt;/td&gt;
-					&lt;td&gt;方便在 Arch 中读写 Windows 资料盘&lt;/td&gt;
+					&lt;td&gt;NTFS读写支持&lt;/td&gt;
+					&lt;td&gt;方便在Arch中读写Windows资料盘&lt;/td&gt;
 			&lt;/tr&gt;
 			&lt;tr&gt;
 					&lt;td&gt;&lt;strong&gt;bash-completion&lt;/strong&gt;&lt;/td&gt;
@@ -2699,9 +2699,9 @@
 &lt;/div&gt;&lt;img src=&#34;23.jpg&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;h3 id=&#34;生成挂载表&#34;&gt;生成挂载表
 &lt;/h3&gt;&lt;blockquote&gt;
-&lt;p&gt;&lt;code&gt;fstab&lt;/code&gt;是 Linux 的磁盘挂载表。它告诉系统在开机时，应该如何对应硬盘的不同分区挂载的目录&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;fstab&lt;/code&gt;是Linux的磁盘挂载表。它告诉系统在开机时，应该如何对应硬盘的不同分区挂载的目录&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;使用 &lt;code&gt;-U&lt;/code&gt; 参数生成 UUID（通用唯一识别码 ）。相比传统的 &lt;code&gt;/dev/sdX&lt;/code&gt; 命名，UUID即使插拔硬盘导致盘符变化，系统依然能准确找到启动盘&lt;/p&gt;
+&lt;p&gt;使用&lt;code&gt;-U&lt;/code&gt;参数生成UUID（通用唯一识别码 ）。相比传统的&lt;code&gt;/dev/sdX&lt;/code&gt;命名，UUID即使插拔硬盘导致盘符变化，系统依然能准确找到启动盘&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2710,20 +2710,20 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;genfstab -U /mnt &amp;gt; /mnt/etc/fstab
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;执行之后，一定要检查 &lt;code&gt;/mnt/etc/fstab&lt;/code&gt;。Btrfs 的子卷挂载在 &lt;code&gt;fstab&lt;/code&gt; 里，如果没写对，重启后系统会挂载物理分区的根，导致找不到 &lt;code&gt;/home&lt;/code&gt; 里的数据&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;执行之后，一定要检查&lt;code&gt;/mnt/etc/fstab&lt;/code&gt;。Btrfs的子卷挂载在&lt;code&gt;fstab&lt;/code&gt;里，如果没写对，重启后系统会挂载物理分区的根，导致找不到&lt;code&gt;/home&lt;/code&gt;里的数据&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;cat /mnt/etc/fstab
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;cat /mnt/etc/fstab
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;这里由于使用了子卷和压缩，生成的 &lt;code&gt;fstab&lt;/code&gt; 中会自动包含 &lt;code&gt;subvol=@&lt;/code&gt; 和 &lt;code&gt;compress=zstd&lt;/code&gt; 等参数&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;这里由于使用了子卷和压缩，生成的&lt;code&gt;fstab&lt;/code&gt;中会自动包含&lt;code&gt;subvol=@&lt;/code&gt;和&lt;code&gt;compress=zstd&lt;/code&gt;等参数&lt;/p&gt;
 &lt;img src=&#34;28.jpg&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;p&gt;至此基本的安装就完成了&lt;/p&gt;
 &lt;h2 id=&#34;系统基本配置&#34;&gt;系统基本配置
-&lt;/h2&gt;&lt;p&gt;输入下面的命令进入安装好的系统环境，提示符由 &lt;code&gt;root@archiso ~ #&lt;/code&gt; 变为 &lt;code&gt;[root@archiso /]#&lt;/code&gt;&lt;/p&gt;
+&lt;/h2&gt;&lt;p&gt;输入下面的命令进入安装好的系统环境，提示符由&lt;code&gt;root@archiso ~ #&lt;/code&gt;变为&lt;code&gt;[root@archiso /]#&lt;/code&gt;&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2734,7 +2734,7 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;40.jpg&#34; style=&#34;width: 50%;&#34; /&gt;
 &lt;blockquote&gt;
-&lt;p&gt;arch-chroot能将当前的操作环境从启动 U 盘临时切换到硬盘上刚装好的新系统中。执行后，在终端输入的命令将直接作用于硬盘系统，而不再影响 U 盘环境。利用它的特性可以在系统挂掉的时候进入U盘环境进行修复&lt;/p&gt;
+&lt;p&gt;arch-chroot能将当前的操作环境从启动U盘临时切换到硬盘上刚装好的新系统中。执行后，在终端输入的命令将直接作用于硬盘系统，而不再影响U盘环境。利用它的特性可以在系统挂掉的时候进入U盘环境进行修复&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h3 id=&#34;用户与权限&#34;&gt;用户与权限
 &lt;/h3&gt;&lt;p&gt;目前登陆的用户是root，设置该用户的密码&lt;/p&gt;
@@ -2766,7 +2766,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;24.jpg&#34; style=&#34;width: 60%;&#34; /&gt;
-&lt;p&gt;需要修改&lt;code&gt;wheel&lt;/code&gt;的权限设置来让普通用户能获取临时 root 权限，打开&lt;code&gt;sudoers&lt;/code&gt;文件&lt;/p&gt;
+&lt;p&gt;需要修改&lt;code&gt;wheel&lt;/code&gt;的权限设置来让普通用户能获取临时root权限，打开&lt;code&gt;sudoers&lt;/code&gt;文件&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;普通用户通过在命令前加sudo，回车后输入密码来获得临时root权限&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -2816,7 +2816,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;vim /etc/hosts
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;将文件写成下面的格式，如果系统有一个永久的 IP 地址，应该使用这个IP地址而不是 &lt;code&gt;127.0.1.1&lt;/code&gt;&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;将文件写成下面的格式，如果系统有一个永久的IP地址，应该使用这个IP地址而不是&lt;code&gt;127.0.1.1&lt;/code&gt;&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2830,7 +2830,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;25.jpg&#34; style=&#34;width: 60%;&#34; /&gt;
-&lt;p&gt;按 &lt;code&gt;Esc&lt;/code&gt;，输入 &lt;code&gt;:wq&lt;/code&gt; 保存退出&lt;/p&gt;
+&lt;p&gt;按&lt;code&gt;Esc&lt;/code&gt;，输入&lt;code&gt;:wq&lt;/code&gt;保存退出&lt;/p&gt;
 &lt;h3 id=&#34;本地化与时区&#34;&gt;本地化与时区
 &lt;/h3&gt;&lt;p&gt;编辑&lt;code&gt;locale.gen&lt;/code&gt;文件&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -2888,7 +2888,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;h2 id=&#34;安装引导程序&#34;&gt;安装引导程序
-&lt;/h2&gt;&lt;p&gt;这是启动系统前的最后一步，必须正确安装好引导加载程序后再重启，否则将无法正常进入 Arch Linux 系统&lt;/p&gt;
+&lt;/h2&gt;&lt;p&gt;这是启动系统前的最后一步，必须正确安装好引导加载程序后再重启，否则将无法正常进入Arch Linux系统&lt;/p&gt;
 &lt;h3 id=&#34;基本配置&#34;&gt;基本配置
 &lt;/h3&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
@@ -2909,7 +2909,7 @@
 &lt;p&gt;&lt;code&gt;os-prober&lt;/code&gt;：探测硬盘上存在的其它系统启动项，比如Windows Boot Manager&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;调用 GRUB 的安装工具，把引导文件写到磁盘，指定目标平台64位 UEFI 固件，指定EFI分区的挂载点并设置启动项名字&lt;/p&gt;
+&lt;p&gt;调用GRUB的安装工具，把引导文件写到磁盘，指定目标平台64位UEFI固件，指定EFI分区的挂载点并设置启动项名字&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2919,7 +2919,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;blockquote&gt;
-&lt;p&gt;编辑 &lt;code&gt;/etc/default/grub&lt;/code&gt;：&lt;/p&gt;
+&lt;p&gt;编辑&lt;code&gt;/etc/default/grub&lt;/code&gt;：&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;&lt;strong&gt;将grub的语言设置为英文：&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;在文件顶端添加一行&lt;code&gt;LANG=C&lt;/code&gt;，这是为了防止只有一部分有翻译，显示混乱的情况&lt;/p&gt;
@@ -2928,7 +2928,7 @@
 &lt;p&gt;&lt;strong&gt;增加内核日志的项目和数量&lt;/strong&gt;：&lt;/p&gt;
 &lt;p&gt;&lt;code&gt;GRUB_CMDLINE_LINUX_DEFAULT&lt;/code&gt;中，去掉&lt;code&gt;quiet&lt;/code&gt;，并且把&lt;code&gt;loglevel&lt;/code&gt;提高到&lt;code&gt;5&lt;/code&gt;，这是为了出现问题的时候更加便于排查&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;启用&lt;code&gt;os-prober&lt;/code&gt;：&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;Arch 默认是关闭 os-prober 的。将&lt;code&gt;GRUB_DISABLE_OS_PROBER=false&lt;/code&gt;取消注释，这是为了探测硬盘上的Windows启动项&lt;/p&gt;
+&lt;p&gt;Arch默认是关闭os-prober的。将&lt;code&gt;GRUB_DISABLE_OS_PROBER=false&lt;/code&gt;取消注释，这是为了探测硬盘上的Windows启动项&lt;/p&gt;
 &lt;img src=&#34;29.jpg&#34; style=&#34;width: 80%;&#34; /&gt;
 &lt;p&gt;把os-prober中的位置提前，使引导界面中Windows排在第一位，Linux排在第二位，这里数字越小显示越靠前&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -2972,14 +2972,14 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;检查启动项情况。如果前面的步骤没有出错，启动项选择界面可以看到有Windows和Linux，可以自主选择进入哪个系统，并且均运行正常，这种情况可以跳过下一步直接来到&lt;a class=&#34;link&#34; href=&#34;#%e5%90%8e%e7%bb%ad&#34; &gt;后续&lt;/a&gt;&lt;/p&gt;
-&lt;h3 id=&#34;os-prober-未检测到-windows的解决方法&#34;&gt;os-prober 未检测到 Windows的解决方法
+&lt;h3 id=&#34;os-prober未检测到windows的解决方法&#34;&gt;os-prober未检测到Windows的解决方法
 &lt;/h3&gt;&lt;blockquote&gt;
 &lt;p&gt;经过刚刚的设置后，引导选择界面应该有4个选项，Arch Linux、Advanced options for Arch Linux、UEFI Firmware Settings、Windows，如果没有：&lt;/p&gt;
 &lt;img src=&#34;27.jpg&#34; style=&#34;width: 40%;&#34; /&gt;
 &lt;/blockquote&gt;
 &lt;ul&gt;
-&lt;li&gt;确保 &lt;code&gt;/etc/default/grub&lt;/code&gt; 中 &lt;code&gt;GRUB_DISABLE_OS_PROBER&lt;/code&gt; 未设置为 &lt;code&gt;true&lt;/code&gt;，并重新生成配置&lt;/li&gt;
-&lt;li&gt;安装 &lt;code&gt;ntfs-3g&lt;/code&gt;：&lt;code&gt;pacman -S ntfs-3g&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;确保&lt;code&gt;/etc/default/grub&lt;/code&gt;中&lt;code&gt;GRUB_DISABLE_OS_PROBER&lt;/code&gt;未设置为&lt;code&gt;true&lt;/code&gt;，并重新生成配置&lt;/li&gt;
+&lt;li&gt;安装&lt;code&gt;ntfs-3g&lt;/code&gt;：&lt;code&gt;pacman -S ntfs-3g&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;重新生成：&lt;code&gt;grub-mkconfig -o /boot/grub/grub.cfg&lt;/code&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;如果依旧没有作用，按照下面的步骤配置：&lt;/p&gt;
@@ -3150,7 +3150,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Server = https://mirrors.tuna.tsinghua.edu.cn/archlinuxcn/$arch
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;取消这两行前面的注释，启用 multilib 仓库用于兼容 32 位程序&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;取消这两行前面的注释，启用multilib仓库用于兼容32位程序&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -3162,30 +3162,30 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;43.jpg&#34; style=&#34;width: 70%;&#34; /&gt;
-&lt;p&gt;更新软件包并导入仓库签名密钥。keyring 的作用是建立对该仓库软件包的信任，否则 pacman 会因签名验证失败而拒绝安装&lt;/p&gt;
+&lt;p&gt;更新软件包并导入仓库签名密钥。keyring的作用是建立对该仓库软件包的信任，否则pacman会因签名验证失败而拒绝安装&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo pacman -Syu
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo pacman -Syu
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo pacman -S archlinuxcn-keyring
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;h3 id=&#34;安装-yay&#34;&gt;安装 yay
-&lt;/h3&gt;&lt;p&gt;yay 是一个常用的 AUR 辅助工具，用于自动构建并安装社区仓库中的软件&lt;/p&gt;
+&lt;/div&gt;&lt;h3 id=&#34;安装yay&#34;&gt;安装yay
+&lt;/h3&gt;&lt;p&gt;yay是一个常用的AUR辅助工具，用于自动构建并安装社区仓库中的软件&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo pacman -S yay
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo pacman -S yay
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;安装成功后进行测试&lt;/p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;使用 yay 时不要使用 sudo，因为 AUR 构建过程会在本地生成文件，使用 root 权限会导致文件归属异常，导致后续产生一系列错误&lt;/p&gt;
+&lt;p&gt;使用yay时不要使用sudo，因为AUR构建过程会在本地生成文件，使用root权限会导致文件归属异常，导致后续产生一系列错误&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
@@ -3216,12 +3216,12 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo pacman -S linux-headers linux-lts-headers linux-zen-headers
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo pacman -S linux-headers linux-lts-headers linux-zen-headers
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;h3 id=&#34;optimus模式&#34;&gt;Optimus模式
 &lt;/h3&gt;&lt;blockquote&gt;
-&lt;p&gt;Optimus 是一种双显卡切换架构，常见于笔记本电脑中，用来同时集成核显和独显。日常轻负载使用核显降低功耗，运行游戏或图形计算时切换到独显提升性能&lt;/p&gt;
+&lt;p&gt;Optimus是一种双显卡切换架构，常见于笔记本电脑中，用来同时集成核显和独显。日常轻负载使用核显降低功耗，运行游戏或图形计算时切换到独显提升性能&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;检查&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -3248,12 +3248,12 @@
 &lt;li&gt;&lt;code&gt;nvidia-settings&lt;/code&gt;：图形化驱动配置工具&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;nvidia-utils&lt;/code&gt;：驱动运行时依赖&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;lib32-nvidia-utils&lt;/code&gt;：32位支持&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;nvidia-prime&lt;/code&gt;：用于在Optimus环境下切换独显与核显，提供 &lt;code&gt;prime-run&lt;/code&gt; 命令，使程序可以按需调用 NVIDIA 独显运行，而不是默认使用核显&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;nvidia-prime&lt;/code&gt;：用于在Optimus环境下切换独显与核显，提供&lt;code&gt;prime-run&lt;/code&gt;命令，使程序可以按需调用NVIDIA独显运行，而不是默认使用核显&lt;/li&gt;
 &lt;/ul&gt;
 &lt;blockquote&gt;
 &lt;p&gt;注意：如果基础驱动包含版本号，如&lt;code&gt;nvidia-580xx-dkms&lt;/code&gt;，那么&lt;code&gt;nvidia-settings&lt;/code&gt;和&lt;code&gt;nvidia-utils&lt;/code&gt;中间也必须加上版本号，如&lt;code&gt;nvidia-580xx-utils&lt;/code&gt;，版本号以ArchWiki为准&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;安装的驱动必须版本一致，不能混用官方仓库与 AUR 版本，也就是说假如第一次安装使用的是AUR，之后更新也需要继续使用&lt;/p&gt;
+&lt;p&gt;安装的驱动必须版本一致，不能混用官方仓库与AUR版本，也就是说假如第一次安装使用的是AUR，之后更新也需要继续使用&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -3286,14 +3286,14 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo pacman -S xorg
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;关于桌面环境，主流的有两个， GNOME 和 KDE Plasma。GNOME 更简洁统一，不需要怎么折腾就可以使用，接近 macOS 的体验，KDE Plasma 定制自由度高，逻辑类似 Windows，但默认配置不是很好用，需要一定的自定义才能使用。我这里选择了KDE&lt;/p&gt;
-&lt;p&gt;安装 SDDM 显示管理器、KDE Plasma 桌面环境以及基础 KDE 组件&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;关于桌面环境，主流的有两个， GNOME和KDE Plasma。GNOME更简洁统一，不需要怎么折腾就可以使用，接近macOS的体验，KDE Plasma定制自由度高，逻辑类似Windows，但默认配置不是很好用，需要一定的自定义才能使用。我这里选择了KDE&lt;/p&gt;
+&lt;p&gt;安装SDDM显示管理器、KDE Plasma桌面环境以及基础KDE组件&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;code&gt;plasma&lt;/code&gt;：KDE 桌面环境本体，提供桌面、任务栏、窗口管理等完整图形界面&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;plasma&lt;/code&gt;：KDE桌面环境本体，提供桌面、任务栏、窗口管理等完整图形界面&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;sddm&lt;/code&gt;：登录管理器，负责开机后的登录界面和用户选择&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;konsole&lt;/code&gt;：终端工具，用于执行命令行操作&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;dolphin&lt;/code&gt;：文件管理器，用于浏览、复制、删除文件&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;ark&lt;/code&gt;：压缩文件管理工具，支持解压和打包 zip、tar、7z 等格式&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;ark&lt;/code&gt;：压缩文件管理工具，支持解压和打包zip、tar、7z等格式&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;gwenview&lt;/code&gt;：图片查看器，用于浏览和简单编辑图片&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;kate&lt;/code&gt;：文本编辑器，适合编写代码或修改配置文件，支持语法高亮和插件扩展&lt;/li&gt;
 &lt;/ul&gt;
@@ -3305,7 +3305,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;pacman -S plasma sddm konsole dolphin kate ark gwenview
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;设置 SDDM 开机自启&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;设置SDDM开机自启&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;这一步会导致下次开机直接进入图形化界面，执行前请务必确认显卡驱动没有问题，以防出现显示不正常等故障&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -3314,7 +3314,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;systemctl enable sddm
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;systemctl &lt;span class=&#34;nb&#34;&gt;enable&lt;/span&gt; sddm
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;重启后进入桌面环境，Arch Linux的基础安装就顺利完成了&lt;/p&gt;

@@ -13,15 +13,15 @@
         <pubDate>Fri, 06 Mar 2026 17:29:02 +0800</pubDate>
         
         <guid>https://th4uma.github.io/post/root/</guid>
-        <description>&lt;img src="https://th4uma.github.io/images/cover/sj1.jpg" alt="Featured image of post 一加Ace 3V刷机" /&gt;&lt;h2 id=&#34;前言&#34;&gt;前言
-&lt;/h2&gt;&lt;p&gt;手机系统默认有很多限制，用的时候很不爽，如果想完全控制系统，就需要解锁 BootLoader 并获取 Root 权限&lt;/p&gt;
+        <description>&lt;img src="https://th4uma.github.io/images/previews/4d38807ad0f2dadbb7732001ccee364e0ae43026e48b0b5fe4f947eac4ac8eef_800.webp" alt="Featured image of post 一加Ace 3V刷机" /&gt;&lt;h2 id=&#34;前言&#34;&gt;前言
+&lt;/h2&gt;&lt;p&gt;手机系统默认有很多限制，用的时候很不爽，如果想完全控制系统，就需要解锁BootLoader并获取Root权限&lt;/p&gt;
 &lt;p&gt;Root权限就是手机的管理员权限，有了这个权限，就可以修改系统行为，安装插件，去掉不喜欢的功能，增加实用的功能&lt;/p&gt;
 &lt;p&gt;这算是严格意义上我的第一个项目，我在2025年的过年期间将自己的手机刷机了，使用半年体验很好。但前段时间模块不知道为何失效，所以重新整理并记录刷机过程&lt;/p&gt;
 &lt;h2 id=&#34;设备信息&#34;&gt;设备信息
 &lt;/h2&gt;&lt;p&gt;型号：一加Ace3V&lt;/p&gt;
 &lt;p&gt;版本：安卓14&lt;/p&gt;
 &lt;p&gt;系统：ColorOS&lt;/p&gt;
-&lt;p&gt;处理器：高通 Snapdragon 7+ Gen 3&lt;/p&gt;
+&lt;p&gt;处理器：高通Snapdragon 7+ Gen 3&lt;/p&gt;
 &lt;h2 id=&#34;准备&#34;&gt;准备
 &lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;重要：&lt;/strong&gt; 刷机需要格式化手机，所以开始之前需要备份全部重要数据，并退出谷歌账号&lt;/li&gt;
@@ -48,16 +48,16 @@
 &lt;p&gt;手机再次重启，屏幕上会显示三行黄字，表示解锁成功&lt;/p&gt;
 &lt;img src=&#34;5.jpg&#34; style=&#34;width: 40%;&#34; /&gt;
 &lt;h2 id=&#34;解锁root&#34;&gt;解锁Root
-&lt;/h2&gt;&lt;p&gt;手机重新打开USB调试，工具箱回到主界面，输入&lt;code&gt;p&lt;/code&gt;进入专家模式。这里有几种方案可供选择，我选择的是 KernelSU&lt;/p&gt;
+&lt;/h2&gt;&lt;p&gt;手机重新打开USB调试，工具箱回到主界面，输入&lt;code&gt;p&lt;/code&gt;进入专家模式。这里有几种方案可供选择，我选择的是KernelSU&lt;/p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;KernelSU 运行在内核空间，相比 Magisk 具有更强的隐蔽性，能够更轻松地通过Root检测&lt;/p&gt;
+&lt;p&gt;KernelSU运行在内核空间，相比Magisk具有更强的隐蔽性，能够更轻松地通过Root检测&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;img src=&#34;6.png&#34; style=&#34;width: 40%;&#34; /&gt;
 &lt;p&gt;连接手机后将ROM包拖进工具箱界面，自动解包后安装KernelSU。注意&lt;strong&gt;系统全量包一定不能下错&lt;/strong&gt;，否则很可能变砖&lt;/p&gt;
 &lt;p&gt;安装好会跳转到&lt;a class=&#34;link&#34; href=&#34;https://optool.daxiaamu.com/kernelsu_installing?src=root&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;全能工具箱安装KernelSU手机端操作说明&lt;/a&gt;，下载Zygisk-Next、LSPosed、Meta-Hybrid，并放入手机存储&lt;/p&gt;
 &lt;img src=&#34;7.png&#34; style=&#34;width: 90%;&#34; /&gt;
-&lt;p&gt;打开&lt;code&gt;KernelSU&amp;gt;模块&amp;gt;安装&lt;/code&gt;，先安装ZygiskNext，再安装 LSPosed，最后安装 Meta-Hybrid，完成后重启&lt;/p&gt;
+&lt;p&gt;打开&lt;code&gt;KernelSU&amp;gt;模块&amp;gt;安装&lt;/code&gt;，先安装ZygiskNext，再安装LSPosed，最后安装Meta-Hybrid，完成后重启&lt;/p&gt;
 &lt;img src=&#34;8.jpg&#34; style=&#34;width: 30%;&#34; /&gt;
 &lt;img src=&#34;9.jpg&#34; style=&#34;width: 30%;&#34; /&gt;
 &lt;img src=&#34;10.jpg&#34; style=&#34;width: 30%;&#34; /&gt;

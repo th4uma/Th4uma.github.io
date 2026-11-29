@@ -345,11 +345,13 @@ unicode: "f6d2"
     <section class="article-content">
     
     
+    
+    
     <h2 id="关于我">关于我
 </h2><p>Thaumazein是希腊语中惊奇或敬畏的意思，面对这个信息庞杂且迭代快速的时代，我希望自己能始终保持对未知世界的好奇和思考，并进行探索。th4uma是这个名字的简化变体，更好写也方便记忆</p>
 <h2 id="关于我的鸟">关于我的鸟
 </h2><p>这是闹闹，10岁，能力是瞬移，战斗力极高</p>
-<img src="nao.jpg" style="width: 50%;" />
+<img srcset="/images/previews/e1d9171e43999de87cae45b6b5d3dcb9d01d25d19c152bfad133e211a14dbda9_800.webp 800w, /images/previews/e1d9171e43999de87cae45b6b5d3dcb9d01d25d19c152bfad133e211a14dbda9_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/page/about/nao.jpg" data-original="https://th4uma.github.io/page/about/nao.jpg" style="width: 50%;" />
 <h2 id="兴趣爱好">兴趣爱好
 </h2><p>兴趣非常广泛，基本想到什么就去折腾什么。虽然很多只是浅尝辄止，但也都留下了一些痕迹。以下是目前还在持续投入的：</p>
 <h3 id="技术">技术
@@ -388,6 +390,28 @@ unicode: "f6d2"
 <li><input disabled="" type="checkbox"> 学会撬锁</li>
 </ul>
 
+    <script>
+    
+    {
+        const content = document.currentScript.parentElement;
+        content.addEventListener('click', event => {
+            if (event.target.closest('img[data-original]')) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+            }
+        }, true);
+        content.addEventListener('dblclick', event => {
+            const image = event.target.closest('img[data-original]');
+            if (!image) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            const sources = image.closest('picture')?.querySelectorAll('source[data-original]') || [];
+            const source = Array.from(sources).find(source => source.srcset.split(',').some(candidate =>
+                new URL(candidate.trim().split(/\s+/)[0], document.baseURI).href === image.currentSrc));
+            window.open(source?.dataset.original || image.dataset.original, '_blank', 'noopener');
+        }, true);
+    }
+    </script>
 </section>
 
 
@@ -539,7 +563,7 @@ unicode: "f6d2"
       共发表文章 
       <span class="number-highlight">35</span> 
       篇 ，总计 
-      <span class="number-highlight">172.77</span> 
+      <span class="number-highlight">178.52</span> 
       k 字
   </div>
   <div>
@@ -702,17 +726,8 @@ if (busuanziValue) {
     }
   </script>
 
-<script>
-    (function () {
-        const customFont = document.createElement('link');
-        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
 
-        customFont.type = "text/css";
-        customFont.rel = "stylesheet";
 
-        document.head.appendChild(customFont);
-    }());
-</script>
 <div id="particles-js" aria-hidden="true"></div>
 <div id="jsi-flying-fish-container"></div>
 
@@ -748,9 +763,9 @@ if (busuanziValue) {
 </style>
 
 
-<script src="/js/renderer.js?v=1795796713"></script>
+<script src="/js/renderer.js?v=1795943576"></script>
 
-<script defer src="/js/codex-bg-motion.js?v=1795796713"></script>
+<script defer src="/js/codex-bg-motion.js?v=1795943576"></script>
 
 
 <script>
@@ -842,14 +857,17 @@ if (busuanziValue) {
 
 
 <style>
+ 
 @font-face {
   font-family: 'songti';
-  src: url('/font/songti.ttf') format('opentype');
+  src: url('/font/songti.woff2') format('woff2');
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Ubuntu-R';
-  src: url('/font/Ubuntu-R.ttf') format('opentype');
+  src: url('/font/Ubuntu-R.ttf') format('truetype');
+  font-display: swap;
 }
 
 :root {

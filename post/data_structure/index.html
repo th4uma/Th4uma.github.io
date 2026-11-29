@@ -10,10 +10,10 @@
 <meta property='og:description' content="前言\r高中打NOIP时，这部分是让我最头疼的地方，怎么也学不会。看着老师在上面写代码，我只能感到深深的迷茫，后来才发现原来是因为跳过了数据结构的基础直接开始编程。现在就来完成一下三年前留下的遗憾\n">
 <meta property='og:url' content='https://th4uma.github.io/post/data_structure/'>
 <meta property='og:site_name' content='Thaumazein&#39;s Shelter'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-04-27T01:35:02&#43;08:00'/><meta property='article:modified_time' content='2026-04-27T01:35:02&#43;08:00'/><meta property='og:image' content='https://th4uma.github.io/images/cover/sjjg.jpg' />
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-04-27T01:35:02&#43;08:00'/><meta property='article:modified_time' content='2026-04-27T01:35:02&#43;08:00'/><meta property='og:image' content='https://th4uma.github.io/images/previews/fadd995fff0fb7adb942b5fdf35fa80427d3b612b537c6d3e9ac653fcbd47525_800.webp' />
 <meta name="twitter:title" content="C语言数据结构学习">
 <meta name="twitter:description" content="前言\r高中打NOIP时，这部分是让我最头疼的地方，怎么也学不会。看着老师在上面写代码，我只能感到深深的迷茫，后来才发现原来是因为跳过了数据结构的基础直接开始编程。现在就来完成一下三年前留下的遗憾\n"><meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content='https://th4uma.github.io/images/cover/sjjg.jpg' />
+    <meta name="twitter:image" content='https://th4uma.github.io/images/previews/fadd995fff0fb7adb942b5fdf35fa80427d3b612b537c6d3e9ac653fcbd47525_800.webp' />
     <link rel="shortcut icon" href="/favicon.ico" />
 
     </head>
@@ -478,11 +478,15 @@ unicode: "f6d2"
             <main class="main full-width">
     <article class="has-image main-article">
     <header class="article-header">
+        
+        
         <div class="article-image">
-            <a href="/post/data_structure/">
-                
-                    <img src="/images/cover/sjjg.jpg" loading="lazy" alt="Featured image of post C语言数据结构学习" />
-                
+            <a href="https://th4uma.github.io/images/cover/sjjg.jpg"
+                onclick="event.preventDefault()" ondblclick="event.preventDefault();window.open(this.href,'_blank','noopener')">
+                <img src="/images/previews/fadd995fff0fb7adb942b5fdf35fa80427d3b612b537c6d3e9ac653fcbd47525_800.webp" data-original="https://th4uma.github.io/images/cover/sjjg.jpg"
+                    srcset="/images/previews/fadd995fff0fb7adb942b5fdf35fa80427d3b612b537c6d3e9ac653fcbd47525_800.webp 800w, /images/previews/fadd995fff0fb7adb942b5fdf35fa80427d3b612b537c6d3e9ac653fcbd47525_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px"
+                    width="1600" height="943"
+                    loading="lazy" alt="Featured image of post C语言数据结构学习">
             </a>
         </div>
     
@@ -554,6 +558,8 @@ unicode: "f6d2"
 </header>
 
     <section class="article-content">
+    
+    
     
     
     <h2 id="前言">前言
@@ -9727,6 +9733,28 @@ unicode: "f6d2"
 <p><strong>end</strong></p>
 <p>半个月后回来继续学习，把图和贪心部分的薄弱点题目全部练了一遍，攻克之前怎么也搞不懂的题目时，有一种恍然大悟的感觉，也多亏了ai和ide补全的帮忙。这样总算是弥补了三年前的遗憾，目前的水平大概已经足够支撑之后的学习，数据结构基础正式完成</p>
 
+    <script>
+    
+    {
+        const content = document.currentScript.parentElement;
+        content.addEventListener('click', event => {
+            if (event.target.closest('img[data-original]')) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+            }
+        }, true);
+        content.addEventListener('dblclick', event => {
+            const image = event.target.closest('img[data-original]');
+            if (!image) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            const sources = image.closest('picture')?.querySelectorAll('source[data-original]') || [];
+            const source = Array.from(sources).find(source => source.srcset.split(',').some(candidate =>
+                new URL(candidate.trim().split(/\s+/)[0], document.baseURI).href === image.currentSrc));
+            window.open(source?.dataset.original || image.dataset.original, '_blank', 'noopener');
+        }, true);
+    }
+    </script>
 </section>
 
 
@@ -10017,7 +10045,7 @@ unicode: "f6d2"
       共发表文章 
       <span class="number-highlight">35</span> 
       篇 ，总计 
-      <span class="number-highlight">172.77</span> 
+      <span class="number-highlight">178.52</span> 
       k 字
   </div>
   <div>
@@ -10180,17 +10208,8 @@ if (busuanziValue) {
     }
   </script>
 
-<script>
-    (function () {
-        const customFont = document.createElement('link');
-        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
 
-        customFont.type = "text/css";
-        customFont.rel = "stylesheet";
 
-        document.head.appendChild(customFont);
-    }());
-</script>
 <div id="particles-js" aria-hidden="true"></div>
 <div id="jsi-flying-fish-container"></div>
 
@@ -10226,9 +10245,9 @@ if (busuanziValue) {
 </style>
 
 
-<script src="/js/renderer.js?v=1795796714"></script>
+<script src="/js/renderer.js?v=1795943579"></script>
 
-<script defer src="/js/codex-bg-motion.js?v=1795796714"></script>
+<script defer src="/js/codex-bg-motion.js?v=1795943579"></script>
 
 
 <script>
@@ -10320,14 +10339,17 @@ if (busuanziValue) {
 
 
 <style>
+ 
 @font-face {
   font-family: 'songti';
-  src: url('/font/songti.ttf') format('opentype');
+  src: url('/font/songti.woff2') format('woff2');
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Ubuntu-R';
-  src: url('/font/Ubuntu-R.ttf') format('opentype');
+  src: url('/font/Ubuntu-R.ttf') format('truetype');
+  font-display: swap;
 }
 
 :root {

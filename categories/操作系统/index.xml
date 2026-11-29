@@ -13,7 +13,7 @@
         <pubDate>Wed, 13 May 2026 19:17:02 +0800</pubDate>
         
         <guid>https://th4uma.github.io/post/risc-v/</guid>
-        <description>&lt;img src="https://th4uma.github.io/images/cover/risc.jpg" alt="Featured image of post 基于RISC-V架构的操作系统学习" /&gt;&lt;h2 id=&#34;前言&#34;&gt;前言
+        <description>&lt;img src="https://th4uma.github.io/images/previews/8c45b4f387ac5108b18132898e5935c95783797d84972c3ba16816353ed95209_800.webp" alt="Featured image of post 基于RISC-V架构的操作系统学习" /&gt;&lt;h2 id=&#34;前言&#34;&gt;前言
 &lt;/h2&gt;&lt;blockquote&gt;
 &lt;blockquote&gt;
 &lt;blockquote&gt;
@@ -26,12 +26,12 @@
 &lt;h2 id=&#34;环境&#34;&gt;环境
 &lt;/h2&gt;&lt;p&gt;我使用的是Ubuntu 24.04.4 LTS 64位 的虚拟机&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;CPU：4 核&lt;/li&gt;
+&lt;li&gt;CPU：4核&lt;/li&gt;
 &lt;li&gt;内存：8GB&lt;/li&gt;
 &lt;li&gt;硬盘：50GB&lt;/li&gt;
 &lt;li&gt;网络：NAT模式&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;img src=&#34;https://th4uma.github.io/post/arp/1.png&#34;
+&lt;p&gt;&lt;img src=&#34;https://th4uma.github.io/post/arp/1.png&#34; data-original=&#34;https://th4uma.github.io/post/arp/1.png&#34;
 	
 	
 	
@@ -53,16 +53,16 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo apt install -y git build-essential cmake ninja-build python3 python3-pip libglib2.0-dev libpixman-1-dev gcc-riscv64-unknown-elf gdb-multiarch mtools dosfstools
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;Ubuntu的架构是 x86_64，采用复杂指令集，一般用于普通PC程序开发，而实验中使用的操作系统是 RISC-V，采用精简指令集，一般用于嵌入式开发和操作系统内核构建。x86 CPU 不能直接执行 RISC-V 的机器码，所以不能用系统默认的 gcc 编译。这里我们需要用到交叉编译，也就是在 x86_64 架构的机器上，生成 RISC-V 的 ELF 程序，需要安装专门的 RISC-V 工具链&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;Ubuntu的架构是x86_64，采用复杂指令集，一般用于普通PC程序开发，而实验中使用的操作系统是RISC-V，采用精简指令集，一般用于嵌入式开发和操作系统内核构建。x86 CPU不能直接执行RISC-V的机器码，所以不能用系统默认的gcc编译。这里我们需要用到交叉编译，也就是在x86_64架构的机器上，生成RISC-V的ELF程序，需要安装专门的RISC-V工具链&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;code&gt;gcc&lt;/code&gt; ：GNU 编译器&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;gcc&lt;/code&gt; ：GNU编译器&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;code&gt;riscv64&lt;/code&gt; ：目标架构是 64 位 RISC-V&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;riscv64&lt;/code&gt; ：目标架构是64位RISC-V&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;code&gt;unknown-elf&lt;/code&gt; ：生成的是裸机 ELF 程序，而不是 Linux 用户态程序&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;unknown-elf&lt;/code&gt; ：生成的是裸机ELF程序，而不是Linux用户态程序&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -73,7 +73,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo apt install gcc-riscv64-unknown-elf
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;编译完成后，虽然已经得到了 RISC-V 程序，但 CPU 还是无法直接执行，这时候就需要 QEMU。可以把它理解成一个硬件模拟器，通过软件仿真在 x86_64 电脑上模拟出来整套 RISC-V 或者其他架构的硬件环境，这样哪怕没有真实的 RISC-V 开发板也能运行系统，还能查看串口输出、连接 GDB 调试、保存镜像状态，比真实硬件调试更方便&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;编译完成后，虽然已经得到了RISC-V程序，但CPU还是无法直接执行，这时候就需要QEMU。可以把它理解成一个硬件模拟器，通过软件仿真在x86_64电脑上模拟出来整套RISC-V或者其他架构的硬件环境，这样哪怕没有真实的RISC-V开发板也能运行系统，还能查看串口输出、连接GDB调试、保存镜像状态，比真实硬件调试更方便&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -103,7 +103,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;unzip kairos-lab-os-c-eh@v0.2.1.zip
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;导入 Docker 镜像&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;导入Docker镜像&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -209,7 +209,7 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;h2 id=&#34;基础与调试&#34;&gt;基础与调试
 &lt;/h2&gt;&lt;h3 id=&#34;qemu&#34;&gt;QEMU
-&lt;/h3&gt;&lt;p&gt;QEMU 是一个开源的模拟器与虚拟化工具，可以在一种架构的主机上模拟另一种架构的运行环境。既能模拟完整计算机硬件来运行操作系统，也能单独运行异构架构的用户程序&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;QEMU是一个开源的模拟器与虚拟化工具，可以在一种架构的主机上模拟另一种架构的运行环境。既能模拟完整计算机硬件来运行操作系统，也能单独运行异构架构的用户程序&lt;/p&gt;
 &lt;h4 id=&#34;系统级模拟&#34;&gt;系统级模拟
 &lt;/h4&gt;&lt;blockquote&gt;
 &lt;p&gt;类似真机模拟，它模拟的是整台计算机的硬件环境。操作系统会认为自己正在真实硬件上运行，这会让开发与调试更方便&lt;/p&gt;
@@ -223,7 +223,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;chmod +x run-qemu.sh
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;启动QEMU，这里实际调用的是&lt;code&gt;qemu-system-riscv64&lt;/code&gt;，&lt;code&gt;system&lt;/code&gt;表示系统级模拟，&lt;code&gt;riscv64&lt;/code&gt;表示模拟的是 64 位 RISC-V 架构&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;启动QEMU，这里实际调用的是&lt;code&gt;qemu-system-riscv64&lt;/code&gt;，&lt;code&gt;system&lt;/code&gt;表示系统级模拟，&lt;code&gt;riscv64&lt;/code&gt;表示模拟的是64位RISC-V架构&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -233,7 +233,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;1.png&#34; style=&#34;width: 90%;&#34; /&gt;
-&lt;p&gt;打开源代码根目录下的&lt;code&gt;Makefile&lt;/code&gt;文件，找到QEMU的配置，可以看到这里写的是 QEMU 的执行参数&lt;/p&gt;
+&lt;p&gt;打开源代码根目录下的&lt;code&gt;Makefile&lt;/code&gt;文件，找到QEMU的配置，可以看到这里写的是QEMU的执行参数&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -254,13 +254,13 @@
 &lt;li&gt;&lt;code&gt;-machine virt&lt;/code&gt;：指定 QEMU 模拟的硬件平台&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;-bios bootloader/sbi-qemu&lt;/code&gt;：加载 rustSBI 作为 bootloader&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;-kernel $(BUILD_ROOT)/kernel&lt;/code&gt;：指定加载的内核镜像&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;-m 128M&lt;/code&gt;：分配 128MB 内存&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;-m 128M&lt;/code&gt;：分配128MB内存&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;-smp $(CPUS)&lt;/code&gt;：指定 CPU 核心数量&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;-drive file=$(fs.img)&lt;/code&gt;：挂载文件系统镜像&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h4 id=&#34;用户级模拟&#34;&gt;用户级模拟
 &lt;/h4&gt;&lt;blockquote&gt;
-&lt;p&gt;用户级模拟不会模拟完整硬件，只模拟用户程序运行所需的 CPU 执行环境。QEMU 会翻译不同架构的指令，然后将程序的系统调用转发给宿主机。这会让快速验证程序行为更方便&lt;/p&gt;
+&lt;p&gt;用户级模拟不会模拟完整硬件，只模拟用户程序运行所需的CPU执行环境。QEMU会翻译不同架构的指令，然后将程序的系统调用转发给宿主机。这会让快速验证程序行为更方便&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;进入用户程序目录，创建&lt;code&gt;hello.c&lt;/code&gt;，之后要进行模拟的就是这个程序&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -360,7 +360,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;9.png&#34; style=&#34;width: 90%;&#34; /&gt;
-&lt;p&gt;调用 QEMU 用户级模拟&lt;/p&gt;
+&lt;p&gt;调用QEMU用户级模拟&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -371,7 +371,7 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;可以看到如下输出，也能在项目根目录下找到对应的&lt;code&gt;test.txt&lt;/code&gt;&lt;/p&gt;
 &lt;img src=&#34;2.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;给 QEMU 传递&lt;code&gt;-strace&lt;/code&gt;参数来输出程序运行过程中产生的系统调用日志&lt;/p&gt;
+&lt;p&gt;给QEMU传递&lt;code&gt;-strace&lt;/code&gt;参数来输出程序运行过程中产生的系统调用日志&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -383,7 +383,7 @@
 &lt;/div&gt;&lt;img src=&#34;3.png&#34; style=&#34;width: 90%;&#34; /&gt;
 &lt;h4 id=&#34;对比&#34;&gt;对比
 &lt;/h4&gt;&lt;blockquote&gt;
-&lt;p&gt;这里需要对比 QEMU 用户模拟的日志和系统模拟的日志，这是为了之后调试可以通过对比两份日志的差异，方便的看出来哪里出现问题&lt;/p&gt;
+&lt;p&gt;这里需要对比QEMU用户模拟的日志和系统模拟的日志，这是为了之后调试可以通过对比两份日志的差异，方便的看出来哪里出现问题&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;使用&lt;code&gt;make clean&lt;/code&gt;来清除构建，然后启动系统的debug模式&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -396,7 +396,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;./run-qemu.sh &lt;span class=&#34;nv&#34;&gt;debug&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;on
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;进入 shell 后运行程序&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;进入shell后运行程序&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -405,8 +405,8 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;./hello
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;可以看到非常多的日志输出，这些日志是内核输出的 syscall 调试信息。为了解决日志过多，找不到需要的日志这个问题，可以修改&lt;code&gt;src/kernel/syscall.c&lt;/code&gt;这个文件&lt;/p&gt;
-&lt;p&gt;&lt;code&gt;Ctrl + a&lt;/code&gt; ，&lt;code&gt;x&lt;/code&gt;退出QEMU，找到&lt;code&gt;syscall&lt;/code&gt;函数，修改&lt;code&gt;debug&lt;/code&gt;为&lt;code&gt;debug_if&lt;/code&gt;，并指定过滤条件，作用是只打印 hello 进程的 syscall&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;可以看到非常多的日志输出，这些日志是内核输出的syscall调试信息。为了解决日志过多，找不到需要的日志这个问题，可以修改&lt;code&gt;src/kernel/syscall.c&lt;/code&gt;这个文件&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;Ctrl + a&lt;/code&gt; ，&lt;code&gt;x&lt;/code&gt;退出QEMU，找到&lt;code&gt;syscall&lt;/code&gt;函数，修改&lt;code&gt;debug&lt;/code&gt;为&lt;code&gt;debug_if&lt;/code&gt;，并指定过滤条件，作用是只打印hello进程的syscall&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -441,14 +441,14 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;4.png&#34; style=&#34;width: 90%;&#34; /&gt;
-&lt;p&gt;可以注意到这里的日志和上一步用户级模拟输出的日志是一样的。在之后的开发中，因为 QEMU 用户级模拟最终还是依赖宿主 Linux 来处理 syscall，因此可以作为基准，和自己开发的系统中生成的日志进行对比来找到bug&lt;/p&gt;
+&lt;p&gt;可以注意到这里的日志和上一步用户级模拟输出的日志是一样的。在之后的开发中，因为QEMU用户级模拟最终还是依赖宿主Linux来处理syscall，因此可以作为基准，和自己开发的系统中生成的日志进行对比来找到bug&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;注意：每次修改构建参数之前都要执行&lt;code&gt;make clean&lt;/code&gt;，否则可能出现旧缓存导致的错误&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;h3 id=&#34;gdb-调试&#34;&gt;GDB 调试
+&lt;h3 id=&#34;gdb调试&#34;&gt;GDB调试
 &lt;/h3&gt;&lt;p&gt;GDB是重要的调试程序，对于开发中的排错非常实用&lt;/p&gt;
 &lt;h4 id=&#34;启动&#34;&gt;启动
-&lt;/h4&gt;&lt;p&gt;启动调试版 QEMU，执行后系统会暂停等待 GDB 连接&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;启动调试版QEMU，执行后系统会暂停等待GDB连接&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -469,7 +469,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;gdb-multiarch
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;进行连接，成功后 GDB 就接管了 QEMU 里的 CPU&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;进行连接，成功后GDB就接管了QEMU里的CPU&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -491,7 +491,7 @@
 &lt;p&gt;查看当前源码位置：&lt;code&gt;list&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;查看变量：&lt;code&gt;p 变量名&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;查看内存：&lt;code&gt;x/16x 地址&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;退出 GDB：&lt;code&gt;q&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;退出GDB：&lt;code&gt;q&lt;/code&gt;&lt;/p&gt;
 &lt;h4 id=&#34;实战&#34;&gt;实战
 &lt;/h4&gt;&lt;p&gt;启动系统后看到下面的输出，意思是系统最初的用户进程&lt;code&gt;init0&lt;/code&gt;退出了，所以内核报错后停止&lt;/p&gt;
 &lt;img src=&#34;5.png&#34; style=&#34;width: 80%;&#34; /&gt;
@@ -526,8 +526,8 @@
 &lt;/div&gt;&lt;p&gt;可以找到&lt;code&gt;#define USER0 &amp;quot;masquerade&amp;quot;&lt;/code&gt;，这就是问题所在&lt;/p&gt;
 &lt;img src=&#34;13.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;p&gt;正常情况下，系统启动时第一个运行的用户程序应该是&lt;code&gt;#define USER0 &amp;quot;init0&amp;quot;&lt;/code&gt;，但现在被改成了&lt;code&gt;masquerade&lt;/code&gt;，所以系统启动后实际执行了这个程序。它就是实验故意放进去的假程序，不会正常启动系统，而是输出提示然后退出&lt;/p&gt;
-&lt;p&gt;问题在于第一个用户进程是不能随便退出的。对于操作系统来说，kernel 虽然启动完成，但用户态环境还没有真正建立起来。第一个用户进程就像整个用户空间的根节点，一旦它退出，后面所有东西都没法继续运行。所以系统看到它退出就会直接停止运行，报错&lt;code&gt;panic: init exiting&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;在 Linux 中也是一样，启动后会有一个最初的用户进程，一般是 init 或 systemd， PID 永远是 1。如果它异常退出，Linux 就会认为系统发生错误&lt;/p&gt;
+&lt;p&gt;问题在于第一个用户进程是不能随便退出的。对于操作系统来说，kernel虽然启动完成，但用户态环境还没有真正建立起来。第一个用户进程就像整个用户空间的根节点，一旦它退出，后面所有东西都没法继续运行。所以系统看到它退出就会直接停止运行，报错&lt;code&gt;panic: init exiting&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;在Linux中也是一样，启动后会有一个最初的用户进程，一般是init或systemd， PID永远是1。如果它异常退出，Linux就会认为系统发生错误&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;第一个用户进程不能退出，否则系统将失去整个用户态环境&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -607,7 +607,7 @@
 &lt;li&gt;返回地址&lt;code&gt;Return Address，RA&lt;/code&gt;：当前函数执行结束后，程序应该返回继续执行的位置&lt;/li&gt;
 &lt;li&gt;帧指针&lt;code&gt;Frame Pointer，FP&lt;/code&gt;：当前栈帧的基准位置，用来形成函数调用链，方便回溯&lt;/li&gt;
 &lt;li&gt;局部变量&lt;code&gt;Local Variables&lt;/code&gt;：当前函数内部的临时变量&lt;/li&gt;
-&lt;li&gt;寄存器值&lt;code&gt;Saved Registers&lt;/code&gt;：函数调用前需要暂时保存的寄存器值，用于之后恢复 CPU 状态&lt;/li&gt;
+&lt;li&gt;寄存器值&lt;code&gt;Saved Registers&lt;/code&gt;：函数调用前需要暂时保存的寄存器值，用于之后恢复CPU状态&lt;/li&gt;
 &lt;li&gt;函数参数&lt;code&gt;Function Arguments&lt;/code&gt;：传递给当前函数的输入数据&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;调用结束后，这个栈帧就会弹出。backtrace这个操作本质就是通过当前函数保存的fp，来向上一级级的遍历，最终找到完整的调用链条，并输出链条中每个函数的返回地址，也就是&lt;code&gt;ra(bar)&lt;/code&gt;、&lt;code&gt;ra(foo)&lt;/code&gt;、&lt;code&gt;ra(main)&lt;/code&gt;&lt;/p&gt;
@@ -621,12 +621,12 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;gcc hello.c -g -o hello
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;gcc hello.c -g -o hello
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;27.png&#34; style=&#34;width: 90%;&#34; /&gt;
 &lt;h4 id=&#34;函数实现&#34;&gt;函数实现
-&lt;/h4&gt;&lt;p&gt;在 &lt;code&gt;src/utils.c&lt;/code&gt;中加入 &lt;code&gt;backtrace&lt;/code&gt; 函数，这个文件存放的是内核调试工具&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;在&lt;code&gt;src/utils.c&lt;/code&gt;中加入&lt;code&gt;backtrace&lt;/code&gt;函数，这个文件存放的是内核调试工具&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
@@ -699,9 +699,9 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;}&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;RISC-V 栈帧布局：&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;RISC-V栈帧布局：&lt;/p&gt;
 &lt;img src=&#34;44.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;在RISC-V中，s0寄存器用于存储fp，因此首先通过&lt;code&gt;asm volatile(&amp;quot;mv %0, s0&amp;quot; : &amp;quot;=r&amp;quot;(fp));&lt;/code&gt;读取s0寄存器来获取当前函数栈帧的地址。一个栈帧中存储着两个fp，分别是自己的存储在&lt;code&gt;s0&lt;/code&gt;，和上一个函数的存储在&lt;code&gt;fp-16&lt;/code&gt;。fp 在栈帧中是一个固定的锚点，ra和调用者的fp都是以fp为位置基准存储，所以能通过地址偏移来访问到&lt;/p&gt;
+&lt;p&gt;在RISC-V中，s0寄存器用于存储fp，因此首先通过&lt;code&gt;asm volatile(&amp;quot;mv %0, s0&amp;quot; : &amp;quot;=r&amp;quot;(fp));&lt;/code&gt;读取s0寄存器来获取当前函数栈帧的地址。一个栈帧中存储着两个fp，分别是自己的存储在&lt;code&gt;s0&lt;/code&gt;，和上一个函数的存储在&lt;code&gt;fp-16&lt;/code&gt;。fp在栈帧中是一个固定的锚点，ra和调用者的fp都是以fp为位置基准存储，所以能通过地址偏移来访问到&lt;/p&gt;
 &lt;p&gt;为了防止函数一直向上寻找，超过当前进程的栈的地址范围导致崩溃，需要获取栈顶和栈底地址，其中：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;
@@ -776,7 +776,7 @@
 &lt;/h3&gt;&lt;blockquote&gt;
 &lt;p&gt;脚本无法执行，报错&lt;code&gt;Permission denied&lt;/code&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;&lt;strong&gt;原因&lt;/strong&gt;：在 Linux 中当前脚本没有执行权，从 Windows 解压复制或者 git 拉取的脚本经常出现这个问题&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;原因&lt;/strong&gt;：在Linux中当前脚本没有执行权，从Windows解压复制或者git拉取的脚本经常出现这个问题&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;解决方法&lt;/strong&gt;：&lt;code&gt;chmod +x&lt;/code&gt;增加权限&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
@@ -790,37 +790,37 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;7.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;blockquote&gt;
-&lt;p&gt;GDB 找不到文件，报错&lt;code&gt;build/kernel无法找到目标文件&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;GDB找不到文件，报错&lt;code&gt;build/kernel无法找到目标文件&lt;/code&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;&lt;strong&gt;原因&lt;/strong&gt;：GDB运行在家目录，而文件在实验目录中&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;解决方法&lt;/strong&gt;：进入实验目录再执行 GDB&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;解决方法&lt;/strong&gt;：进入实验目录再执行GDB&lt;/p&gt;
 &lt;img src=&#34;8.png&#34; style=&#34;width: 70%;&#34; /&gt;
 &lt;blockquote&gt;
-&lt;p&gt;内核编译完成后无限循环输出 &lt;code&gt;--- Backtrace Start ---&lt;/code&gt; 和 &lt;code&gt;--- Backtrace End ---&lt;/code&gt;，中间不规律夹杂地址&lt;/p&gt;
+&lt;p&gt;内核编译完成后无限循环输出&lt;code&gt;--- Backtrace Start ---&lt;/code&gt;和&lt;code&gt;--- Backtrace End ---&lt;/code&gt;，中间不规律夹杂地址&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;&lt;strong&gt;原因&lt;/strong&gt;：把 &lt;code&gt;backtrace()&lt;/code&gt; 放到了 &lt;code&gt;proc.c&lt;/code&gt;的&lt;code&gt;myproc()&lt;/code&gt; 中。&lt;code&gt;myproc()&lt;/code&gt; 一般用于获取当前正在运行的进程PCB，会被内核路高频甚至嵌套调用，而且不同调用路径进入 myproc 的栈深度不同，才会出现这种情况&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;解决方法&lt;/strong&gt;：将 &lt;code&gt;backtrace()&lt;/code&gt; 放到调用可控的syscall函数中&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;原因&lt;/strong&gt;：把&lt;code&gt;backtrace()&lt;/code&gt;放到了&lt;code&gt;proc.c&lt;/code&gt;的&lt;code&gt;myproc()&lt;/code&gt;中。&lt;code&gt;myproc()&lt;/code&gt;一般用于获取当前正在运行的进程PCB，会被内核路高频甚至嵌套调用，而且不同调用路径进入myproc的栈深度不同，才会出现这种情况&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;解决方法&lt;/strong&gt;：将&lt;code&gt;backtrace()&lt;/code&gt;放到调用可控的syscall函数中&lt;/p&gt;
 &lt;img src=&#34;30.png&#34; style=&#34;width: 30%;&#34; /&gt;
 &lt;blockquote&gt;
-&lt;p&gt;编译完成后，进入系统前报错 &lt;code&gt;panic: kerneltrap&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;编译完成后，进入系统前报错&lt;code&gt;panic: kerneltrap&lt;/code&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;&lt;strong&gt;原因&lt;/strong&gt;：把 &lt;code&gt;backtrace()&lt;/code&gt; 放到了 &lt;code&gt;proc.c&lt;/code&gt;的&lt;code&gt;user0_init()&lt;/code&gt; 中，导致第一个用户进程还没有创建完成，栈信息还不稳定的时候就被调用。而backtrace依赖完整的栈，调用过程中可能会非法访问，从而触发了异常直接退出&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;解决方法&lt;/strong&gt;：将 &lt;code&gt;backtrace()&lt;/code&gt; 放到栈稳定后才被调用的syscall函数中&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;原因&lt;/strong&gt;：把&lt;code&gt;backtrace()&lt;/code&gt;放到了&lt;code&gt;proc.c&lt;/code&gt;的&lt;code&gt;user0_init()&lt;/code&gt;中，导致第一个用户进程还没有创建完成，栈信息还不稳定的时候就被调用。而backtrace依赖完整的栈，调用过程中可能会非法访问，从而触发了异常直接退出&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;解决方法&lt;/strong&gt;：将&lt;code&gt;backtrace()&lt;/code&gt;放到栈稳定后才被调用的syscall函数中&lt;/p&gt;
 &lt;img src=&#34;28.png&#34; style=&#34;width: 60%;&#34; /&gt;
 &lt;blockquote&gt;
 &lt;p&gt;编译成功但不打印地址，没有任何输出&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;&lt;strong&gt;原因&lt;/strong&gt;：为了防止打印次数过多，设置了过滤条件 &lt;code&gt;if (p &amp;amp;&amp;amp; p-&amp;gt;pid &amp;gt; 2 &amp;amp;&amp;amp; num == 1) { backtrace(); }&lt;/code&gt;），但条件太严格导致所有输出都被过滤掉了&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;原因&lt;/strong&gt;：为了防止打印次数过多，设置了过滤条件&lt;code&gt;if (p &amp;amp;&amp;amp; p-&amp;gt;pid &amp;gt; 2 &amp;amp;&amp;amp; num == 1) { backtrace(); }&lt;/code&gt;），但条件太严格导致所有输出都被过滤掉了&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;解决方法&lt;/strong&gt;：修改过滤规则，采用计数打印，打印一次就结束&lt;/p&gt;
 &lt;img src=&#34;29.png&#34; style=&#34;width: 60%;&#34; /&gt;
 &lt;blockquote&gt;
 &lt;p&gt;内核编译成功，输出正常，但输出次数过多&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;&lt;strong&gt;原因&lt;/strong&gt;：虽然把 &lt;code&gt;backtrace()&lt;/code&gt; 放到了正确的位置，但&lt;code&gt;syscall()&lt;/code&gt;本身会被多次调用，比如欢迎语句的输出，导致输出一个字符就执行一次backtrace&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;原因&lt;/strong&gt;：虽然把&lt;code&gt;backtrace()&lt;/code&gt;放到了正确的位置，但&lt;code&gt;syscall()&lt;/code&gt;本身会被多次调用，比如欢迎语句的输出，导致输出一个字符就执行一次backtrace&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;解决方法&lt;/strong&gt;：添加过滤规则，计数打印，打印一次就结束&lt;/p&gt;
 &lt;img src=&#34;31.png&#34; style=&#34;width: 30%;&#34; /&gt;
 &lt;h2 id=&#34;系统调用&#34;&gt;系统调用
-&lt;/h2&gt;&lt;p&gt;用户程序没有权限直接访问内核，只能通过 syscall 对内核执行操作。系统调用也就是用户态通过ecall陷入内核，内核根据syscall号调用对应函数，然后返回结果&lt;/p&gt;
+&lt;/h2&gt;&lt;p&gt;用户程序没有权限直接访问内核，只能通过syscall对内核执行操作。系统调用也就是用户态通过ecall陷入内核，内核根据syscall号调用对应函数，然后返回结果&lt;/p&gt;
 &lt;h3 id=&#34;基础调用&#34;&gt;基础调用
 &lt;/h3&gt;&lt;h4 id=&#34;调用表&#34;&gt;调用表
 &lt;/h4&gt;&lt;p&gt;首先分配系统调用号，打开&lt;code&gt;entry/syscall.tbl&lt;/code&gt;文件，在尾部添加三列数据&lt;/p&gt;
@@ -833,24 +833,24 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;666&lt;/code&gt; 是系统调用号，必须是唯一的&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;echo&lt;/code&gt; 是 syscall 名称&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;sys_echo&lt;/code&gt; 是最终调用的内核函数&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;666&lt;/code&gt;是系统调用号，必须是唯一的&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;echo&lt;/code&gt;是syscall名称&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;sys_echo&lt;/code&gt;是最终调用的内核函数&lt;/li&gt;
 &lt;/ul&gt;
 &lt;img src=&#34;16.png&#34; style=&#34;width: 40%;&#34; /&gt;
-&lt;p&gt;之后构建脚本会自动生成 syscall 分发表，也就是一个函数指针数组&lt;/p&gt;
+&lt;p&gt;之后构建脚本会自动生成syscall分发表，也就是一个函数指针数组&lt;/p&gt;
 &lt;h4 id=&#34;获取字符串并打印&#34;&gt;获取字符串并打印
 &lt;/h4&gt;&lt;p&gt;构建系统时会自动生成系统调用的声明，所以直接实现系统调用即可。在内核源码目录编辑&lt;code&gt;src/sys_echo.c&lt;/code&gt;，写入代码来进行实现&lt;/p&gt;
-&lt;p&gt;其中有关地址与内存的部分需要用到&lt;code&gt;argint&lt;/code&gt;、&lt;code&gt;argaddr&lt;/code&gt; 、 &lt;code&gt;copy_from_user&lt;/code&gt; 函数，因此先查找它们的定义，可以看到：&lt;/p&gt;
+&lt;p&gt;其中有关地址与内存的部分需要用到&lt;code&gt;argint&lt;/code&gt;、&lt;code&gt;argaddr&lt;/code&gt; 、 &lt;code&gt;copy_from_user&lt;/code&gt;函数，因此先查找它们的定义，可以看到：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;code&gt;argint(int n, int *ip)&lt;/code&gt; ：从 syscall 参数中取出第 &lt;code&gt;n&lt;/code&gt; 个参数，并按整数保存到 &lt;code&gt;ip&lt;/code&gt; 指向的位置&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;argint(int n, int *ip)&lt;/code&gt; ：从syscall参数中取出第&lt;code&gt;n&lt;/code&gt;个参数，并按整数保存到&lt;code&gt;ip&lt;/code&gt;指向的位置&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;code&gt;argaddr(int n, uint64_t *ip)&lt;/code&gt; ：从 syscall 参数中取出第 &lt;code&gt;n&lt;/code&gt; 个参数，并按用户态虚拟地址保存到 &lt;code&gt;ip&lt;/code&gt; 指向的位置&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;argaddr(int n, uint64_t *ip)&lt;/code&gt; ：从syscall参数中取出第&lt;code&gt;n&lt;/code&gt;个参数，并按用户态虚拟地址保存到&lt;code&gt;ip&lt;/code&gt;指向的位置&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;code&gt;copy_from_user(void *to, uint64_t from, size_t len)&lt;/code&gt;： 在内核态无法直接访问用户态的指针，因为用户页表和内核页表不一样，用户传入的是虚拟地址，这时候就要用到&lt;code&gt;copy_from_user()&lt;/code&gt;来拷贝内存。先用 &lt;code&gt;argaddr&lt;/code&gt; 取出用户地址，再用 &lt;code&gt;copy_from_user&lt;/code&gt; 把用户态虚拟地址从 &lt;code&gt;from&lt;/code&gt; 开始的 &lt;code&gt;len&lt;/code&gt; 字节数据复制到内核缓冲区 &lt;code&gt;to&lt;/code&gt; 中，代码中对应的是&lt;code&gt;buf&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;copy_from_user(void *to, uint64_t from, size_t len)&lt;/code&gt;： 在内核态无法直接访问用户态的指针，因为用户页表和内核页表不一样，用户传入的是虚拟地址，这时候就要用到&lt;code&gt;copy_from_user()&lt;/code&gt;来拷贝内存。先用&lt;code&gt;argaddr&lt;/code&gt;取出用户地址，再用&lt;code&gt;copy_from_user&lt;/code&gt;把用户态虚拟地址从&lt;code&gt;from&lt;/code&gt;开始的&lt;code&gt;len&lt;/code&gt;字节数据复制到内核缓冲区&lt;code&gt;to&lt;/code&gt;中，代码中对应的是&lt;code&gt;buf&lt;/code&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;完整代码如下：&lt;/p&gt;
@@ -931,7 +931,7 @@
 &lt;/div&gt;&lt;p&gt;可以看到这里的函数&lt;code&gt;uint64_t sys_echo()&lt;/code&gt;并没有参数，这是因为系统调用和普通的用户态程序不一样&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;用户态程序实现函数的过程是先把参数的值存进寄存器，跳转到函数执行，这时候再从寄存器取出值&lt;/li&gt;
-&lt;li&gt;系统调用是在用户执行syscall后，参数被放入寄存器。调用号会被放进 &lt;code&gt;a7&lt;/code&gt; 寄存器，后面的参数会依次放进 &lt;code&gt;a0&lt;/code&gt; &lt;code&gt;a1&lt;/code&gt; 等寄存器。然后用户态执行 &lt;code&gt;ecall&lt;/code&gt; ，CPU 触发异常进入内核。在CPU 陷入内核时，这些寄存器内容，也就是上下文会被保存到&lt;code&gt;trapframe&lt;/code&gt;里用于之后恢复进程，&lt;code&gt;argaddr(0, &amp;amp;user_ptr)&lt;/code&gt;就是在从这里取出第0个参数解析成地址，&lt;code&gt;argint(1, &amp;amp;len)&lt;/code&gt;就是取出第一个参数解析成int。在系统调用完成后，返回值被存入寄存器，用户态寄存器恢复，CPU回到用户态&lt;/li&gt;
+&lt;li&gt;系统调用是在用户执行syscall后，参数被放入寄存器。调用号会被放进&lt;code&gt;a7&lt;/code&gt;寄存器，后面的参数会依次放进&lt;code&gt;a0&lt;/code&gt; &lt;code&gt;a1&lt;/code&gt;等寄存器。然后用户态执行&lt;code&gt;ecall&lt;/code&gt; ，CPU触发异常进入内核。在CPU陷入内核时，这些寄存器内容，也就是上下文会被保存到&lt;code&gt;trapframe&lt;/code&gt;里用于之后恢复进程，&lt;code&gt;argaddr(0, &amp;amp;user_ptr)&lt;/code&gt;就是在从这里取出第0个参数解析成地址，&lt;code&gt;argint(1, &amp;amp;len)&lt;/code&gt;就是取出第一个参数解析成int。在系统调用完成后，返回值被存入寄存器，用户态寄存器恢复，CPU回到用户态&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;完成后修改&lt;code&gt;src/Makefile&lt;/code&gt;，添加下面的代码来将函数链接到内核，否则虽然代码存在但内核无法找到&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -987,17 +987,17 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;blockquote&gt;
-&lt;p&gt;这里不能输入&lt;code&gt;test_echo.c&lt;/code&gt;，因为&lt;code&gt;.c&lt;/code&gt; 是源码文件，内核只能执行 ELF 可执行文件，如果输入源码文件，内核尝试把文本文件当 ELF 加载，会出现&lt;code&gt;execvp failure&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;这里不能输入&lt;code&gt;test_echo.c&lt;/code&gt;，因为&lt;code&gt;.c&lt;/code&gt;是源码文件，内核只能执行ELF可执行文件，如果输入源码文件，内核尝试把文本文件当ELF加载，会出现&lt;code&gt;execvp failure&lt;/code&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;如果正常，会输出&lt;code&gt;Hello Navi&lt;/code&gt;，也就是刚刚代码中定义的值，说明系统调用成功&lt;/p&gt;
 &lt;img src=&#34;17.png&#34; style=&#34;width: 55%;&#34; /&gt;
 &lt;h3 id=&#34;trace系统调用&#34;&gt;trace系统调用
-&lt;/h3&gt;&lt;p&gt;&lt;code&gt;trace&lt;/code&gt; 的作用是监听指定的 syscall 的执行，比如用户执行&lt;code&gt;trace(syscall_num)&lt;/code&gt;，内核会监控当前进程之后的系统调用，如果执行了&lt;code&gt;syscall_num&lt;/code&gt;对应的系统调用，就输出相关信息。这个进程的子进程也会继承监听项&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;&lt;code&gt;trace&lt;/code&gt;的作用是监听指定的syscall的执行，比如用户执行&lt;code&gt;trace(syscall_num)&lt;/code&gt;，内核会监控当前进程之后的系统调用，如果执行了&lt;code&gt;syscall_num&lt;/code&gt;对应的系统调用，就输出相关信息。这个进程的子进程也会继承监听项&lt;/p&gt;
 &lt;h4 id=&#34;pcb增加字段&#34;&gt;PCB增加字段
 &lt;/h4&gt;&lt;blockquote&gt;
-&lt;p&gt;PCB就是操作系统用来管理一个进程状态的数据结构，里面会放入这个进程的一系列信息，每个进程都有自己独立的 PCB。系统调用的监听状态需要保存在 PCB 里，PCB在源码中的位置是&lt;code&gt;proc&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;PCB就是操作系统用来管理一个进程状态的数据结构，里面会放入这个进程的一系列信息，每个进程都有自己独立的PCB。系统调用的监听状态需要保存在PCB里，PCB在源码中的位置是&lt;code&gt;proc&lt;/code&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;打开 &lt;code&gt;include/kernel/proc.h&lt;/code&gt;，找到 &lt;code&gt;struct proc&lt;/code&gt; 结构体，在最后一行添加系统调用号的字段。这里相当于每个进程的PCB里面新增了一个字段，让保存的状态里多一个监听号&lt;/p&gt;
+&lt;p&gt;打开&lt;code&gt;include/kernel/proc.h&lt;/code&gt;，找到&lt;code&gt;struct proc&lt;/code&gt;结构体，在最后一行添加系统调用号的字段。这里相当于每个进程的PCB里面新增了一个字段，让保存的状态里多一个监听号&lt;/p&gt;
 &lt;img src=&#34;19.png&#34; style=&#34;width: 40%;&#34; /&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
@@ -1019,8 +1019,8 @@
 &lt;/h4&gt;&lt;blockquote&gt;
 &lt;p&gt;主要实现&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;&lt;em&gt;打开 &lt;code&gt;src/kernel/syscall.c&lt;/code&gt;，进行两处修改&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;文件末尾添加 &lt;code&gt;sys_trace&lt;/code&gt;函数，当用户态执行&lt;code&gt;trace(num)&lt;/code&gt;时，&lt;code&gt;num&lt;/code&gt;就会被写入当前进程PCB的&lt;code&gt;traced_syscall&lt;/code&gt;部分&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;打开&lt;code&gt;src/kernel/syscall.c&lt;/code&gt;，进行两处修改&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;文件末尾添加&lt;code&gt;sys_trace&lt;/code&gt;函数，当用户态执行&lt;code&gt;trace(num)&lt;/code&gt;时，&lt;code&gt;num&lt;/code&gt;就会被写入当前进程PCB的&lt;code&gt;traced_syscall&lt;/code&gt;部分&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
@@ -1097,7 +1097,7 @@
 &lt;/div&gt;&lt;blockquote&gt;
 &lt;p&gt;调用表注册&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;系统调用需要一个唯一的 &lt;code&gt;syscall number&lt;/code&gt;，用户态会通过这个编号告诉内核要调用哪个系统调用&lt;/p&gt;
+&lt;p&gt;系统调用需要一个唯一的&lt;code&gt;syscall number&lt;/code&gt;，用户态会通过这个编号告诉内核要调用哪个系统调用&lt;/p&gt;
 &lt;p&gt;在&lt;code&gt;entry/syscall.tbl&lt;/code&gt;中添加调用表项，来注册524号系统调用&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
@@ -1110,7 +1110,7 @@
 &lt;/div&gt;&lt;blockquote&gt;
 &lt;p&gt;子进程继承&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;trace 有一个性质是子进程会继承监听状态，实现函数在&lt;code&gt;src/kernel/clone.c&lt;/code&gt; 中。找到把父进程&lt;code&gt;p&lt;/code&gt;的属性复制给子进程&lt;code&gt;np&lt;/code&gt;的代码&lt;code&gt;np-&amp;gt;parent = p;&lt;/code&gt;，在这句之后，函数返回之前加上这一行：&lt;/p&gt;
+&lt;p&gt;trace有一个性质是子进程会继承监听状态，实现函数在&lt;code&gt;src/kernel/clone.c&lt;/code&gt;中。找到把父进程&lt;code&gt;p&lt;/code&gt;的属性复制给子进程&lt;code&gt;np&lt;/code&gt;的代码&lt;code&gt;np-&amp;gt;parent = p;&lt;/code&gt;，在这句之后，函数返回之前加上这一行：&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1120,10 +1120,10 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;26.png&#34; style=&#34;width: 70%;&#34; /&gt;
-&lt;p&gt;现在这样只能监听一个系统调用，因为 PCB 里只保存了一个 &lt;code&gt;int traced_syscall&lt;/code&gt;。如果想同时监听多个系统调用，可以把它改成数组来存储监听号&lt;/p&gt;
+&lt;p&gt;现在这样只能监听一个系统调用，因为PCB里只保存了一个&lt;code&gt;int traced_syscall&lt;/code&gt;。如果想同时监听多个系统调用，可以把它改成数组来存储监听号&lt;/p&gt;
 &lt;h4 id=&#34;用户态调用&#34;&gt;用户态调用
 &lt;/h4&gt;&lt;blockquote&gt;
-&lt;p&gt;在 Linux 中，一般会在用户态头文件&lt;code&gt;user/include/unistd.h&lt;/code&gt;末尾添加声明&lt;/p&gt;
+&lt;p&gt;在Linux中，一般会在用户态头文件&lt;code&gt;user/include/unistd.h&lt;/code&gt;末尾添加声明&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1139,8 +1139,8 @@
 &lt;li&gt;&lt;code&gt;trace()&lt;/code&gt; ：用户态声明trace函数&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;这个环境没有 libc 提供标准的封装，所以用户态不能直接调用普通的 &lt;code&gt;trace()&lt;/code&gt;，需要自己封装一个trace函数发起syscall。也就是手动把 524 和监听目标分别放进a7和a0寄存器，然后触发 &lt;code&gt;ecall&lt;/code&gt; 进入内核，通过a0寄存器返回系统调用的返回值&lt;/p&gt;
-&lt;p&gt;编辑 &lt;code&gt;user/src/init0.c&lt;/code&gt; ，在开头&lt;code&gt;void __run(char *argv[]);&lt;/code&gt;后面添加下面的代码&lt;/p&gt;
+&lt;p&gt;这个环境没有libc提供标准的封装，所以用户态不能直接调用普通的&lt;code&gt;trace()&lt;/code&gt;，需要自己封装一个trace函数发起syscall。也就是手动把524和监听目标分别放进a7和a0寄存器，然后触发&lt;code&gt;ecall&lt;/code&gt;进入内核，通过a0寄存器返回系统调用的返回值&lt;/p&gt;
+&lt;p&gt;编辑&lt;code&gt;user/src/init0.c&lt;/code&gt; ，在开头&lt;code&gt;void __run(char *argv[]);&lt;/code&gt;后面添加下面的代码&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
@@ -1241,11 +1241,11 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;20.png&#34; style=&#34;width: 60%;&#34; /&gt;
 &lt;h3 id=&#34;用户态上下文&#34;&gt;用户态上下文
-&lt;/h3&gt;&lt;p&gt;用户态上下文就是用户程序运行时的寄存器状态。用户程序进入内核态时，CPU 需要保存这些状态，否则内核处理完成后就无法回到原来的用户程序继续执行&lt;/p&gt;
-&lt;p&gt;每个进程的 PCB 中都有一个 &lt;code&gt;trapframe&lt;/code&gt; 指针。用户态陷入内核时，会先把寄存器信息保存到这里，之后内核可以通过 &lt;code&gt;trapframe&lt;/code&gt; 读取或修改用户程序的上下文&lt;/p&gt;
-&lt;p&gt;这里要做的是让用户程序故意触发一次非法内存访问，然后在内核中查看它触发异常时的上下文。之后再修改 &lt;code&gt;trapframe&lt;/code&gt; 中保存的返回地址，让程序跳过异常指令继续执行&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;用户态上下文就是用户程序运行时的寄存器状态。用户程序进入内核态时，CPU需要保存这些状态，否则内核处理完成后就无法回到原来的用户程序继续执行&lt;/p&gt;
+&lt;p&gt;每个进程的PCB中都有一个&lt;code&gt;trapframe&lt;/code&gt;指针。用户态陷入内核时，会先把寄存器信息保存到这里，之后内核可以通过&lt;code&gt;trapframe&lt;/code&gt;读取或修改用户程序的上下文&lt;/p&gt;
+&lt;p&gt;这里要做的是让用户程序故意触发一次非法内存访问，然后在内核中查看它触发异常时的上下文。之后再修改&lt;code&gt;trapframe&lt;/code&gt;中保存的返回地址，让程序跳过异常指令继续执行&lt;/p&gt;
 &lt;h4 id=&#34;触发异常&#34;&gt;触发异常
-&lt;/h4&gt;&lt;p&gt;在 &lt;code&gt;user/src/context_test.c&lt;/code&gt; 中写入测试程序。地址 &lt;code&gt;0&lt;/code&gt; 没有映射到合法内存，所以会触发&lt;code&gt;page fault&lt;/code&gt;异常，从而使用户程序陷入内核态&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;在&lt;code&gt;user/src/context_test.c&lt;/code&gt;中写入测试程序。地址&lt;code&gt;0&lt;/code&gt;没有映射到合法内存，所以会触发&lt;code&gt;page fault&lt;/code&gt;异常，从而使用户程序陷入内核态&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
@@ -1274,7 +1274,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;}&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;在 &lt;code&gt;user/src/init0.c&lt;/code&gt; 中运行它&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;在&lt;code&gt;user/src/init0.c&lt;/code&gt;中运行它&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1288,10 +1288,10 @@
 &lt;li&gt;&lt;code&gt;epc&lt;/code&gt; ：触发异常时用户程序正在执行的指令地址&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;va&lt;/code&gt; ：导致异常的虚拟地址&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;说明用户程序在 &lt;code&gt;0x100d8&lt;/code&gt; 处执行指令时，访问了虚拟地址 &lt;code&gt;0&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;说明用户程序在&lt;code&gt;0x100d8&lt;/code&gt;处执行指令时，访问了虚拟地址&lt;code&gt;0&lt;/code&gt;&lt;/p&gt;
 &lt;img src=&#34;65.png&#34; style=&#34;width: 80%;&#34; /&gt;
 &lt;h4 id=&#34;打印用户态上下文&#34;&gt;打印用户态上下文
-&lt;/h4&gt;&lt;p&gt;打开 &lt;code&gt;src/kernel/trap.c&lt;/code&gt;，在 &lt;code&gt;usertrap()&lt;/code&gt; 的 &lt;code&gt;when_pagefault&lt;/code&gt; 中加入打印：&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;打开&lt;code&gt;src/kernel/trap.c&lt;/code&gt;，在&lt;code&gt;usertrap()&lt;/code&gt;的&lt;code&gt;when_pagefault&lt;/code&gt;中加入打印：&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
@@ -1332,9 +1332,9 @@
 &lt;li&gt;&lt;code&gt;ra: 100d0&lt;/code&gt;：函数返回地址，表示函数调用返回后应该继续执行的位置&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;a0-a5&lt;/code&gt;：参数寄存器&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;这里最重要的是 &lt;code&gt;pc&lt;/code&gt;，和前面异常信息里的 &lt;code&gt;epc 0x100d8&lt;/code&gt;一样，都记录异常指令的地址&lt;/p&gt;
+&lt;p&gt;这里最重要的是&lt;code&gt;pc&lt;/code&gt;，和前面异常信息里的&lt;code&gt;epc 0x100d8&lt;/code&gt;一样，都记录异常指令的地址&lt;/p&gt;
 &lt;h4 id=&#34;查看异常指令&#34;&gt;查看异常指令
-&lt;/h4&gt;&lt;p&gt;一般使用反汇编来debug。反汇编就是把编译后的机器指令重新翻译成汇编代码，同时显示每条指令所在的地址。用户程序编译后会放在 &lt;code&gt;build/user_prog&lt;/code&gt; 目录中，可以用 &lt;code&gt;objdump&lt;/code&gt; 进行反汇编，来查看 &lt;code&gt;0x100d8&lt;/code&gt; 对应的指令&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;一般使用反汇编来debug。反汇编就是把编译后的机器指令重新翻译成汇编代码，同时显示每条指令所在的地址。用户程序编译后会放在&lt;code&gt;build/user_prog&lt;/code&gt;目录中，可以用&lt;code&gt;objdump&lt;/code&gt;进行反汇编，来查看&lt;code&gt;0x100d8&lt;/code&gt;对应的指令&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1343,7 +1343,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;riscv64-unknown-elf-objdump -S build/user_prog/context_test &amp;gt; disasm.S
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;搜索刚刚定位到的异常地址，同时显示它前后各 10 行&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;搜索刚刚定位到的异常地址，同时显示它前后各10行&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1369,16 +1369,16 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;li a4,0&lt;/code&gt;：把地址 &lt;code&gt;0&lt;/code&gt; 保存到 &lt;code&gt;a4&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;li a5,-1&lt;/code&gt;：把 &lt;code&gt;0xff&lt;/code&gt; 保存到 &lt;code&gt;a5&lt;/code&gt; 的低 8 位。64 位下 &lt;code&gt;-1&lt;/code&gt; 表示为 &lt;code&gt;0xffffffffffffffff&lt;/code&gt;，它的低 8 位就是 &lt;code&gt;0xff&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;sb a5,0(a4)&lt;/code&gt;：把 &lt;code&gt;a5&lt;/code&gt; 的低 8 位写入 &lt;code&gt;a4&lt;/code&gt; 指向的地址，也就是向地址 &lt;code&gt;0&lt;/code&gt; 写入 &lt;code&gt;0xff&lt;/code&gt;。地址 &lt;code&gt;0&lt;/code&gt;不能访问，所以在这里触发异常。&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;li a4,0&lt;/code&gt;：把地址&lt;code&gt;0&lt;/code&gt;保存到&lt;code&gt;a4&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;li a5,-1&lt;/code&gt;：把&lt;code&gt;0xff&lt;/code&gt;保存到&lt;code&gt;a5&lt;/code&gt;的低8位。64位下&lt;code&gt;-1&lt;/code&gt;表示为&lt;code&gt;0xffffffffffffffff&lt;/code&gt;，它的低8位就是&lt;code&gt;0xff&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;sb a5,0(a4)&lt;/code&gt;：把&lt;code&gt;a5&lt;/code&gt;的低8位写入&lt;code&gt;a4&lt;/code&gt;指向的地址，也就是向地址&lt;code&gt;0&lt;/code&gt;写入&lt;code&gt;0xff&lt;/code&gt;。地址&lt;code&gt;0&lt;/code&gt;不能访问，所以在这里触发异常。&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;auipc a0,0x4&lt;/code&gt;：异常指令的下一条指令&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;整体来看，a4保存地址，a5保存数据，异常指令进行写入，然后触发&lt;code&gt;page fault&lt;/code&gt;。异常信息中的&lt;code&gt;epc 0x100d8 va 0&lt;/code&gt;也正好和反汇编结果对应&lt;/p&gt;
 &lt;h4 id=&#34;跳过异常指令&#34;&gt;跳过异常指令
-&lt;/h4&gt;&lt;p&gt;发生异常后如果不做任何改动，程序返回用户态时， CPU根据 &lt;code&gt;trapframe&lt;/code&gt; 中保存的 &lt;code&gt;pc/epc&lt;/code&gt; 继续运行，&lt;code&gt;0x100d8&lt;/code&gt;会被再次执行，触发相同异常&lt;/p&gt;
-&lt;p&gt;解决这个问题的方法是对&lt;code&gt;epc&lt;/code&gt;进行修改。非法指令在 &lt;code&gt;0x100d8&lt;/code&gt;，下一条指令在 &lt;code&gt;0x100dc&lt;/code&gt;，两个地址相差 4 字节。所以只要把 &lt;code&gt;trapframe&lt;/code&gt; 中保存的 &lt;code&gt;epc&lt;/code&gt; 加 4，程序就会跳过这条非法指令&lt;/p&gt;
-&lt;p&gt;在 &lt;code&gt;src/kernel/pagefault.c&lt;/code&gt; 的 &lt;code&gt;handle_pagefault()&lt;/code&gt; 中加入对当前异常的处理：&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;发生异常后如果不做任何改动，程序返回用户态时， CPU根据&lt;code&gt;trapframe&lt;/code&gt;中保存的&lt;code&gt;pc/epc&lt;/code&gt;继续运行，&lt;code&gt;0x100d8&lt;/code&gt;会被再次执行，触发相同异常&lt;/p&gt;
+&lt;p&gt;解决这个问题的方法是对&lt;code&gt;epc&lt;/code&gt;进行修改。非法指令在&lt;code&gt;0x100d8&lt;/code&gt;，下一条指令在&lt;code&gt;0x100dc&lt;/code&gt;，两个地址相差4字节。所以只要把&lt;code&gt;trapframe&lt;/code&gt;中保存的&lt;code&gt;epc&lt;/code&gt;加4，程序就会跳过这条非法指令&lt;/p&gt;
+&lt;p&gt;在&lt;code&gt;src/kernel/pagefault.c&lt;/code&gt;的&lt;code&gt;handle_pagefault()&lt;/code&gt;中加入对当前异常的处理：&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
@@ -1448,27 +1448,27 @@
 &lt;/div&gt;&lt;h4 id=&#34;验证&#34;&gt;验证
 &lt;/h4&gt;&lt;p&gt;重新编译运行，输出结果如下：&lt;/p&gt;
 &lt;img src=&#34;68.png&#34; style=&#34;width: 40%;&#34; /&gt;
-&lt;p&gt;可以看到，程序依然触发了异常，内核打印出了当时的 &lt;code&gt;trapframe&lt;/code&gt; 信息。此时&lt;code&gt;pc: 100d8&lt;/code&gt;，对比之前无变化&lt;/p&gt;
-&lt;p&gt;但之后的输出产生了变化：程序没有报错&lt;code&gt;page fault&lt;/code&gt;，而是继续执行直到最终以退出码 &lt;code&gt;0&lt;/code&gt; 正常结束，这说明刚才的修改已经生效，异常被跳过&lt;/p&gt;
+&lt;p&gt;可以看到，程序依然触发了异常，内核打印出了当时的&lt;code&gt;trapframe&lt;/code&gt;信息。此时&lt;code&gt;pc: 100d8&lt;/code&gt;，对比之前无变化&lt;/p&gt;
+&lt;p&gt;但之后的输出产生了变化：程序没有报错&lt;code&gt;page fault&lt;/code&gt;，而是继续执行直到最终以退出码&lt;code&gt;0&lt;/code&gt;正常结束，这说明刚才的修改已经生效，异常被跳过&lt;/p&gt;
 &lt;h3 id=&#34;踩坑记录-1&#34;&gt;踩坑记录
 &lt;/h3&gt;&lt;blockquote&gt;
 &lt;p&gt;&lt;code&gt;printf&lt;/code&gt;报错&lt;code&gt;implicit declaration of function &#39;printf&#39;&lt;/code&gt;和&lt;code&gt;stdio.h: No such file or directory&lt;/code&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;分别是最开始没有添加头文件，和第二次加入&lt;code&gt;#include &amp;lt;stdio.h&amp;gt;&lt;/code&gt;产生的报错&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;原因&lt;/strong&gt;：内核不是普通 Linux 用户程序，没有标准 C 库环境，不能直接使用 libc&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;原因&lt;/strong&gt;：内核不是普通Linux用户程序，没有标准C库环境，不能直接使用libc&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;解决方法&lt;/strong&gt;：用内核自己的头文件&lt;code&gt;#include &amp;quot;printf.h&amp;quot;&lt;/code&gt;&lt;/p&gt;
 &lt;img src=&#34;18.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;img src=&#34;24.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;blockquote&gt;
 &lt;p&gt;&lt;code&gt; sys_echo&lt;/code&gt;报错&lt;code&gt;undefined reference to &#39;syscall&#39;&lt;/code&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;&lt;strong&gt;原因&lt;/strong&gt;：用户态代码里调用了 &lt;code&gt;syscall()&lt;/code&gt;作为trace函数，但代码里根本没有这个函数的实现，所以直接报错找不到&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;解决方法&lt;/strong&gt;：直接在 &lt;code&gt;init0.c&lt;/code&gt; 里自己写一个内联函数来实现 &lt;code&gt;trace&lt;/code&gt; 系统调用，这样就不再依赖写好的函数&lt;img src=&#34;22.png&#34; style=&#34;width: 100%;&#34; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;原因&lt;/strong&gt;：用户态代码里调用了&lt;code&gt;syscall()&lt;/code&gt;作为trace函数，但代码里根本没有这个函数的实现，所以直接报错找不到&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;解决方法&lt;/strong&gt;：直接在&lt;code&gt;init0.c&lt;/code&gt;里自己写一个内联函数来实现&lt;code&gt;trace&lt;/code&gt;系统调用，这样就不再依赖写好的函数&lt;img src=&#34;22.png&#34; style=&#34;width: 100%;&#34; /&gt;&lt;/p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;&lt;code&gt;copy_from_user&lt;/code&gt; 参数类型错误，报错&lt;code&gt;passing argument 2 of &#39;copy_from_user&#39; makes integer from pointer without a cast&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;copy_from_user&lt;/code&gt;参数类型错误，报错&lt;code&gt;passing argument 2 of &#39;copy_from_user&#39; makes integer from pointer without a cast&lt;/code&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;&lt;strong&gt;原因&lt;/strong&gt;：把用户态的 &lt;code&gt;char *&lt;/code&gt; 指针直接传给了 &lt;code&gt;copy_from_user&lt;/code&gt;，但正常情况下传的应该是用户地址数值形式。用户态指针在内核里是用户虚拟地址，不能直接当普通指针用&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;解决方法&lt;/strong&gt;：先用 &lt;code&gt;argaddr&lt;/code&gt; 把参数取成 &lt;code&gt;uint64_t&lt;/code&gt; 地址&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;原因&lt;/strong&gt;：把用户态的&lt;code&gt;char *&lt;/code&gt;指针直接传给了&lt;code&gt;copy_from_user&lt;/code&gt;，但正常情况下传的应该是用户地址数值形式。用户态指针在内核里是用户虚拟地址，不能直接当普通指针用&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;解决方法&lt;/strong&gt;：先用&lt;code&gt;argaddr&lt;/code&gt;把参数取成&lt;code&gt;uint64_t&lt;/code&gt;地址&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1496,16 +1496,16 @@
 &lt;p&gt;一个进程的虚拟内存并非一整块，是分成很多作用不同的段，每一段就是一个&lt;code&gt;vma&lt;/code&gt;，比如程序代码、全局变量、堆、栈这一类。vma由链表存储，链表入口是&lt;code&gt;vma_head&lt;/code&gt;，上面的一个段也就是一个节点，所有链表都存储在&lt;code&gt;mm_t&lt;/code&gt;结构体中&lt;/p&gt;
 &lt;img src=&#34;45.png&#34; style=&#34;width: 40%;&#34; /&gt;
 &lt;h4 id=&#34;打印进程内存区域&#34;&gt;打印进程内存区域
-&lt;/h4&gt;&lt;p&gt;在根目录运行 &lt;code&gt;grep&lt;/code&gt; 命令查看 &lt;code&gt;vma&lt;/code&gt;这个结构体的定义&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;在根目录运行&lt;code&gt;grep&lt;/code&gt;命令查看&lt;code&gt;vma&lt;/code&gt;这个结构体的定义&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;grep -n -A 20 &amp;#34;struct vma {&amp;#34; include/mm/mmap.h
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;grep -n -A &lt;span class=&#34;m&#34;&gt;20&lt;/span&gt; &lt;span class=&#34;s2&#34;&gt;&amp;#34;struct vma {&amp;#34;&lt;/span&gt; include/mm/mmap.h
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;我的目的是找到&lt;code&gt;vma&lt;/code&gt;中用于把节点挂在链表上的变量名称，从输出中可以发现，这个变量叫 &lt;code&gt;head&lt;/code&gt;&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;我的目的是找到&lt;code&gt;vma&lt;/code&gt;中用于把节点挂在链表上的变量名称，从输出中可以发现，这个变量叫&lt;code&gt;head&lt;/code&gt;&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1521,7 +1521,7 @@
 &lt;li&gt;&lt;code&gt;addr&lt;/code&gt;：按页对齐后这段虚拟内存的起点&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;raddr&lt;/code&gt;：实际映射的起点物理地址&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;len&lt;/code&gt;：按页对齐后这段虚拟内存的总大小&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;rlen&lt;/code&gt;：实际使用的长度，一般小于或等于 &lt;code&gt;len&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;rlen&lt;/code&gt;：实际使用的长度，一般小于或等于&lt;code&gt;len&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;offset&lt;/code&gt;：文件映射时，从文件哪个位置开始&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;flags&lt;/code&gt;：这段内存的类型&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;prot&lt;/code&gt;：访问权限，标记区域是否可以读写执行&lt;/li&gt;
@@ -1529,7 +1529,7 @@
 &lt;li&gt;&lt;code&gt;head&lt;/code&gt;：用于链表的连接&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;map_file&lt;/code&gt;：映射的文件指针，没有文件就是空&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;在用于管理内存的代码 &lt;code&gt;mm/mmap.c&lt;/code&gt;写入 &lt;code&gt;mmap_print&lt;/code&gt; 函数&lt;/p&gt;
+&lt;p&gt;在用于管理内存的代码&lt;code&gt;mm/mmap.c&lt;/code&gt;写入&lt;code&gt;mmap_print&lt;/code&gt;函数&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
@@ -1566,11 +1566,11 @@
 &lt;p&gt;&lt;code&gt;list_for_each_entry(vma, &amp;amp;mm-&amp;gt;vma_head, head)&lt;/code&gt;中的参数含义：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;code&gt;&amp;amp;mm-&amp;gt;vma_head&lt;/code&gt;：链表入口&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;vma&lt;/code&gt;：当前遍历到的 vma_t&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;vma&lt;/code&gt;：当前遍历到的vma_t&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;head&lt;/code&gt;：将节点挂入链表的变量，用来找下一个节点&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h4 id=&#34;验证-1&#34;&gt;验证
-&lt;/h4&gt;&lt;p&gt;在 &lt;code&gt;src/kernel/exec.c&lt;/code&gt;中这个位置插入函数调用&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;在&lt;code&gt;src/kernel/exec.c&lt;/code&gt;中这个位置插入函数调用&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;&lt;code&gt;exec&lt;/code&gt;的作用是将一个进程中的程序换成新的程序。这个位置是在某个进程执行exec切换程序，初始化好新程序的内存但还没有释放旧内存的时候。放在这里是因为可以完整观察新程序的虚拟内存布局，还不会受到执行程序对内存产生的影响&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -1603,10 +1603,10 @@
 &lt;/div&gt;&lt;p&gt;重新编译，可以看到成功输出了监控信息。这里看到多段信息，这说明在内核编译完成，进入系统的过程中有多个进程都调用了exec&lt;/p&gt;
 &lt;img src=&#34;34.png&#34; style=&#34;width: 90%;&#34; /&gt;
 &lt;h3 id=&#34;程序加载&#34;&gt;程序加载
-&lt;/h3&gt;&lt;p&gt;程序编译后获得的文件就是ELF，比起源代码来说，ELF 文件还记录了程序应该怎么放进内存，包含地址、长度、权限这些内容&lt;/p&gt;
-&lt;p&gt;一个 ELF 里面有一个 Program Header Table，里面有很多条 Program Header。每一条 Program Header 描述一个段，也就是一个 Segment。一个 Segment 由多个 Section 组成&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;程序编译后获得的文件就是ELF，比起源代码来说，ELF文件还记录了程序应该怎么放进内存，包含地址、长度、权限这些内容&lt;/p&gt;
+&lt;p&gt;一个ELF里面有一个Program Header Table，里面有很多条Program Header。每一条Program Header描述一个段，也就是一个Segment。一个Segment由多个Section组成&lt;/p&gt;
 &lt;h4 id=&#34;elf详解&#34;&gt;ELF详解
-&lt;/h4&gt;&lt;p&gt;编译出来的内核本质上是一个ELF可执行文件，放在&lt;code&gt;build/kernel&lt;/code&gt;中。可以用 &lt;code&gt;readelf&lt;/code&gt;查看它的基本信息和它应该怎么被加载到内存。&lt;code&gt;-h&lt;/code&gt; 就是查看ELF 文件头&lt;code&gt;ELF Header&lt;/code&gt;，&lt;code&gt;-l&lt;/code&gt; 也就是查看程序加载表&lt;code&gt;Program Headers&lt;/code&gt;&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;编译出来的内核本质上是一个ELF可执行文件，放在&lt;code&gt;build/kernel&lt;/code&gt;中。可以用&lt;code&gt;readelf&lt;/code&gt;查看它的基本信息和它应该怎么被加载到内存。&lt;code&gt;-h&lt;/code&gt;就是查看ELF文件头&lt;code&gt;ELF Header&lt;/code&gt;，&lt;code&gt;-l&lt;/code&gt;也就是查看程序加载表&lt;code&gt;Program Headers&lt;/code&gt;&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1623,13 +1623,13 @@
 &lt;/blockquote&gt;
 &lt;p&gt;ELF Header的作用是存储程序基本参数，主要的如下：&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;code&gt;Class: ELF64&lt;/code&gt;：文件分类：这是 64 位 ELF 文件&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;Class: ELF64&lt;/code&gt;：文件分类：这是64位ELF文件&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;Data: little endian&lt;/code&gt;：数据存储规律：数据按小端序存储&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;OS/ABI: UNIX - System V&lt;/code&gt;：指定了二进制程序使用的ABI标准，规定了这个可执行程序的运行环境，比如初始参数argc、argv，栈结构，环境变量传递等&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;Type: EXEC&lt;/code&gt;：文件类型：这是可执行文件&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;Machine: RISC-V&lt;/code&gt;：CPU架构：这个程序是给 RISC-V CPU 跑的&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;Machine: RISC-V&lt;/code&gt;：CPU架构：这个程序是给RISC-V CPU跑的&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;Entry point address: 0x80020000&lt;/code&gt;：CPU执行程序的起始地址：一个虚拟地址号&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;Number of program headers: 1&lt;/code&gt;：program headers数量：这个 ELF 里面只有一个LOAD段&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;Number of program headers: 1&lt;/code&gt;：program headers数量：这个ELF里面只有一个LOAD段&lt;/li&gt;
 &lt;/ul&gt;
 &lt;blockquote&gt;
 &lt;p&gt;Program Header&lt;/p&gt;
@@ -1637,19 +1637,19 @@
 &lt;p&gt;ELF文件分为很多段Segment，而Program Header的作用就是存储这个程序的所有段参数，也就是和程序加载到内存有关的参数。当程序被加载执行时，这些段会被操作系统从文件系统加载进内存中&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;code&gt;Type: LOAD&lt;/code&gt;：表示这个段需要被加载进内存&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;Offset: 0x1000&lt;/code&gt;：在 ELF 文件里的起始位置&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;VirtAddr: 0x80020000&lt;/code&gt;：放到虚拟地址 &lt;code&gt;0x80020000&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;PhysAddr: 0x80020000&lt;/code&gt;：对应的物理地址是 &lt;code&gt;0x80020000&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;Offset: 0x1000&lt;/code&gt;：在ELF文件里的起始位置&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;VirtAddr: 0x80020000&lt;/code&gt;：放到虚拟地址&lt;code&gt;0x80020000&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;PhysAddr: 0x80020000&lt;/code&gt;：对应的物理地址是&lt;code&gt;0x80020000&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;FileSiz: 0x54a40&lt;/code&gt;：在ELF文件中真实大小&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;MemSiz: 0x54a40&lt;/code&gt;：加载到内存后所占空间&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;Flags: RWE&lt;/code&gt;：这一段可读写执行&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;Align: 0x1000&lt;/code&gt;：按页大小对齐&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;图中这段的意思是在 ELF 文件从 &lt;code&gt;0x1000&lt;/code&gt; 开始的一段内容，要被加载到内存地址 &lt;code&gt;0x80020000&lt;/code&gt;，大小是 &lt;code&gt;0x54a40&lt;/code&gt;，权限是可读写执行。按列来看是ELF文件，虚拟内存，物理内存三块，按行来看是地址，大小与参数&lt;/p&gt;
+&lt;p&gt;图中这段的意思是在ELF文件从&lt;code&gt;0x1000&lt;/code&gt;开始的一段内容，要被加载到内存地址&lt;code&gt;0x80020000&lt;/code&gt;，大小是&lt;code&gt;0x54a40&lt;/code&gt;，权限是可读写执行。按列来看是ELF文件，虚拟内存，物理内存三块，按行来看是地址，大小与参数&lt;/p&gt;
 &lt;p&gt;内核的段比较特殊，只有一个，其他类型的段可能有好几个，比如数据段、代码段，还可以分别指定不同的读写执行权限&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;code&gt;PHDR&lt;/code&gt;：记录 Program Header 自己在内存中的位置&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;INTERP&lt;/code&gt;：记录动态链接器路径，比如 &lt;code&gt;/lib/ld-linux-riscv64-lp64d.so.1&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;PHDR&lt;/code&gt;：记录Program Header自己在内存中的位置&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;INTERP&lt;/code&gt;：记录动态链接器路径，比如&lt;code&gt;/lib/ld-linux-riscv64-lp64d.so.1&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;DYNAMIC&lt;/code&gt;：保存动态链接需要的信息，比如依赖库、重定位表、符号表&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;NOTE&lt;/code&gt;：保存一些额外说明信息&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;TLS&lt;/code&gt;：线程局部存储相关信息&lt;/li&gt;
@@ -1657,9 +1657,9 @@
 &lt;li&gt;&lt;code&gt;GNU_RELRO&lt;/code&gt;：运行初期可写，重定位完成后改成只读的区域&lt;/li&gt;
 &lt;/ul&gt;
 &lt;blockquote&gt;
-&lt;p&gt;Section 和 Segment&lt;/p&gt;
+&lt;p&gt;Section和Segment&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;Section 是编译器使用，Segment 是加载器和操作系统执行程序时使用。&lt;code&gt;.text&lt;/code&gt;、&lt;code&gt;.rodata&lt;/code&gt;、&lt;code&gt;.data&lt;/code&gt;、&lt;code&gt;.bss&lt;/code&gt; 这些 section 被打包进了同一个 LOAD Segment 里，加载器加载这个 LOAD 段的时候，它们都会一起进内存&lt;/p&gt;
+&lt;p&gt;Section是编译器使用，Segment是加载器和操作系统执行程序时使用。&lt;code&gt;.text&lt;/code&gt;、&lt;code&gt;.rodata&lt;/code&gt;、&lt;code&gt;.data&lt;/code&gt;、&lt;code&gt;.bss&lt;/code&gt;这些section被打包进了同一个LOAD Segment里，加载器加载这个LOAD段的时候，它们都会一起进内存&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;code&gt;.text&lt;/code&gt;：代码&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;.rodata&lt;/code&gt;：只读数据，比如字符串常量&lt;/li&gt;
@@ -1669,8 +1669,8 @@
 &lt;blockquote&gt;
 &lt;p&gt;用户与内核对比&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;上面查看的是内核 ELF，它比较特殊，一般由 bootloader 加载到固定的内核地址，比如这里的 &lt;code&gt;0x80020000&lt;/code&gt;。在操作系统真正运行以后，&lt;code&gt;exec&lt;/code&gt; 加载的一般是用户程序 ELF&lt;/p&gt;
-&lt;p&gt;为了进行对比，可以自己写一个 helloworld 程序，然后用 &lt;code&gt;gcc&lt;/code&gt; 编译，再用 &lt;code&gt;readelf&lt;/code&gt; 查看它的 ELF Header 和 Program Header&lt;/p&gt;
+&lt;p&gt;上面查看的是内核ELF，它比较特殊，一般由bootloader加载到固定的内核地址，比如这里的&lt;code&gt;0x80020000&lt;/code&gt;。在操作系统真正运行以后，&lt;code&gt;exec&lt;/code&gt;加载的一般是用户程序ELF&lt;/p&gt;
+&lt;p&gt;为了进行对比，可以自己写一个helloworld程序，然后用&lt;code&gt;gcc&lt;/code&gt;编译，再用&lt;code&gt;readelf&lt;/code&gt;查看它的ELF Header和Program Header&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1702,7 +1702,7 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;57.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;img src=&#34;58.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;也可以加上 &lt;code&gt;--static&lt;/code&gt; 编译成静态链接程序：&lt;/p&gt;
+&lt;p&gt;也可以加上&lt;code&gt;--static&lt;/code&gt;编译成静态链接程序：&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1715,36 +1715,36 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;60.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;img src=&#34;61.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;可以发现内核 ELF 比普通 Linux 用户程序 ELF 简单很多。内核 ELF 是 RISC-V 架构，固定入口地址，而且只有一个 LOAD 段，helloworld程序虽然很短但运行在 Linux 用户态，运行时涉及的东西更多，相应的也有更多的 Program Header 段&lt;/p&gt;
+&lt;p&gt;可以发现内核ELF比普通Linux用户程序ELF简单很多。内核ELF是RISC-V架构，固定入口地址，而且只有一个LOAD段，helloworld程序虽然很短但运行在Linux用户态，运行时涉及的东西更多，相应的也有更多的Program Header段&lt;/p&gt;
 &lt;h4 id=&#34;实现加载&#34;&gt;实现加载
 &lt;/h4&gt;&lt;blockquote&gt;
 &lt;p&gt;这里需要遍历所有Program Header，将LOAD部分加载进内存&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;程序加载的核心是 &lt;code&gt;exec&lt;/code&gt;，内核执行 &lt;code&gt;exec&lt;/code&gt; 时会丢弃当前进程原本的vma，然后按照ELF的规则建立新程序的vma，然后继续从ELF header记录的入口地址执行程序&lt;/p&gt;
-&lt;p&gt;程序需要用到&lt;code&gt;MAP_FIXED&lt;/code&gt;，首先用 &lt;code&gt;grep&lt;/code&gt; 确认一下它的定义&lt;/p&gt;
+&lt;p&gt;程序加载的核心是&lt;code&gt;exec&lt;/code&gt;，内核执行&lt;code&gt;exec&lt;/code&gt;时会丢弃当前进程原本的vma，然后按照ELF的规则建立新程序的vma，然后继续从ELF header记录的入口地址执行程序&lt;/p&gt;
+&lt;p&gt;程序需要用到&lt;code&gt;MAP_FIXED&lt;/code&gt;，首先用&lt;code&gt;grep&lt;/code&gt;确认一下它的定义&lt;/p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;ELF 的 Program Header 已经写好了段应该放到哪个虚拟地址，&lt;code&gt;MAP_FIXED&lt;/code&gt; 的作用就是要求内核不能随便找一块地址映射，而是必须按 &lt;code&gt;ph.vaddr&lt;/code&gt; 指定的位置创建 VMA&lt;/p&gt;
+&lt;p&gt;ELF的Program Header已经写好了段应该放到哪个虚拟地址，&lt;code&gt;MAP_FIXED&lt;/code&gt;的作用就是要求内核不能随便找一块地址映射，而是必须按&lt;code&gt;ph.vaddr&lt;/code&gt;指定的位置创建VMA&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;grep -R &amp;#34;#define MAP_&amp;#34; include
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;grep -R &lt;span class=&#34;s2&#34;&gt;&amp;#34;#define MAP_&amp;#34;&lt;/span&gt; include
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;42.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;查找 &lt;code&gt;struct proghdr&lt;/code&gt; 的定义，从而确认Program Header中的字段名&lt;/p&gt;
+&lt;p&gt;查找&lt;code&gt;struct proghdr&lt;/code&gt;的定义，从而确认Program Header中的字段名&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
 &lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
 &lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;grep -n &amp;#34;struct proghdr&amp;#34; -A 30 include/elf.h
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;grep -n &lt;span class=&#34;s2&#34;&gt;&amp;#34;struct proghdr&amp;#34;&lt;/span&gt; -A &lt;span class=&#34;m&#34;&gt;30&lt;/span&gt; include/elf.h
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;41.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;查找 &lt;code&gt;mmap_map&lt;/code&gt; 和&lt;code&gt;loadseg&lt;/code&gt;的定义&lt;/p&gt;
+&lt;p&gt;查找&lt;code&gt;mmap_map&lt;/code&gt;和&lt;code&gt;loadseg&lt;/code&gt;的定义&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1794,7 +1794,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;59.png&#34; style=&#34;width: 100%;&#34; /&gt;
-&lt;p&gt;打开 &lt;code&gt;src/kernel/exec.c&lt;/code&gt;，找到 &lt;code&gt;exec&lt;/code&gt; 函数中处理 Program Header 的位置，添加下面的代码&lt;/p&gt;
+&lt;p&gt;打开&lt;code&gt;src/kernel/exec.c&lt;/code&gt;，找到&lt;code&gt;exec&lt;/code&gt;函数中处理Program Header的位置，添加下面的代码&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
@@ -1885,8 +1885,8 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nf&#34;&gt;mmap_print&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;newmm&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;);&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;加载一个 &lt;code&gt;LOAD&lt;/code&gt; 段时，内核先根据 &lt;code&gt;ph.vaddr&lt;/code&gt; 和 &lt;code&gt;ph.memsz&lt;/code&gt; 算出这个段在虚拟内存里要占的范围，并按页对齐创建 VMA；然后用 &lt;code&gt;ph.off&lt;/code&gt; 作为 ELF 文件中的读取起点，读取 &lt;code&gt;ph.filesz&lt;/code&gt; 大小的内容，放到 &lt;code&gt;ph.vaddr&lt;/code&gt; 对应的虚拟地址中&lt;/p&gt;
-&lt;p&gt;&lt;code&gt;mmap_map&lt;/code&gt; 参数：&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;加载一个&lt;code&gt;LOAD&lt;/code&gt;段时，内核先根据&lt;code&gt;ph.vaddr&lt;/code&gt;和&lt;code&gt;ph.memsz&lt;/code&gt;算出这个段在虚拟内存里要占的范围，并按页对齐创建VMA；然后用&lt;code&gt;ph.off&lt;/code&gt;作为ELF文件中的读取起点，读取&lt;code&gt;ph.filesz&lt;/code&gt;大小的内容，放到&lt;code&gt;ph.vaddr&lt;/code&gt;对应的虚拟地址中&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;mmap_map&lt;/code&gt;参数：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;code&gt;newmm&lt;/code&gt;：新程序的地址空间&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;NULL&lt;/code&gt;：这里不直接绑定文件&lt;/li&gt;
@@ -1894,15 +1894,15 @@
 &lt;li&gt;&lt;code&gt;start&lt;/code&gt;：按页对齐后的虚拟地址起点&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;sz&lt;/code&gt;：按页对齐后的映射长度&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;MAP_FIXED&lt;/code&gt;：要求映射到指定地址&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;elf_map_prot(ph.flags)&lt;/code&gt;：根据 ELF 段权限设置 VMA 权限&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;elf_map_prot(ph.flags)&lt;/code&gt;：根据ELF段权限设置VMA权限&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;code&gt;loadseg&lt;/code&gt; 参数：&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;loadseg&lt;/code&gt;参数：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;code&gt;newmm&lt;/code&gt;：新程序的地址空间&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;ph.vaddr&lt;/code&gt;：段内容要放到的虚拟地址&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;ep&lt;/code&gt;：当前正在加载的 ELF 文件&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;ph.off&lt;/code&gt;：在 ELF 文件中读取起点&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;ph.filesz&lt;/code&gt;：需要从 ELF 文件中读取的大小&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;ep&lt;/code&gt;：当前正在加载的ELF文件&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;ph.off&lt;/code&gt;：在ELF文件中读取起点&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;ph.filesz&lt;/code&gt;：需要从ELF文件中读取的大小&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;重新编译后可以看到打印出来的多组vma，说明成功创建新程序的vma并加载LOAD段&lt;/p&gt;
 &lt;img src=&#34;43.png&#34; style=&#34;width: 90%;&#34; /&gt;
@@ -1910,20 +1910,20 @@
 &lt;/h3&gt;&lt;blockquote&gt;
 &lt;p&gt;mmap报错&lt;code&gt; &#39;vma_t&#39; {aka &#39;struct vma&#39;} has no member named &#39;link&#39;&lt;/code&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;&lt;strong&gt;原因&lt;/strong&gt;：将链表遍历中用于连接链表的变量名写成了&lt;code&gt;link&lt;/code&gt;，但&lt;code&gt;struct vma&lt;/code&gt; 里面找不到这个变量，所以编译失败&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;解决方法&lt;/strong&gt;：用 &lt;code&gt;grep&lt;/code&gt; 查找 &lt;code&gt;struct vma&lt;/code&gt; 的定义，可以看到用于连接链表的变量名实际上是 &lt;code&gt;head&lt;/code&gt;，改正即可&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;原因&lt;/strong&gt;：将链表遍历中用于连接链表的变量名写成了&lt;code&gt;link&lt;/code&gt;，但&lt;code&gt;struct vma&lt;/code&gt;里面找不到这个变量，所以编译失败&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;解决方法&lt;/strong&gt;：用&lt;code&gt;grep&lt;/code&gt;查找&lt;code&gt;struct vma&lt;/code&gt;的定义，可以看到用于连接链表的变量名实际上是&lt;code&gt;head&lt;/code&gt;，改正即可&lt;/p&gt;
 &lt;img src=&#34;36.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;blockquote&gt;
-&lt;p&gt;程序加载代码编译时报错 &lt;code&gt;&#39;struct proghdr&#39; has no member named &#39;offset&#39;&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;程序加载代码编译时报错&lt;code&gt;&#39;struct proghdr&#39; has no member named &#39;offset&#39;&lt;/code&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;&lt;strong&gt;原因&lt;/strong&gt;：将loadseg中的字段名写成了&lt;code&gt;offset&lt;/code&gt;，但&lt;code&gt;struct proghdr&lt;/code&gt; 里面找不到这个变量，所以编译失败&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;解决方法&lt;/strong&gt;：用 &lt;code&gt;grep&lt;/code&gt; 查找 &lt;code&gt;struct proghdr&lt;/code&gt; 的定义，可以看到用于确定在ELF文件中起始位置的字段名实际上是 &lt;code&gt;off&lt;/code&gt;，改正即可&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;原因&lt;/strong&gt;：将loadseg中的字段名写成了&lt;code&gt;offset&lt;/code&gt;，但&lt;code&gt;struct proghdr&lt;/code&gt;里面找不到这个变量，所以编译失败&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;解决方法&lt;/strong&gt;：用&lt;code&gt;grep&lt;/code&gt;查找&lt;code&gt;struct proghdr&lt;/code&gt;的定义，可以看到用于确定在ELF文件中起始位置的字段名实际上是&lt;code&gt;off&lt;/code&gt;，改正即可&lt;/p&gt;
 &lt;img src=&#34;39.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;blockquote&gt;
-&lt;p&gt;内核启动时报错 &lt;code&gt;panic: init0 load&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;内核启动时报错&lt;code&gt;panic: init0 load&lt;/code&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;&lt;strong&gt;原因&lt;/strong&gt;：创建 VMA 时直接用了 &lt;code&gt;ph.vaddr&lt;/code&gt; 和 &lt;code&gt;ph.memsz&lt;/code&gt;，没有页对齐。VMA 是按页管理的，如果直接映射原始范围，段的起始地址或结束地址没有刚好在页边界，之后 &lt;code&gt;loadseg&lt;/code&gt; 写入段内容时，可能因为部分页没有正确创建导致失败&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;解决方法&lt;/strong&gt;：创建 VMA 前先对段范围做页对齐。用 &lt;code&gt;PGROUNDDOWN(ph.vaddr)&lt;/code&gt; 得到按页向下对齐后的起始地址，用 &lt;code&gt;PGROUNDUP(ph.vaddr + ph.memsz)&lt;/code&gt; 得到按页向上对齐后的结束地址，再用对齐后的范围创建 VMA&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;原因&lt;/strong&gt;：创建VMA时直接用了&lt;code&gt;ph.vaddr&lt;/code&gt;和&lt;code&gt;ph.memsz&lt;/code&gt;，没有页对齐。VMA是按页管理的，如果直接映射原始范围，段的起始地址或结束地址没有刚好在页边界，之后&lt;code&gt;loadseg&lt;/code&gt;写入段内容时，可能因为部分页没有正确创建导致失败&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;解决方法&lt;/strong&gt;：创建VMA前先对段范围做页对齐。用&lt;code&gt;PGROUNDDOWN(ph.vaddr)&lt;/code&gt;得到按页向下对齐后的起始地址，用&lt;code&gt;PGROUNDUP(ph.vaddr + ph.memsz)&lt;/code&gt;得到按页向上对齐后的结束地址，再用对齐后的范围创建VMA&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1936,16 +1936,16 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kt&#34;&gt;uint64_t&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;sz&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;end&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;-&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;start&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;然后使用 &lt;code&gt;start&lt;/code&gt; 和 &lt;code&gt;sz&lt;/code&gt; 创建映射即可。修改后 VMA 的范围会覆盖当前段涉及到的所有页，&lt;code&gt;loadseg&lt;/code&gt; 写入时对应的虚拟地址已经被 VMA 完整覆盖，&lt;code&gt;init0&lt;/code&gt; 可以正常加载&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;然后使用&lt;code&gt;start&lt;/code&gt;和&lt;code&gt;sz&lt;/code&gt;创建映射即可。修改后VMA的范围会覆盖当前段涉及到的所有页，&lt;code&gt;loadseg&lt;/code&gt;写入时对应的虚拟地址已经被VMA完整覆盖，&lt;code&gt;init0&lt;/code&gt;可以正常加载&lt;/p&gt;
 &lt;img src=&#34;40.png&#34; style=&#34;width: 60%;&#34; /&gt;
 &lt;h2 id=&#34;进程与线程&#34;&gt;进程与线程
 &lt;/h2&gt;&lt;h3 id=&#34;内核线程&#34;&gt;内核线程
-&lt;/h3&gt;&lt;p&gt;内核线程就是运行在内核里的特殊进程，从创建开始就在内核态运行。虽然它叫线程，但和普通进程一样会被调度器调度，也有自己的 PCB 和内核栈。区别在于普通用户进程运行的是用户程序，而内核线程运行的是内核里的函数。类似内核自己创建出来的后台任务，用来完成一些持续的维护工作&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;内核线程就是运行在内核里的特殊进程，从创建开始就在内核态运行。虽然它叫线程，但和普通进程一样会被调度器调度，也有自己的PCB和内核栈。区别在于普通用户进程运行的是用户程序，而内核线程运行的是内核里的函数。类似内核自己创建出来的后台任务，用来完成一些持续的维护工作&lt;/p&gt;
 &lt;h4 id=&#34;读取密码并打印&#34;&gt;读取密码并打印
 &lt;/h4&gt;&lt;blockquote&gt;
-&lt;p&gt;这部分的目标是创建一个内核线程，让它在文件系统初始化完成后，读取文件镜像里的 &lt;code&gt;/password&lt;/code&gt; 文件并打印&lt;/p&gt;
+&lt;p&gt;这部分的目标是创建一个内核线程，让它在文件系统初始化完成后，读取文件镜像里的&lt;code&gt;/password&lt;/code&gt;文件并打印&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;这里需要使用 &lt;code&gt;kthread_create&lt;/code&gt; 创建线程，使用 &lt;code&gt;namee&lt;/code&gt; 查找文件目录项，使用 &lt;code&gt;reade&lt;/code&gt; 读取文件内容。首先在源码里查找这些函数的定义&lt;/p&gt;
+&lt;p&gt;这里需要使用&lt;code&gt;kthread_create&lt;/code&gt;创建线程，使用&lt;code&gt;namee&lt;/code&gt;查找文件目录项，使用&lt;code&gt;reade&lt;/code&gt;读取文件内容。首先在源码里查找这些函数的定义&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -1960,11 +1960,11 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;53.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;code&gt;kthread_create(char *name, kthread_callback_t callback)&lt;/code&gt;：创建一个内核线程。&lt;code&gt;name&lt;/code&gt; 是线程名称，&lt;code&gt;callback&lt;/code&gt; 是线程启动后执行的函数&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;namee(entry_t *from, char *path)&lt;/code&gt;：根据路径查找文件系统中的目录项。&lt;code&gt;from&lt;/code&gt; 表示查找的起始目录，&lt;code&gt;path&lt;/code&gt; 表示要查找的路径&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;reade(entry_t *entry, int user, uint64_t buff, off_t off, int n)&lt;/code&gt;：从指定文件目录项中读取内容。&lt;code&gt;entry&lt;/code&gt; 是要读取的文件，&lt;code&gt;user&lt;/code&gt; 表示目标地址是否是用户态地址，&lt;code&gt;buff&lt;/code&gt; 是保存读取结果的缓冲区地址，&lt;code&gt;off&lt;/code&gt; 是文件内读取偏移，&lt;code&gt;n&lt;/code&gt; 是读取字节数&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;kthread_create(char *name, kthread_callback_t callback)&lt;/code&gt;：创建一个内核线程。&lt;code&gt;name&lt;/code&gt;是线程名称，&lt;code&gt;callback&lt;/code&gt;是线程启动后执行的函数&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;namee(entry_t *from, char *path)&lt;/code&gt;：根据路径查找文件系统中的目录项。&lt;code&gt;from&lt;/code&gt;表示查找的起始目录，&lt;code&gt;path&lt;/code&gt;表示要查找的路径&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;reade(entry_t *entry, int user, uint64_t buff, off_t off, int n)&lt;/code&gt;：从指定文件目录项中读取内容。&lt;code&gt;entry&lt;/code&gt;是要读取的文件，&lt;code&gt;user&lt;/code&gt;表示目标地址是否是用户态地址，&lt;code&gt;buff&lt;/code&gt;是保存读取结果的缓冲区地址，&lt;code&gt;off&lt;/code&gt;是文件内读取偏移，&lt;code&gt;n&lt;/code&gt;是读取字节数&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;在 &lt;code&gt;src/mythread.c&lt;/code&gt;中写入下面的代码，实现&lt;code&gt;mythread_fn&lt;/code&gt;函数&lt;/p&gt;
+&lt;p&gt;在&lt;code&gt;src/mythread.c&lt;/code&gt;中写入下面的代码，实现&lt;code&gt;mythread_fn&lt;/code&gt;函数&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
@@ -2044,7 +2044,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;h4 id=&#34;创建线程&#34;&gt;创建线程
-&lt;/h4&gt;&lt;p&gt;工作函数写完后，还需要在 &lt;code&gt;mythread_init()&lt;/code&gt; 中真正创建线程。在 &lt;code&gt;src/mythread.c&lt;/code&gt;增加这个函数&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;工作函数写完后，还需要在&lt;code&gt;mythread_init()&lt;/code&gt;中真正创建线程。在&lt;code&gt;src/mythread.c&lt;/code&gt;增加这个函数&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2057,9 +2057,9 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;}&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;这个函数创建了一个叫 &lt;code&gt;mythread&lt;/code&gt; 的内核线程。系统启动过程中调用 &lt;code&gt;mythread_init()&lt;/code&gt; 后，这个线程就会进入调度，调度器选中它时，就会开始执行 &lt;code&gt;mythread_fn&lt;/code&gt;函数&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;这个函数创建了一个叫&lt;code&gt;mythread&lt;/code&gt;的内核线程。系统启动过程中调用&lt;code&gt;mythread_init()&lt;/code&gt;后，这个线程就会进入调度，调度器选中它时，就会开始执行&lt;code&gt;mythread_fn&lt;/code&gt;函数&lt;/p&gt;
 &lt;h4 id=&#34;验证-2&#34;&gt;验证
-&lt;/h4&gt;&lt;p&gt;在 &lt;code&gt;src/main.c&lt;/code&gt; 中，调用创建线程函数&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;在&lt;code&gt;src/main.c&lt;/code&gt;中，调用创建线程函数&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2074,11 +2074,11 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nf&#34;&gt;mythread_init&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;();&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;重新编译运行，可以看到启动过程中就输出了密码。这是因为这条输出是内核线程自己在内核态中用 &lt;code&gt;kprintf&lt;/code&gt; 打印出来的，不依赖用户态程序触发。系统启动后，只要线程被创建，而且文件系统已经初始化完成，它就能自己执行读取文件的任务&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;重新编译运行，可以看到启动过程中就输出了密码。这是因为这条输出是内核线程自己在内核态中用&lt;code&gt;kprintf&lt;/code&gt;打印出来的，不依赖用户态程序触发。系统启动后，只要线程被创建，而且文件系统已经初始化完成，它就能自己执行读取文件的任务&lt;/p&gt;
 &lt;img src=&#34;51.png&#34; style=&#34;width: 70%;&#34; /&gt;
 &lt;h3 id=&#34;yield系统调用&#34;&gt;yield系统调用
 &lt;/h3&gt;&lt;h4 id=&#34;原理-1&#34;&gt;原理
-&lt;/h4&gt;&lt;p&gt;&lt;code&gt;yield&lt;/code&gt; 的作用是让当前进程主动让出CPU。它将当前进程的状态从&lt;code&gt;RUNNING&lt;/code&gt;改成&lt;code&gt;RUNNABLE&lt;/code&gt;，然后调度器重新选择可运行的进程。而当前进程会重新参与调度，下一次被选中后再运行&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;&lt;code&gt;yield&lt;/code&gt;的作用是让当前进程主动让出CPU。它将当前进程的状态从&lt;code&gt;RUNNING&lt;/code&gt;改成&lt;code&gt;RUNNABLE&lt;/code&gt;，然后调度器重新选择可运行的进程。而当前进程会重新参与调度，下一次被选中后再运行&lt;/p&gt;
 &lt;p&gt;&lt;code&gt;yield&lt;/code&gt;的实现在&lt;code&gt;src/kernel/sched.c&lt;/code&gt;中&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
@@ -2103,12 +2103,12 @@
 &lt;/div&gt;&lt;ul&gt;
 &lt;li&gt;&lt;code&gt;myproc()&lt;/code&gt;：获取当前进程&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;acquire(&amp;amp;p-&amp;gt;lock)&lt;/code&gt;：给当前进程加锁，防止状态修改时出问题&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;pstate_migrate(p, RUNNABLE)&lt;/code&gt;：把当前进程状态改成 &lt;code&gt;RUNNABLE&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;pstate_migrate(p, RUNNABLE)&lt;/code&gt;：把当前进程状态改成&lt;code&gt;RUNNABLE&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;sched()&lt;/code&gt;：进入调度器，重新选择可运行的进程&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;release(&amp;amp;p-&amp;gt;lock)&lt;/code&gt;：当前进程之后被调度回来后，释放进程锁&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h4 id=&#34;实现调用&#34;&gt;实现调用
-&lt;/h4&gt;&lt;p&gt;系统调用需要先分配一个没有被使用过的 syscall number，打开 &lt;code&gt;entry/syscall.tbl&lt;/code&gt;，在尾部添加&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;系统调用需要先分配一个没有被使用过的syscall number，打开&lt;code&gt;entry/syscall.tbl&lt;/code&gt;，在尾部添加&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2118,11 +2118,11 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;124&lt;/code&gt; 是系统调用号&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;sched_yield&lt;/code&gt; 是系统调用名称&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;sys_sched_yield&lt;/code&gt; 是内核中真正执行的函数&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;124&lt;/code&gt;是系统调用号&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;sched_yield&lt;/code&gt;是系统调用名称&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;sys_sched_yield&lt;/code&gt;是内核中真正执行的函数&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;编辑 &lt;code&gt;src/sys_sched_yield.c&lt;/code&gt;，实现 &lt;code&gt;sys_sched_yield&lt;/code&gt;。这部分很简单，用户调用&lt;code&gt;sched_yield&lt;/code&gt;后，内核直接执行&lt;code&gt;yield&lt;/code&gt;即可&lt;/p&gt;
+&lt;p&gt;编辑&lt;code&gt;src/sys_sched_yield.c&lt;/code&gt;，实现&lt;code&gt;sys_sched_yield&lt;/code&gt;。这部分很简单，用户调用&lt;code&gt;sched_yield&lt;/code&gt;后，内核直接执行&lt;code&gt;yield&lt;/code&gt;即可&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2153,7 +2153,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;h4 id=&#34;测试-2&#34;&gt;测试
-&lt;/h4&gt;&lt;p&gt;在 &lt;code&gt;user/src/init0.c&lt;/code&gt; 开头部分写入这个测试函数，这个测试会创建 3 个子进程，每个子进程循环 5 次。每轮循环里，子进程都会先调用 &lt;code&gt;sched_yield()&lt;/code&gt; 主动让出 CPU，等下次被调度器选中再打印自己的 PID 和当前循环次数&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;在&lt;code&gt;user/src/init0.c&lt;/code&gt;开头部分写入这个测试函数，这个测试会创建3个子进程，每个子进程循环5次。每轮循环里，子进程都会先调用&lt;code&gt;sched_yield()&lt;/code&gt;主动让出CPU，等下次被调度器选中再打印自己的PID和当前循环次数&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
@@ -2222,7 +2222,7 @@
 &lt;/div&gt;&lt;p&gt;重新编译并运行，可以看到如图输出&lt;/p&gt;
 &lt;img src=&#34;47.png&#34; style=&#34;width: 60%;&#34; /&gt;
 &lt;p&gt;输出三个不同PID的&lt;code&gt;Child&lt;/code&gt;说明三个子进程都成功输出了，但输出顺序没有规律，并且有些内容被嵌套了，这是因为多个子进程是平行关系，无法预测调度器下一个选择的进程，类似于抢CPU&lt;/p&gt;
-&lt;p&gt;如果想让输出有序，就不能让子进程自由竞争 CPU。可以创建一个子进程后立刻 &lt;code&gt;wait&lt;/code&gt;，等这个子进程全部输出结束后，再创建下一个子进程，这样输出顺序就会固定&lt;/p&gt;
+&lt;p&gt;如果想让输出有序，就不能让子进程自由竞争CPU。可以创建一个子进程后立刻&lt;code&gt;wait&lt;/code&gt;，等这个子进程全部输出结束后，再创建下一个子进程，这样输出顺序就会固定&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
@@ -2255,10 +2255,10 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;img src=&#34;46.png&#34; style=&#34;width: 60%;&#34; /&gt;
 &lt;h3 id=&#34;进程时间片&#34;&gt;进程时间片
-&lt;/h3&gt;&lt;p&gt;原本OS的进程调度是基于时间片轮转来调度的。时钟中断后内核会让当前进程立刻yield让出 CPU，然后调度器选择下一个进程，一个进程每次只能执行一个时间片&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;原本OS的进程调度是基于时间片轮转来调度的。时钟中断后内核会让当前进程立刻yield让出CPU，然后调度器选择下一个进程，一个进程每次只能执行一个时间片&lt;/p&gt;
 &lt;p&gt;而这里要做的是让一个进程可以连续执行多个时间片，只有剩余的时间片用完时才触发调度&lt;/p&gt;
-&lt;h4 id=&#34;pcb-增加字段&#34;&gt;PCB 增加字段
-&lt;/h4&gt;&lt;p&gt;时间片属于进程运行状态的一部分，所以需要保存在 PCB 中。打开 &lt;code&gt;include/kernel/proc.h&lt;/code&gt;，找到 &lt;code&gt;struct proc&lt;/code&gt; 结构体，最后一行添加&lt;code&gt;time_slice&lt;/code&gt;字段，用来记录当前进程还剩多少时间片&lt;/p&gt;
+&lt;h4 id=&#34;pcb增加字段-1&#34;&gt;PCB增加字段
+&lt;/h4&gt;&lt;p&gt;时间片属于进程运行状态的一部分，所以需要保存在PCB中。打开&lt;code&gt;include/kernel/proc.h&lt;/code&gt;，找到&lt;code&gt;struct proc&lt;/code&gt;结构体，最后一行添加&lt;code&gt;time_slice&lt;/code&gt;字段，用来记录当前进程还剩多少时间片&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2275,7 +2275,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;};&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;再定义3作为默认时间片数量，也就是一个进程被调度器选中后，最多可以连续经历 3 次时钟中断&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;再定义3作为默认时间片数量，也就是一个进程被调度器选中后，最多可以连续经历3次时钟中断&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2286,9 +2286,9 @@
 &lt;/div&gt;
 &lt;/div&gt;&lt;h4 id=&#34;时钟中断&#34;&gt;时钟中断
 &lt;/h4&gt;&lt;blockquote&gt;
-&lt;p&gt;时间片是在时钟中断里消耗的，所以需要修改 &lt;code&gt;src/kernel/irq.c&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;时间片是在时钟中断里消耗的，所以需要修改&lt;code&gt;src/kernel/irq.c&lt;/code&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;原来的逻辑是每次时钟中断都直接让出 CPU&lt;/p&gt;
+&lt;p&gt;原来的逻辑是每次时钟中断都直接让出CPU&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
@@ -2319,7 +2319,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;        &lt;span class=&#34;p&#34;&gt;}&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;改成这样的程序，这样每次时钟中断时当前进程不会立刻调用 &lt;code&gt;yield()&lt;/code&gt;，而是剩余时间片减一，只有减少到0后才会让出CPU&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;改成这样的程序，这样每次时钟中断时当前进程不会立刻调用&lt;code&gt;yield()&lt;/code&gt;，而是剩余时间片减一，只有减少到0后才会让出CPU&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
@@ -2361,7 +2361,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;h4 id=&#34;初始化时间片&#34;&gt;初始化时间片
-&lt;/h4&gt;&lt;p&gt;时间片用完后，进程会通过 &lt;code&gt;yield()&lt;/code&gt; 回到调度器。调度器的实现在 &lt;code&gt;src/kernel/sched.c&lt;/code&gt; 的 &lt;code&gt;scheduler&lt;/code&gt; 中，可以在进程被选中后，真正被切换之前初始化时间片，这样在它被调度时，又可以继续运行多个时钟中断周期&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;时间片用完后，进程会通过&lt;code&gt;yield()&lt;/code&gt;回到调度器。调度器的实现在&lt;code&gt;src/kernel/sched.c&lt;/code&gt;的&lt;code&gt;scheduler&lt;/code&gt;中，可以在进程被选中后，真正被切换之前初始化时间片，这样在它被调度时，又可以继续运行多个时钟中断周期&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
@@ -2394,10 +2394,10 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nf&#34;&gt;switchkvm&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;();&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;重新编译运行后可以看到输出了结果，&lt;code&gt;time_slice&lt;/code&gt;是一直在减少的，说明每一次时钟中断，时间片就减少1。减少到0后就输出了&lt;code&gt;yield&lt;/code&gt;，说明这个进程在时间片用完后让出了 CPU&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;重新编译运行后可以看到输出了结果，&lt;code&gt;time_slice&lt;/code&gt;是一直在减少的，说明每一次时钟中断，时间片就减少1。减少到0后就输出了&lt;code&gt;yield&lt;/code&gt;，说明这个进程在时间片用完后让出了CPU&lt;/p&gt;
 &lt;img src=&#34;50.png&#34; style=&#34;width: 50%;&#34; /&gt;
 &lt;h4 id=&#34;时间片主动让出&#34;&gt;时间片主动让出
-&lt;/h4&gt;&lt;p&gt;进程让出 CPU 有两种情况，一种是时间片用完，在时钟中断中调用 &lt;code&gt;yield()&lt;/code&gt;，另一种是进程主动调用 &lt;code&gt;yield()&lt;/code&gt;比如 &lt;code&gt;sched_yield()&lt;/code&gt; 。为了区分这两种情况，可以在 PCB 中增加一个字段记录让出原因&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;进程让出CPU有两种情况，一种是时间片用完，在时钟中断中调用&lt;code&gt;yield()&lt;/code&gt;，另一种是进程主动调用&lt;code&gt;yield()&lt;/code&gt;比如&lt;code&gt;sched_yield()&lt;/code&gt; 。为了区分这两种情况，可以在PCB中增加一个字段记录让出原因&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2419,7 +2419,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;cp&#34;&gt;#define YIELD_TIMESLICE 1
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;在 &lt;code&gt;src/kernel/irq.c&lt;/code&gt; 中，时间片用完时，把原因标记为时间片耗尽&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;在&lt;code&gt;src/kernel/irq.c&lt;/code&gt;中，时间片用完时，把原因标记为时间片耗尽&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2434,7 +2434,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;}&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;然后在 &lt;code&gt;src/kernel/sched.c&lt;/code&gt; 的 &lt;code&gt;scheduler&lt;/code&gt; 中， &lt;code&gt;swtch&lt;/code&gt; 返回后判断原因。打印完成后再把 &lt;code&gt;yield_reason&lt;/code&gt; 初始化成 &lt;code&gt;YIELD_VOLUNTARY&lt;/code&gt;，避免影响下一次判断&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;然后在&lt;code&gt;src/kernel/sched.c&lt;/code&gt;的&lt;code&gt;scheduler&lt;/code&gt;中， &lt;code&gt;swtch&lt;/code&gt;返回后判断原因。打印完成后再把&lt;code&gt;yield_reason&lt;/code&gt;初始化成&lt;code&gt;YIELD_VOLUNTARY&lt;/code&gt;，避免影响下一次判断&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
@@ -2467,11 +2467,11 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;c&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;-&amp;gt;&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;proc&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;nb&#34;&gt;NULL&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;这里的 &lt;code&gt;p&lt;/code&gt; 是调度器刚刚切换过去运行的进程。&lt;code&gt;swtch&lt;/code&gt; 前的 &lt;code&gt;p&lt;/code&gt; 是将要运行的进程，&lt;code&gt;swtch&lt;/code&gt; 返回后的 &lt;code&gt;p&lt;/code&gt; 是刚刚运行完并让出 CPU 的同一个进程。&lt;code&gt;swtch&lt;/code&gt; 返回后控制权回到了调度器，所以此时可以通过 &lt;code&gt;p-&amp;gt;yield_reason&lt;/code&gt; 判断它刚才为什么让出 CPU&lt;/p&gt;
-&lt;p&gt;这样如果进程因为 &lt;code&gt;time_slice&lt;/code&gt; 减到 0 被切走，就会打印时间片耗尽，如果没有被标记为 &lt;code&gt;YIELD_TIMESLICE&lt;/code&gt;，就说明是其他情况导致的让出&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;这里的&lt;code&gt;p&lt;/code&gt;是调度器刚刚切换过去运行的进程。&lt;code&gt;swtch&lt;/code&gt;前的&lt;code&gt;p&lt;/code&gt;是将要运行的进程，&lt;code&gt;swtch&lt;/code&gt;返回后的&lt;code&gt;p&lt;/code&gt;是刚刚运行完并让出CPU的同一个进程。&lt;code&gt;swtch&lt;/code&gt;返回后控制权回到了调度器，所以此时可以通过&lt;code&gt;p-&amp;gt;yield_reason&lt;/code&gt;判断它刚才为什么让出CPU&lt;/p&gt;
+&lt;p&gt;这样如果进程因为&lt;code&gt;time_slice&lt;/code&gt;减到0被切走，就会打印时间片耗尽，如果没有被标记为&lt;code&gt;YIELD_TIMESLICE&lt;/code&gt;，就说明是其他情况导致的让出&lt;/p&gt;
 &lt;img src=&#34;62.png&#34; style=&#34;width: 40%;&#34; /&gt;
-&lt;p&gt;内核&lt;code&gt;main&lt;/code&gt;中有一个叫做&lt;code&gt;scavenger&lt;/code&gt;的内核线程，它会做出主动让出调度器的动作。运行它之后，输出中会更容易看到主动让出的提示，因为它会主动调用 &lt;code&gt;yield()&lt;/code&gt;&lt;/p&gt;
-&lt;p&gt;在 &lt;code&gt;src/main.c&lt;/code&gt; 中，把这一行注释去掉&lt;/p&gt;
+&lt;p&gt;内核&lt;code&gt;main&lt;/code&gt;中有一个叫做&lt;code&gt;scavenger&lt;/code&gt;的内核线程，它会做出主动让出调度器的动作。运行它之后，输出中会更容易看到主动让出的提示，因为它会主动调用&lt;code&gt;yield()&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;在&lt;code&gt;src/main.c&lt;/code&gt;中，把这一行注释去掉&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2483,12 +2483,12 @@
 &lt;/div&gt;&lt;p&gt;重新编译运行，发现输出中不停出现&lt;code&gt;yield voluntarily&lt;/code&gt;，说明这个线程会循环调用yield&lt;/p&gt;
 &lt;img src=&#34;63.png&#34; style=&#34;width: 30%;&#34; /&gt;
 &lt;h3 id=&#34;时钟中断-1&#34;&gt;时钟中断
-&lt;/h3&gt;&lt;p&gt;时钟中断就是硬件定时器周期性打断 CPU，让内核重新获得控制权，从而实现进程切换和时间片消耗。如果没有时钟中断，一个进程只要不主动 &lt;code&gt;yield&lt;/code&gt;，就可能一直占用 CPU&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;时钟中断就是硬件定时器周期性打断CPU，让内核重新获得控制权，从而实现进程切换和时间片消耗。如果没有时钟中断，一个进程只要不主动&lt;code&gt;yield&lt;/code&gt;，就可能一直占用CPU&lt;/p&gt;
 &lt;h4 id=&#34;中断入口&#34;&gt;中断入口
-&lt;/h4&gt;&lt;p&gt;中断和异常的入口在 &lt;code&gt;src/kernel/trap.c&lt;/code&gt;，有两个入口函数：&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;中断和异常的入口在&lt;code&gt;src/kernel/trap.c&lt;/code&gt;，有两个入口函数：&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;code&gt;usertrap()&lt;/code&gt;：处理来自用户态的 trap&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;kerneltrap()&lt;/code&gt;：处理来自内核态的 trap&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;usertrap()&lt;/code&gt;：处理来自用户态的trap&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;kerneltrap()&lt;/code&gt;：处理来自内核态的trap&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;这两个函数的判断逻辑如下：&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -2510,9 +2510,9 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;p&gt;最主要的一句是&lt;code&gt;handle_irq(scause) == -1&lt;/code&gt;：&lt;/p&gt;
-&lt;p&gt;&lt;code&gt;scause&lt;/code&gt; 是记录陷入原因的寄存器。最高位为 1 表示发生了中断，剩余部分保存中断编号。时钟中断进入这里后，会继续交给 &lt;code&gt;handle_irq()&lt;/code&gt; 判断类型。返回 &lt;code&gt;-1&lt;/code&gt; 表示中断没有被正常处理，跳转到 &lt;code&gt;kill&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;scause&lt;/code&gt;是记录陷入原因的寄存器。最高位为1表示发生了中断，剩余部分保存中断编号。时钟中断进入这里后，会继续交给&lt;code&gt;handle_irq()&lt;/code&gt;判断类型。返回&lt;code&gt;-1&lt;/code&gt;表示中断没有被正常处理，跳转到&lt;code&gt;kill&lt;/code&gt;&lt;/p&gt;
 &lt;h4 id=&#34;识别时钟中断&#34;&gt;识别时钟中断
-&lt;/h4&gt;&lt;p&gt;在 &lt;code&gt;include/riscv.h&lt;/code&gt; 中定义对应的宏：&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;在&lt;code&gt;include/riscv.h&lt;/code&gt;中定义对应的宏：&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
@@ -2547,7 +2547,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;cp&#34;&gt;    case INTR_TIMER:
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;时钟中断在 &lt;code&gt;scause&lt;/code&gt; 中的值为 &lt;code&gt;INTERRUPT + 5&lt;/code&gt;&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;时钟中断在&lt;code&gt;scause&lt;/code&gt;中的值为&lt;code&gt;INTERRUPT + 5&lt;/code&gt;&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;code&gt;INTERRUPT&lt;/code&gt;： 表示最高位的中断标记&lt;/p&gt;
@@ -2558,7 +2558,7 @@
 &lt;/ul&gt;
 &lt;p&gt;这一段表示原代码&lt;code&gt;when_clock&lt;/code&gt;，在编译前会变成&lt;code&gt;case (INTERRUPT + 5)&lt;/code&gt;&lt;/p&gt;
 &lt;h4 id=&#34;中断处理&#34;&gt;中断处理
-&lt;/h4&gt;&lt;p&gt;&lt;code&gt;handle_irq()&lt;/code&gt; 中已经写好了时钟中断的处理过程。这里只需要在 &lt;code&gt;include/riscv.h&lt;/code&gt; 中实现&lt;code&gt;when_clock&lt;/code&gt;，让它能在时钟中断时调用&lt;code&gt;yield()&lt;/code&gt;：&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;&lt;code&gt;handle_irq()&lt;/code&gt;中已经写好了时钟中断的处理过程。这里只需要在&lt;code&gt;include/riscv.h&lt;/code&gt;中实现&lt;code&gt;when_clock&lt;/code&gt;，让它能在时钟中断时调用&lt;code&gt;yield()&lt;/code&gt;：&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
@@ -2604,16 +2604,16 @@
 &lt;img src=&#34;64.png&#34; style=&#34;width: 20%;&#34; /&gt;
 &lt;h3 id=&#34;踩坑记录-3&#34;&gt;踩坑记录
 &lt;/h3&gt;&lt;blockquote&gt;
-&lt;p&gt;编译时报错 &lt;code&gt;implicit declaration of function &#39;test_yield&#39;&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;编译时报错&lt;code&gt;implicit declaration of function &#39;test_yield&#39;&lt;/code&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;&lt;strong&gt;原因&lt;/strong&gt;：在 &lt;code&gt;user/src/init0.c&lt;/code&gt; 的 &lt;code&gt;main()&lt;/code&gt; 中调用了 &lt;code&gt;test_yield()&lt;/code&gt;，但在调用前没有声明或定义这个函数&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;解决方法&lt;/strong&gt;：将 &lt;code&gt;test_yield()&lt;/code&gt; 函数在 &lt;code&gt;main()&lt;/code&gt; 之前定义&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;原因&lt;/strong&gt;：在&lt;code&gt;user/src/init0.c&lt;/code&gt;的&lt;code&gt;main()&lt;/code&gt;中调用了&lt;code&gt;test_yield()&lt;/code&gt;，但在调用前没有声明或定义这个函数&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;解决方法&lt;/strong&gt;：将&lt;code&gt;test_yield()&lt;/code&gt;函数在&lt;code&gt;main()&lt;/code&gt;之前定义&lt;/p&gt;
 &lt;img src=&#34;48.png&#34; style=&#34;width: 100%;&#34; /&gt;
 &lt;blockquote&gt;
-&lt;p&gt;编译时报错 &lt;code&gt;TIME_SLICE_DEFAULT undeclared&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;编译时报错&lt;code&gt;TIME_SLICE_DEFAULT undeclared&lt;/code&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;&lt;strong&gt;原因&lt;/strong&gt;：在 &lt;code&gt;sched.c&lt;/code&gt; 中使用了 &lt;code&gt;TIME_SLICE_DEFAULT&lt;/code&gt;，但没有在任何地方定义它。编译器找不到 &lt;code&gt;TIME_SLICE_DEFAULT&lt;/code&gt; 所以直接报错&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;解决方法&lt;/strong&gt;：在 &lt;code&gt;include/kernel/proc.h&lt;/code&gt; 中定义默认时间片数量。这个文件是公共头文件，&lt;code&gt;irq.c&lt;/code&gt; 和 &lt;code&gt;sched.c&lt;/code&gt;都包含了它，因此可以使用其中定义的宏&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;原因&lt;/strong&gt;：在&lt;code&gt;sched.c&lt;/code&gt;中使用了&lt;code&gt;TIME_SLICE_DEFAULT&lt;/code&gt;，但没有在任何地方定义它。编译器找不到&lt;code&gt;TIME_SLICE_DEFAULT&lt;/code&gt;所以直接报错&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;解决方法&lt;/strong&gt;：在&lt;code&gt;include/kernel/proc.h&lt;/code&gt;中定义默认时间片数量。这个文件是公共头文件，&lt;code&gt;irq.c&lt;/code&gt;和&lt;code&gt;sched.c&lt;/code&gt;都包含了它，因此可以使用其中定义的宏&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2626,9 +2626,9 @@
 &lt;h2 id=&#34;文件系统&#34;&gt;文件系统
 &lt;/h2&gt;&lt;h3 id=&#34;磁盘块缓存&#34;&gt;磁盘块缓存
 &lt;/h3&gt;&lt;p&gt;磁盘访问速度比内存慢很多，所以文件系统会在内存中维护一组块缓存，读取磁盘块时，先在缓存里查找。如果目标块已经存在，就直接返回缓存，否则再选择一个空闲缓存块回收，用它去缓存新的磁盘块&lt;/p&gt;
-&lt;p&gt;这里使用 LRU 链表管理缓存块，LRU的淘汰特性是&lt;strong&gt;Least Recently Used&lt;/strong&gt;，也就是&lt;strong&gt;最近最少使用&lt;/strong&gt;。链表头表示最近使用过的缓存，链表尾表示最久没有使用的缓存。释放一个缓存块时，如果它已经没有外部引用，就把它移动到链表头。缓存未命中时，从链表尾部向前找 &lt;code&gt;refcnt == 0&lt;/code&gt; 的块进行回收&lt;/p&gt;
+&lt;p&gt;这里使用LRU链表管理缓存块，LRU的淘汰特性是&lt;strong&gt;Least Recently Used&lt;/strong&gt;，也就是&lt;strong&gt;最近最少使用&lt;/strong&gt;。链表头表示最近使用过的缓存，链表尾表示最久没有使用的缓存。释放一个缓存块时，如果它已经没有外部引用，就把它移动到链表头。缓存未命中时，从链表尾部向前找&lt;code&gt;refcnt == 0&lt;/code&gt;的块进行回收&lt;/p&gt;
 &lt;h4 id=&#34;lru链表初始化&#34;&gt;LRU链表初始化
-&lt;/h4&gt;&lt;p&gt;具体实现在 &lt;code&gt;src/fs/bio.c&lt;/code&gt;的&lt;code&gt;bcache_init&lt;/code&gt;函数中&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;具体实现在&lt;code&gt;src/fs/bio.c&lt;/code&gt;的&lt;code&gt;bcache_init&lt;/code&gt;函数中&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
@@ -2665,7 +2665,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;}&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;这段就是初始化一个缓存池。&lt;code&gt;bcache.buf&lt;/code&gt; 是包含 &lt;code&gt;NBUF&lt;/code&gt; 个缓存对象的数组，LRU 链表负责排列这些缓存的使用顺序。初始化结束后，所有缓存都处于可使用状态，此时没有缓存真正读入磁盘数据，LRU 顺序也没有实际意义，后续使用和释放缓存时才会调整顺序&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;这段就是初始化一个缓存池。&lt;code&gt;bcache.buf&lt;/code&gt;是包含&lt;code&gt;NBUF&lt;/code&gt;个缓存对象的数组，LRU链表负责排列这些缓存的使用顺序。初始化结束后，所有缓存都处于可使用状态，此时没有缓存真正读入磁盘数据，LRU顺序也没有实际意义，后续使用和释放缓存时才会调整顺序&lt;/p&gt;
 &lt;h4 id=&#34;lru缓存获取&#34;&gt;LRU缓存获取
 &lt;/h4&gt;&lt;p&gt;在&lt;code&gt;src/fs/bio.c&lt;/code&gt;中写入&lt;code&gt;bget&lt;/code&gt;。传入磁盘设备号与想读取的磁盘块号，实现命中与回收逻辑。一个磁盘块由设备号和块号共同确定，所以两个值都相同才表示命中&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -2766,14 +2766,14 @@
 &lt;p&gt;锁分为全局锁与睡眠锁：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;code&gt;bcache.lock&lt;/code&gt; 是全局锁，负责保护缓存链表和引用计数。只在查找缓存和修改 &lt;code&gt;refcnt&lt;/code&gt; 时使用，防止多个进程同时修改链表。找到目标缓存并增加 &lt;code&gt;refcnt&lt;/code&gt; 后，就可以释放它，让其他进程继续访问缓存链表&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;bcache.lock&lt;/code&gt;是全局锁，负责保护缓存链表和引用计数。只在查找缓存和修改&lt;code&gt;refcnt&lt;/code&gt;时使用，防止多个进程同时修改链表。找到目标缓存并增加&lt;code&gt;refcnt&lt;/code&gt;后，就可以释放它，让其他进程继续访问缓存链表&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;code&gt;b-&amp;gt;lock&lt;/code&gt; 是当前缓存自己的锁，用来保护当前缓存块中的具体内容 &lt;code&gt;b-&amp;gt;data&lt;/code&gt;，保证同一时间只有一个调用者修改它。获取睡眠锁可能需要等待，所以必须先释放全局锁，避免等待期间锁住整个缓存系统&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;b-&amp;gt;lock&lt;/code&gt;是当前缓存自己的锁，用来保护当前缓存块中的具体内容&lt;code&gt;b-&amp;gt;data&lt;/code&gt;，保证同一时间只有一个调用者修改它。获取睡眠锁可能需要等待，所以必须先释放全局锁，避免等待期间锁住整个缓存系统&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;h4 id=&#34;lru缓存释放&#34;&gt;LRU缓存释放
-&lt;/h4&gt;&lt;p&gt;当上层访问完块缓存后，用 &lt;code&gt;brelse&lt;/code&gt;来释放这个块缓存。函数会先同步这个块缓存与磁盘的内容，然后归还块缓存的引用，当引用为0时，块缓存就成为了可被淘汰的状态&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;当上层访问完块缓存后，用&lt;code&gt;brelse&lt;/code&gt;来释放这个块缓存。函数会先同步这个块缓存与磁盘的内容，然后归还块缓存的引用，当引用为0时，块缓存就成为了可被淘汰的状态&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
@@ -2828,7 +2828,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;}&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;当 &lt;code&gt;refcnt&lt;/code&gt; 减到 0 时，说明这个缓存块当前已经没有外部引用。它刚刚被使用完，所以属于最近使用过的块，需要从原来的位置删除，再移动到 LRU 链表头部。这样链表尾部就会逐渐保留最久没有被使用的缓存块。之后缓存未命中时，从尾部反向遍历，就能优先回收最近最少使用的块&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;当&lt;code&gt;refcnt&lt;/code&gt;减到0时，说明这个缓存块当前已经没有外部引用。它刚刚被使用完，所以属于最近使用过的块，需要从原来的位置删除，再移动到LRU链表头部。这样链表尾部就会逐渐保留最久没有被使用的缓存块。之后缓存未命中时，从尾部反向遍历，就能优先回收最近最少使用的块&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2842,16 +2842,16 @@
 &lt;/div&gt;&lt;blockquote&gt;
 &lt;p&gt;思考：缓存未命中时，回收最尾部当前未被引用的块，那么替换后新的缓存块就在链表最尾部。假如连续两次发生未命中，第二次未命中时，就会替换第一次未命中替换来的缓存块，可它并不是最久未使用的块&lt;/p&gt;
 &lt;p&gt;原因：发生替换就说明这个新缓存块要被使用了。使用完成后，&lt;code&gt;brelse&lt;/code&gt;会把它移动到链表头，而不是我最开始理解的保留在链表尾部。因此刚替换的缓存不会立即再次被回收。我忽略了使用的过程&lt;/p&gt;
-&lt;p&gt;替换的具体流程：更新块信息、 &lt;code&gt;refcnt=1&lt;/code&gt; 、&lt;code&gt;bread&lt;/code&gt; 从磁盘读入数据、&lt;strong&gt;使用缓存&lt;/strong&gt;、 &lt;code&gt;refcnt=0&lt;/code&gt;、移到头部&lt;/p&gt;
+&lt;p&gt;替换的具体流程：更新块信息、 &lt;code&gt;refcnt=1&lt;/code&gt; 、&lt;code&gt;bread&lt;/code&gt;从磁盘读入数据、&lt;strong&gt;使用缓存&lt;/strong&gt;、 &lt;code&gt;refcnt=0&lt;/code&gt;、移到头部&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h4 id=&#34;验证-4&#34;&gt;验证
 &lt;/h4&gt;&lt;p&gt;系统启动和读取文件时会触发块缓存的读写，这里能看到缓存块的命中与移动，说明实现成功&lt;/p&gt;
 &lt;img src=&#34;56.png&#34; style=&#34;width: 50%;&#34; /&gt;
 &lt;h3 id=&#34;fat32簇链&#34;&gt;FAT32簇链
-&lt;/h3&gt;&lt;p&gt;FAT32 是一种显式链式分配文件系统。它会把分区空间划分为多个簇。一个簇由多个扇区组成，是 FAT32 分配存储空间的基本单位。文件内容不一定连续存放在磁盘上，而是按簇存储，一个文件可能占用多个簇&lt;/p&gt;
-&lt;p&gt;簇之间的连接关系保存在 FAT 表中。每个簇在 FAT 表中都有一个对应表项，表项里保存的是下一个簇号。只要从文件起始簇开始，不断读取 FAT 表中的后继簇号，就可以沿着簇链找到整个文件的数据&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;FAT32是一种显式链式分配文件系统。它会把分区空间划分为多个簇。一个簇由多个扇区组成，是FAT32分配存储空间的基本单位。文件内容不一定连续存放在磁盘上，而是按簇存储，一个文件可能占用多个簇&lt;/p&gt;
+&lt;p&gt;簇之间的连接关系保存在FAT表中。每个簇在FAT表中都有一个对应表项，表项里保存的是下一个簇号。只要从文件起始簇开始，不断读取FAT表中的后继簇号，就可以沿着簇链找到整个文件的数据&lt;/p&gt;
 &lt;h4 id=&#34;函数实现-1&#34;&gt;函数实现
-&lt;/h4&gt;&lt;p&gt;在 &lt;code&gt;src/fs/fat32.c&lt;/code&gt;中实现&lt;code&gt;fat_next_cluster&lt;/code&gt;，它的作用是给定当前簇号 &lt;code&gt;cclus&lt;/code&gt;，返回它在 FAT 表中记录的下一个簇号&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;在&lt;code&gt;src/fs/fat32.c&lt;/code&gt;中实现&lt;code&gt;fat_next_cluster&lt;/code&gt;，它的作用是给定当前簇号&lt;code&gt;cclus&lt;/code&gt;，返回它在FAT表中记录的下一个簇号&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
@@ -2892,7 +2892,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;}&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;FAT 表很大，被分开放在多个扇区中。&lt;code&gt;clus2fatsec(fat, cclus)&lt;/code&gt; 用来找到记录当前簇号的那部分 FAT 表所属的扇区。&lt;code&gt;bread&lt;/code&gt; 把这个扇区读入内存，&lt;code&gt;buf&lt;/code&gt; 指向读出的内容&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;FAT表很大，被分开放在多个扇区中。&lt;code&gt;clus2fatsec(fat, cclus)&lt;/code&gt;用来找到记录当前簇号的那部分FAT表所属的扇区。&lt;code&gt;bread&lt;/code&gt;把这个扇区读入内存，&lt;code&gt;buf&lt;/code&gt;指向读出的内容&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2901,7 +2901,7 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-c&#34; data-lang=&#34;c&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;kt&#34;&gt;blk_buf_t&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;*&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;buf&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;nf&#34;&gt;bread&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;fat&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;-&amp;gt;&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;dev&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;nf&#34;&gt;clus2fatsec&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;fat&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;cclus&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;));&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;&lt;code&gt;buf-&amp;gt;data&lt;/code&gt; 指向刚刚读入内存的整个 FAT 扇区开头，&lt;code&gt;clus2offset(fat, cclus)&lt;/code&gt;计算出FAT表项位于该扇区的第几个字节。FAT32 中每个表项占 4 字节，所以找到偏移后，把这个位置的数据按 &lt;code&gt;uint32_t&lt;/code&gt; 读取出来，就得到了下一个簇号&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;&lt;code&gt;buf-&amp;gt;data&lt;/code&gt;指向刚刚读入内存的整个FAT扇区开头，&lt;code&gt;clus2offset(fat, cclus)&lt;/code&gt;计算出FAT表项位于该扇区的第几个字节。FAT32中每个表项占4字节，所以找到偏移后，把这个位置的数据按&lt;code&gt;uint32_t&lt;/code&gt;读取出来，就得到了下一个簇号&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2910,12 +2910,12 @@
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-c&#34; data-lang=&#34;c&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;n&#34;&gt;answer&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;=&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;*&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;kt&#34;&gt;uint32_t&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;*&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;)(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;buf&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;-&amp;gt;&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;data&lt;/span&gt; &lt;span class=&#34;o&#34;&gt;+&lt;/span&gt; &lt;span class=&#34;nf&#34;&gt;clus2offset&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;(&lt;/span&gt;&lt;span class=&#34;n&#34;&gt;fat&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt; &lt;span class=&#34;n&#34;&gt;cclus&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;));&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;FAT32 的表项虽然占 32 位，但簇号只使用低 28 位。因此通过&lt;code&gt;answer &amp;amp;= 0x0FFFFFFF;&lt;/code&gt;，把高 4 位清除&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;FAT32的表项虽然占32位，但簇号只使用低28位。因此通过&lt;code&gt;answer &amp;amp;= 0x0FFFFFFF;&lt;/code&gt;，把高4位清除&lt;/p&gt;
 &lt;h4 id=&#34;验证-5&#34;&gt;验证
-&lt;/h4&gt;&lt;p&gt;重新编译运行后，可以看到系统在读取文件时不断打印当前簇号和后继簇号，后面启动 shell 时也能看到类似输出。这说明系统在加载用户程序时已经正常使用了簇链追踪功能&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;重新编译运行后，可以看到系统在读取文件时不断打印当前簇号和后继簇号，后面启动shell时也能看到类似输出。这说明系统在加载用户程序时已经正常使用了簇链追踪功能&lt;/p&gt;
 &lt;img src=&#34;55.png&#34; style=&#34;width: 50%;&#34; /&gt;
 &lt;h3 id=&#34;fat32下的文件检索&#34;&gt;FAT32下的文件检索
-&lt;/h3&gt;&lt;p&gt;平时打开文件时，会传入一个文件名，比如 &lt;code&gt;test.txt&lt;/code&gt;。文件系统会根据这个名字在目录中找到对应的目录项，之后再读取内容。FAT32 的目录项比较特殊，会涉及短文件名和长文件名，这里的框架已经把这些细节封装到函数里，所以只需要处理文件查找的逻辑即可&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;平时打开文件时，会传入一个文件名，比如&lt;code&gt;test.txt&lt;/code&gt;。文件系统会根据这个名字在目录中找到对应的目录项，之后再读取内容。FAT32的目录项比较特殊，会涉及短文件名和长文件名，这里的框架已经把这些细节封装到函数里，所以只需要处理文件查找的逻辑即可&lt;/p&gt;
 &lt;p&gt;具体方法是遍历当前目录中的每一个逻辑目录项，拿到它的文件名，然后和目标文件名比较。如果名字相同，就把这个目录项保存下来，同时记录它在目录中的偏移位置&lt;/p&gt;
 &lt;h4 id=&#34;逻辑&#34;&gt;逻辑
 &lt;/h4&gt;&lt;p&gt;首先在&lt;code&gt;src/fs/fat32.c&lt;/code&gt;中查看入口函数，作用是在指定目录簇下寻找名为&lt;code&gt;name&lt;/code&gt;的目录项&lt;/p&gt;
@@ -2933,15 +2933,15 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;}&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;这个函数需要输出两份信息，同时还要用返回值表示成功或失败。C 函数只能直接返回一个值，所以这里采用指针输出&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;这个函数需要输出两份信息，同时还要用返回值表示成功或失败。C函数只能直接返回一个值，所以这里采用指针输出&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;code&gt;fat&lt;/code&gt;： FAT32 文件系统对象，里面保存簇大小和 FAT 表位置等&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;fat&lt;/code&gt;： FAT32文件系统对象，里面保存簇大小和FAT表位置等&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;dir_clus&lt;/code&gt;：要遍历的目录簇起始簇号&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;cname&lt;/code&gt;：需要查找的目标文件名&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;ret&lt;/code&gt;：目录项的输出地址&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;offset&lt;/code&gt;：目录项位置的输出地址&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;code&gt;fat_travs_logical_dir&lt;/code&gt; 负责遍历目录，同时屏蔽 FAT32 长短目录项的细节。它每遍历到一个逻辑目录项，就会调用一次 &lt;code&gt;lookup_handler&lt;/code&gt;，所以需要在 &lt;code&gt;lookup_handler&lt;/code&gt; 中判断当前文件名是不是目标&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;fat_travs_logical_dir&lt;/code&gt;负责遍历目录，同时屏蔽FAT32长短目录项的细节。它每遍历到一个逻辑目录项，就会调用一次&lt;code&gt;lookup_handler&lt;/code&gt;，所以需要在&lt;code&gt;lookup_handler&lt;/code&gt;中判断当前文件名是不是目标&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2963,13 +2963,13 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
 &lt;/div&gt;
 &lt;/div&gt;&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;fat&lt;/code&gt; ：FAT32 文件系统对象&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;fat&lt;/code&gt; ：FAT32文件系统对象&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;dir_clus&lt;/code&gt; ：要遍历目录的起始簇号&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;dir_offset&lt;/code&gt; ：遍历开始的位置&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;handler&lt;/code&gt; ：判断每个目录项的函数&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;state&lt;/code&gt; ：传递给 &lt;code&gt;handler&lt;/code&gt; 的状态信息&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;state&lt;/code&gt; ：传递给&lt;code&gt;handler&lt;/code&gt;的状态信息&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;code&gt;DEFINE_LOOKUP_HELPER&lt;/code&gt; 负责创建一个结构体，用来保存&lt;code&gt;handler&lt;/code&gt;所需的状态信息&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;DEFINE_LOOKUP_HELPER&lt;/code&gt;负责创建一个结构体，用来保存&lt;code&gt;handler&lt;/code&gt;所需的状态信息&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
@@ -2995,7 +2995,7 @@
 &lt;/ul&gt;
 &lt;p&gt;后两个参数是用于输出的，也就是在&lt;code&gt;handler&lt;/code&gt;中匹配到了对应的目录项后，需要将相关信息赋值给这些字段中指针所指向的位置&lt;/p&gt;
 &lt;h4 id=&#34;函数实现-2&#34;&gt;函数实现
-&lt;/h4&gt;&lt;p&gt;接下来，&lt;code&gt;fat_dirlookup&lt;/code&gt;会将&lt;code&gt;helper&lt;/code&gt;状态信息与&lt;code&gt;lookup_handler&lt;/code&gt;等信息传递给&lt;code&gt;fat_travs_logical_dir&lt;/code&gt;用于遍历。在 &lt;code&gt;src/fs/fat32.c&lt;/code&gt;中，写入&lt;code&gt;lookup_handler&lt;/code&gt;的逻辑&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;接下来，&lt;code&gt;fat_dirlookup&lt;/code&gt;会将&lt;code&gt;helper&lt;/code&gt;状态信息与&lt;code&gt;lookup_handler&lt;/code&gt;等信息传递给&lt;code&gt;fat_travs_logical_dir&lt;/code&gt;用于遍历。在&lt;code&gt;src/fs/fat32.c&lt;/code&gt;中，写入&lt;code&gt;lookup_handler&lt;/code&gt;的逻辑&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
@@ -3053,31 +3053,31 @@
 &lt;li&gt;&lt;code&gt;name&lt;/code&gt; ：当前遍历到的文件名&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;helper-&amp;gt;name&lt;/code&gt; ：目标文件名&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;比较长度用了 &lt;code&gt;strlen(helper-&amp;gt;name) + 1&lt;/code&gt;，是为了把字符串结尾的 &lt;code&gt;\0&lt;/code&gt; 也比较进去。如果只比较目标文件名长度，可能会出现前缀误判。比如目标是 &lt;code&gt;abc&lt;/code&gt;，当前文件名是 &lt;code&gt;abcd&lt;/code&gt;，前三个字符相同，但这两个文件名并不一样。把 &lt;code&gt;\0&lt;/code&gt; 一起比较后，&lt;code&gt;abc&lt;/code&gt; 的第四个字符是字符串结束符，&lt;code&gt;abcd&lt;/code&gt; 的第四个字符是 &lt;code&gt;d&lt;/code&gt;，就不会被误判成同一个文件&lt;/p&gt;
+&lt;p&gt;比较长度用了&lt;code&gt;strlen(helper-&amp;gt;name) + 1&lt;/code&gt;，是为了把字符串结尾的&lt;code&gt;\0&lt;/code&gt;也比较进去。如果只比较目标文件名长度，可能会出现前缀误判。比如目标是&lt;code&gt;abc&lt;/code&gt;，当前文件名是&lt;code&gt;abcd&lt;/code&gt;，前三个字符相同，但这两个文件名并不一样。把&lt;code&gt;\0&lt;/code&gt;一起比较后，&lt;code&gt;abc&lt;/code&gt;的第四个字符是字符串结束符，&lt;code&gt;abcd&lt;/code&gt;的第四个字符是&lt;code&gt;d&lt;/code&gt;，就不会被误判成同一个文件&lt;/p&gt;
 &lt;h4 id=&#34;验证-6&#34;&gt;验证
-&lt;/h4&gt;&lt;p&gt;重新编译运行，可以看到，&lt;code&gt;lookup_handler&lt;/code&gt; 会从目录开头逐项比较当前文件名和目标文件名。找到 &lt;code&gt;sh&lt;/code&gt; 后返回 &lt;code&gt;FR_OK&lt;/code&gt;。最后系统正常进入 shell&lt;/p&gt;
+&lt;/h4&gt;&lt;p&gt;重新编译运行，可以看到，&lt;code&gt;lookup_handler&lt;/code&gt;会从目录开头逐项比较当前文件名和目标文件名。找到&lt;code&gt;sh&lt;/code&gt;后返回&lt;code&gt;FR_OK&lt;/code&gt;。最后系统正常进入shell&lt;/p&gt;
 &lt;img src=&#34;54.png&#34; style=&#34;width: 70%;&#34; /&gt;
 &lt;h2 id=&#34;进程间通信&#34;&gt;进程间通信
 &lt;/h2&gt;&lt;h3 id=&#34;管道通信&#34;&gt;管道通信
-&lt;/h3&gt;&lt;p&gt;普通进程之间的地址空间是隔离的，一个进程不能直接访问另一个进程的变量。而管道就是内核提供的一块缓冲区，用来让两个进程之间传递数据。管道是单向传输，有读端和写端，进程可以通过 &lt;code&gt;write&lt;/code&gt; 往写端写入数据，通过 &lt;code&gt;read&lt;/code&gt; 从读端读取数据&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;普通进程之间的地址空间是隔离的，一个进程不能直接访问另一个进程的变量。而管道就是内核提供的一块缓冲区，用来让两个进程之间传递数据。管道是单向传输，有读端和写端，进程可以通过&lt;code&gt;write&lt;/code&gt;往写端写入数据，通过&lt;code&gt;read&lt;/code&gt;从读端读取数据&lt;/p&gt;
 &lt;p&gt;这里要做的是父进程从输入读取一个字符串，通过管道发给子进程。子进程把字符串转成全小写后，再通过另一个管道传回父进程，最后父进程进行输出&lt;/p&gt;
 &lt;h4 id=&#34;原理-2&#34;&gt;原理
 &lt;/h4&gt;&lt;p&gt;首先在&lt;code&gt;src/fs/pipe.c&lt;/code&gt;中查看创建管道的函数&lt;code&gt;pipe&lt;/code&gt;的实现&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;code&gt;pipealloc&lt;/code&gt;：创建管道，分配读写端。用户态中的 &lt;code&gt;fd[0]&lt;/code&gt; 对应读端，&lt;code&gt;fd[1]&lt;/code&gt; 对应写端&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;piperead&lt;/code&gt;：从管道读取数据。管道有数据时直接读，管道为空但写端还开着时阻塞等待，管道为空且写端关闭时返回 0&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;pipealloc&lt;/code&gt;：创建管道，分配读写端。用户态中的&lt;code&gt;fd[0]&lt;/code&gt;对应读端，&lt;code&gt;fd[1]&lt;/code&gt;对应写端&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;piperead&lt;/code&gt;：从管道读取数据。管道有数据时直接读，管道为空但写端还开着时阻塞等待，管道为空且写端关闭时返回0&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;pipewrite&lt;/code&gt;：向管道写入数据。缓冲区没满时正常写入，缓冲区满但读端还在时阻塞等待，读端关闭后继续写入会返回错误&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;pipeclose&lt;/code&gt;：关闭管道的一端。关闭写端会唤醒等待读取的进程，关闭读端会唤醒等待写入的进程。读端和写端都关闭后，管道占用的内存会被释放&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;__pipe_empty&lt;/code&gt;：判断管道是否为空，条件是 &lt;code&gt;nread == nwrite&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;__pipe_full&lt;/code&gt;：判断管道是否已满，条件是 &lt;code&gt;nwrite == nread + PIPESIZE&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;pipe_empty&lt;/code&gt; 和 &lt;code&gt;pipe_full&lt;/code&gt;：带加锁保护的空满管道判断函数，避免并发访问时状态不一致&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;__pipe_empty&lt;/code&gt;：判断管道是否为空，条件是&lt;code&gt;nread == nwrite&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;__pipe_full&lt;/code&gt;：判断管道是否已满，条件是&lt;code&gt;nwrite == nread + PIPESIZE&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;pipe_empty&lt;/code&gt;和&lt;code&gt;pipe_full&lt;/code&gt;：带加锁保护的空满管道判断函数，避免并发访问时状态不一致&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;管道内部可以理解成一个环形缓冲区。&lt;code&gt;nread&lt;/code&gt; 记录已经读出的字节数，&lt;code&gt;nwrite&lt;/code&gt; 记录已经写入的字节数，实际访问数组时通过 &lt;code&gt;% PIPESIZE&lt;/code&gt; 回到对应位置&lt;/p&gt;
+&lt;p&gt;管道内部可以理解成一个环形缓冲区。&lt;code&gt;nread&lt;/code&gt;记录已经读出的字节数，&lt;code&gt;nwrite&lt;/code&gt;记录已经写入的字节数，实际访问数组时通过&lt;code&gt;% PIPESIZE&lt;/code&gt;回到对应位置&lt;/p&gt;
 &lt;h4 id=&#34;函数实现-3&#34;&gt;函数实现
 &lt;/h4&gt;&lt;blockquote&gt;
 &lt;p&gt;管道是单向的，为了实现双向通信，这里创建了两个管道。管道的输入与输出句柄都会返回给当前的进程，为了让另一个进程可以访问，这里使用了&lt;code&gt;fork()&lt;/code&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;在 &lt;code&gt;user/src&lt;/code&gt; 下新建 &lt;code&gt;pipe_test.c&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;在&lt;code&gt;user/src&lt;/code&gt;下新建&lt;code&gt;pipe_test.c&lt;/code&gt;&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
 &lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
@@ -3220,8 +3220,8 @@
 &lt;img src=&#34;52.png&#34; style=&#34;width: 60%;&#34; /&gt;
 &lt;p&gt;这里的转换结果是由子进程通过管道传回父进程的。父进程只负责读取输入、发送接收数据、打印结果&lt;/p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;shell 里的 &lt;code&gt;|&lt;/code&gt; 也是用管道实现的。比如&lt;code&gt;ls | grep test&lt;/code&gt;，这个命令的意思是&lt;code&gt;ls&lt;/code&gt; 列出当前目录下的文件和目录，然后把输出结果交给 &lt;code&gt;grep test&lt;/code&gt; 继续处理，&lt;code&gt;grep test&lt;/code&gt; 从这些内容中筛选出包含 &lt;code&gt;test&lt;/code&gt; 的行&lt;/p&gt;
-&lt;p&gt;shell 会先创建一个管道，再创建两个子进程。一个子进程执行 &lt;code&gt;ls&lt;/code&gt;，另一个子进程执行 &lt;code&gt;grep test&lt;/code&gt;。通过 &lt;code&gt;dup&lt;/code&gt; 把 &lt;code&gt;ls&lt;/code&gt; 的输出改到管道写端，把 &lt;code&gt;grep&lt;/code&gt; 的输入改到管道读端。这样 &lt;code&gt;ls&lt;/code&gt; 输出的内容通过管道传给&lt;code&gt;grep&lt;/code&gt; ，就实现了前一个程序的输出作为后一个程序的输入&lt;/p&gt;
+&lt;p&gt;shell里的&lt;code&gt;|&lt;/code&gt;也是用管道实现的。比如&lt;code&gt;ls | grep test&lt;/code&gt;，这个命令的意思是&lt;code&gt;ls&lt;/code&gt;列出当前目录下的文件和目录，然后把输出结果交给&lt;code&gt;grep test&lt;/code&gt;继续处理，&lt;code&gt;grep test&lt;/code&gt;从这些内容中筛选出包含&lt;code&gt;test&lt;/code&gt;的行&lt;/p&gt;
+&lt;p&gt;shell会先创建一个管道，再创建两个子进程。一个子进程执行&lt;code&gt;ls&lt;/code&gt;，另一个子进程执行&lt;code&gt;grep test&lt;/code&gt;。通过&lt;code&gt;dup&lt;/code&gt;把&lt;code&gt;ls&lt;/code&gt;的输出改到管道写端，把&lt;code&gt;grep&lt;/code&gt;的输入改到管道读端。这样&lt;code&gt;ls&lt;/code&gt;输出的内容通过管道传给&lt;code&gt;grep&lt;/code&gt; ，就实现了前一个程序的输出作为后一个程序的输入&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h2 id=&#34;知识结构&#34;&gt;知识结构
 &lt;/h2&gt;&lt;h3 id=&#34;名词解释&#34;&gt;名词解释
@@ -3243,7 +3243,7 @@
 &lt;li&gt;&lt;code&gt;阻塞态&lt;/code&gt;：进程正在等待某个事件，暂时无法继续运行&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;互斥&lt;/code&gt;：同一时间只允许一个执行任务访问共享数据，防止内容被同时修改&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;调度队列&lt;/code&gt;：保存等待运行的进程，调度器会从中选择下一个进程&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;调度&lt;/code&gt;：内核决定接下来让哪个进程使用 CPU。虽然CPU一个核心同一时刻只能运行一个进程，但由于切换的足够快，从而看起来是同时运行&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;调度&lt;/code&gt;：内核决定接下来让哪个进程使用CPU。虽然CPU一个核心同一时刻只能运行一个进程，但由于切换的足够快，从而看起来是同时运行&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;调度器&lt;/code&gt;：内核中负责选择下一个运行进程的代码&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;时间片&lt;/code&gt;：一个进程每次可以连续使用CPU的时间，时间片用完后会重新进行调度&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;yield&lt;/code&gt;：进程主动让出CPU，让调度器选择其他进程运行&lt;/li&gt;
@@ -3308,10 +3308,10 @@
 &lt;h4 id=&#34;程序构建&#34;&gt;程序构建
 &lt;/h4&gt;&lt;ul&gt;
 &lt;li&gt;&lt;code&gt;字段&lt;/code&gt;：结构体中用来保存某一项数据的成员&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;uint64_t&lt;/code&gt;：64位无符号整数，在 64 位系统里，经常用来存地址、寄存器值、指针内存数据，因为 64 位地址本身就是一个 64 位数字
+&lt;li&gt;&lt;code&gt;uint64_t&lt;/code&gt;：64位无符号整数，在64位系统里，经常用来存地址、寄存器值、指针内存数据，因为64位地址本身就是一个64位数字
 &lt;ul&gt;
 &lt;li&gt;&lt;code&gt;uint&lt;/code&gt; = unsigned int&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;64&lt;/code&gt; = 64 位&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;64&lt;/code&gt; = 64位&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;_t&lt;/code&gt; = type&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
@@ -3354,10 +3354,10 @@
 &lt;p&gt;&lt;code&gt;内核线程创建流程&lt;/code&gt;：调用内核线程创建函数 &amp;gt; 分配PCB和内核栈 &amp;gt; 设置入口函数 &amp;gt; 设置为就绪态 &amp;gt; 加入调度队列 &amp;gt; 等待调度器运行&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;code&gt;系统调用流程&lt;/code&gt;：用户程序调用 syscall &amp;gt; 参数与 syscall 编号写入寄存器 &amp;gt; trap &amp;gt; CPU 陷入内核态 &amp;gt; 保存上下文到 trapframe &amp;gt; 内核根据 syscall 编号找到对应处理函数 &amp;gt; 解析参数并执行系统调用 &amp;gt; 返回值写入寄存器 &amp;gt; 恢复上下文 &amp;gt; 返回用户态继续执行&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;系统调用流程&lt;/code&gt;：用户程序调用syscall &amp;gt; 参数与syscall编号写入寄存器 &amp;gt; trap &amp;gt; CPU陷入内核态 &amp;gt; 保存上下文到trapframe &amp;gt; 内核根据syscall编号找到对应处理函数 &amp;gt; 解析参数并执行系统调用 &amp;gt; 返回值写入寄存器 &amp;gt; 恢复上下文 &amp;gt; 返回用户态继续执行&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;&lt;code&gt;程序加载流程&lt;/code&gt;：调用 exec &amp;gt; 读取 ELF &amp;gt; 遍历 Program Header &amp;gt; 找到 PT_LOAD 段 &amp;gt; mmap_map 创建 VMA &amp;gt; loadseg 加载段内容 &amp;gt; 设置入口地址 &amp;gt; 进入新程序执行&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;程序加载流程&lt;/code&gt;：调用exec &amp;gt; 读取ELF &amp;gt; 遍历Program Header &amp;gt; 找到PT_LOAD段 &amp;gt; mmap_map创建VMA &amp;gt; loadseg加载段内容 &amp;gt; 设置入口地址 &amp;gt; 进入新程序执行&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&lt;code&gt;FAT32 路径查找流程&lt;/code&gt;：从根目录或当前目录开始 &amp;gt; 取出一段文件名 &amp;gt; 遍历目录项 &amp;gt; 比较文件名 &amp;gt; 找到后进入下一级目录 &amp;gt; 重复直到找到目标文件&lt;/p&gt;
@@ -3389,73 +3389,73 @@
 &lt;li&gt;&lt;code&gt;用户程序&lt;/code&gt;：
 &lt;ul&gt;
 &lt;li&gt;常见位置：&lt;code&gt;user/src&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;常见方法：编写用户程序 &amp;gt; 构建生成 ELF &amp;gt; 在 &lt;code&gt;init0&lt;/code&gt; 或 shell 中运行 &amp;gt; 需要内核功能时通过系统调用进入内核&lt;/li&gt;
+&lt;li&gt;常见方法：编写用户程序 &amp;gt; 构建生成ELF &amp;gt; 在&lt;code&gt;init0&lt;/code&gt;或shell中运行 &amp;gt; 需要内核功能时通过系统调用进入内核&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li&gt;&lt;code&gt;系统调用&lt;/code&gt;：
 &lt;ul&gt;
-&lt;li&gt;常见位置：&lt;code&gt;entry/syscall.tbl&lt;/code&gt;、&lt;code&gt;src/kernel/syscall.c&lt;/code&gt;、具体的 &lt;code&gt;src/sys_xxx.c&lt;/code&gt;、&lt;code&gt;src/Makefile&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;常见方法：分配 syscall number &amp;gt; 在 &lt;code&gt;syscall.tbl&lt;/code&gt; 注册 &amp;gt; 实现 &lt;code&gt;sys_xxx&lt;/code&gt; &amp;gt; 加入内核构建 &amp;gt; 用户态准备参数并执行 &lt;code&gt;ecall&lt;/code&gt; &amp;gt; 内核根据调用号找到对应函数&lt;/li&gt;
+&lt;li&gt;常见位置：&lt;code&gt;entry/syscall.tbl&lt;/code&gt;、&lt;code&gt;src/kernel/syscall.c&lt;/code&gt;、具体的&lt;code&gt;src/sys_xxx.c&lt;/code&gt;、&lt;code&gt;src/Makefile&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;常见方法：分配syscall number &amp;gt; 在&lt;code&gt;syscall.tbl&lt;/code&gt;注册 &amp;gt; 实现&lt;code&gt;sys_xxx&lt;/code&gt; &amp;gt; 加入内核构建 &amp;gt; 用户态准备参数并执行&lt;code&gt;ecall&lt;/code&gt; &amp;gt; 内核根据调用号找到对应函数&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li&gt;&lt;code&gt;进程&lt;/code&gt;：
 &lt;ul&gt;
 &lt;li&gt;常见位置：&lt;code&gt;include/kernel/proc.h&lt;/code&gt;、&lt;code&gt;src/kernel/proc.c&lt;/code&gt;、&lt;code&gt;src/kernel/clone.c&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;常见方法：PCB 保存进程状态 &amp;gt; 创建进程时初始化或继承字段 &amp;gt; 调度器根据状态选择进程 &amp;gt; 进程退出后回收相关资源&lt;/li&gt;
+&lt;li&gt;常见方法：PCB保存进程状态 &amp;gt; 创建进程时初始化或继承字段 &amp;gt; 调度器根据状态选择进程 &amp;gt; 进程退出后回收相关资源&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li&gt;&lt;code&gt;内核线程&lt;/code&gt;：
 &lt;ul&gt;
 &lt;li&gt;常见位置：&lt;code&gt;src/mythread.c&lt;/code&gt;、&lt;code&gt;src/main.c&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;常见方法：编写内核线程执行函数 &amp;gt; 使用 &lt;code&gt;kthread_create&lt;/code&gt; 创建线程 &amp;gt; 设置为可调度状态 &amp;gt; 调度器选中后在内核态执行&lt;/li&gt;
+&lt;li&gt;常见方法：编写内核线程执行函数 &amp;gt; 使用&lt;code&gt;kthread_create&lt;/code&gt;创建线程 &amp;gt; 设置为可调度状态 &amp;gt; 调度器选中后在内核态执行&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li&gt;&lt;code&gt;进程调度&lt;/code&gt;：
 &lt;ul&gt;
 &lt;li&gt;常见位置：&lt;code&gt;src/kernel/sched.c&lt;/code&gt;、&lt;code&gt;src/kernel/irq.c&lt;/code&gt;、&lt;code&gt;include/kernel/proc.h&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;常见方法：PCB 保存调度状态 &amp;gt; 时钟中断更新剩余时间片 &amp;gt; 时间片耗尽或进程主动 &lt;code&gt;yield&lt;/code&gt; &amp;gt; 回到调度器 &amp;gt; 选择新的可运行进程并切换上下文&lt;/li&gt;
+&lt;li&gt;常见方法：PCB保存调度状态 &amp;gt; 时钟中断更新剩余时间片 &amp;gt; 时间片耗尽或进程主动&lt;code&gt;yield&lt;/code&gt; &amp;gt; 回到调度器 &amp;gt; 选择新的可运行进程并切换上下文&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li&gt;&lt;code&gt;异常与中断&lt;/code&gt;：
 &lt;ul&gt;
 &lt;li&gt;常见位置：&lt;code&gt;src/kernel/trap.c&lt;/code&gt;、&lt;code&gt;src/kernel/irq.c&lt;/code&gt;、&lt;code&gt;src/kernel/pagefault.c&lt;/code&gt;、&lt;code&gt;include/riscv.h&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;常见方法：CPU 发生 trap &amp;gt; 读取 &lt;code&gt;scause&lt;/code&gt; 判断原因 &amp;gt; 中断交给 &lt;code&gt;handle_irq&lt;/code&gt; &amp;gt; page fault 交给 &lt;code&gt;handle_pagefault&lt;/code&gt; &amp;gt; 处理完成后恢复上下文继续执行&lt;/li&gt;
+&lt;li&gt;常见方法：CPU发生trap &amp;gt; 读取&lt;code&gt;scause&lt;/code&gt;判断原因 &amp;gt; 中断交给&lt;code&gt;handle_irq&lt;/code&gt; &amp;gt; page fault交给&lt;code&gt;handle_pagefault&lt;/code&gt; &amp;gt; 处理完成后恢复上下文继续执行&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li&gt;&lt;code&gt;虚拟内存&lt;/code&gt;：
 &lt;ul&gt;
 &lt;li&gt;常见位置：&lt;code&gt;include/mm/mmap.h&lt;/code&gt;、&lt;code&gt;mm/mmap.c&lt;/code&gt;、&lt;code&gt;mm/vm.h&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;常见方法：VMA 描述虚拟内存区域 &amp;gt; 链表管理一个进程的多个 VMA &amp;gt; 建立虚拟地址到物理内存的映射 &amp;gt; 使用 &lt;code&gt;copy_from_user&lt;/code&gt; 和 &lt;code&gt;copy_to_user&lt;/code&gt; 在用户空间与内核空间传递数据&lt;/li&gt;
+&lt;li&gt;常见方法：VMA描述虚拟内存区域 &amp;gt; 链表管理一个进程的多个VMA &amp;gt; 建立虚拟地址到物理内存的映射 &amp;gt; 使用&lt;code&gt;copy_from_user&lt;/code&gt;和&lt;code&gt;copy_to_user&lt;/code&gt;在用户空间与内核空间传递数据&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li&gt;&lt;code&gt;程序加载&lt;/code&gt;：
 &lt;ul&gt;
 &lt;li&gt;常见位置：&lt;code&gt;src/kernel/exec.c&lt;/code&gt;、&lt;code&gt;include/elf.h&lt;/code&gt;、&lt;code&gt;mm/mmap.c&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;常见方法：&lt;code&gt;exec&lt;/code&gt; 读取 ELF Header &amp;gt; 遍历 Program Header &amp;gt; 找到 &lt;code&gt;PT_LOAD&lt;/code&gt; &amp;gt; 根据 &lt;code&gt;vaddr&lt;/code&gt; 和 &lt;code&gt;memsz&lt;/code&gt; 创建 VMA &amp;gt; 根据 &lt;code&gt;off&lt;/code&gt; 和 &lt;code&gt;filesz&lt;/code&gt; 读取段内容 &amp;gt; 设置程序入口和用户栈 &amp;gt; 进入新程序执行&lt;/li&gt;
+&lt;li&gt;常见方法：&lt;code&gt;exec&lt;/code&gt;读取ELF Header &amp;gt; 遍历Program Header &amp;gt; 找到&lt;code&gt;PT_LOAD&lt;/code&gt; &amp;gt; 根据&lt;code&gt;vaddr&lt;/code&gt;和&lt;code&gt;memsz&lt;/code&gt;创建VMA &amp;gt; 根据&lt;code&gt;off&lt;/code&gt;和&lt;code&gt;filesz&lt;/code&gt;读取段内容 &amp;gt; 设置程序入口和用户栈 &amp;gt; 进入新程序执行&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li&gt;&lt;code&gt;磁盘块缓存&lt;/code&gt;：
 &lt;ul&gt;
 &lt;li&gt;常见位置：&lt;code&gt;src/fs/bio.c&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;常见方法：&lt;code&gt;bget&lt;/code&gt; 查找缓存 &amp;gt; 命中时增加 &lt;code&gt;refcnt&lt;/code&gt; &amp;gt; 未命中时回收 LRU 尾部缓存 &amp;gt; &lt;code&gt;bread&lt;/code&gt; 读取数据 &amp;gt; 使用完成后 &lt;code&gt;brelse&lt;/code&gt; 归还缓存并更新 LRU&lt;/li&gt;
+&lt;li&gt;常见方法：&lt;code&gt;bget&lt;/code&gt;查找缓存 &amp;gt; 命中时增加&lt;code&gt;refcnt&lt;/code&gt; &amp;gt; 未命中时回收LRU尾部缓存 &amp;gt; &lt;code&gt;bread&lt;/code&gt;读取数据 &amp;gt; 使用完成后&lt;code&gt;brelse&lt;/code&gt;归还缓存并更新LRU&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li&gt;&lt;code&gt;FAT32 文件系统&lt;/code&gt;：
 &lt;ul&gt;
 &lt;li&gt;常见位置：&lt;code&gt;src/fs/fat32.c&lt;/code&gt;、&lt;code&gt;src/fs/bio.c&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;常见方法：根据簇号定位 FAT 表项 &amp;gt; 得到下一簇组成簇链 &amp;gt; 遍历目录中的逻辑目录项 &amp;gt; 比较文件名找到目标 &amp;gt; 沿簇链读取文件内容&lt;/li&gt;
+&lt;li&gt;常见方法：根据簇号定位FAT表项 &amp;gt; 得到下一簇组成簇链 &amp;gt; 遍历目录中的逻辑目录项 &amp;gt; 比较文件名找到目标 &amp;gt; 沿簇链读取文件内容&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li&gt;&lt;code&gt;管道&lt;/code&gt;：
 &lt;ul&gt;
 &lt;li&gt;常见位置：&lt;code&gt;src/fs/pipe.c&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;常见方法：创建管道和读写端 &amp;gt; &lt;code&gt;write&lt;/code&gt; 写入数据 &amp;gt; &lt;code&gt;read&lt;/code&gt; 读取数据 &amp;gt; 空或满时根据另一端状态决定阻塞或返回 &amp;gt; 两端关闭后释放管道&lt;/li&gt;
+&lt;li&gt;常见方法：创建管道和读写端 &amp;gt; &lt;code&gt;write&lt;/code&gt;写入数据 &amp;gt; &lt;code&gt;read&lt;/code&gt;读取数据 &amp;gt; 空或满时根据另一端状态决定阻塞或返回 &amp;gt; 两端关闭后释放管道&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;li&gt;&lt;code&gt;调试工具&lt;/code&gt;：
 &lt;ul&gt;
 &lt;li&gt;常见工具：&lt;code&gt;kprintf&lt;/code&gt;、GDB、&lt;code&gt;objdump&lt;/code&gt;、&lt;code&gt;readelf&lt;/code&gt;、&lt;code&gt;addr2line&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;常见方法：&lt;code&gt;kprintf&lt;/code&gt; 打印状态 &amp;gt; GDB 查看寄存器和调用栈 &amp;gt; &lt;code&gt;objdump&lt;/code&gt; 反汇编 &amp;gt; &lt;code&gt;readelf&lt;/code&gt; 查看 ELF &amp;gt; &lt;code&gt;addr2line&lt;/code&gt; 根据地址定位源码&lt;/li&gt;
+&lt;li&gt;常见方法：&lt;code&gt;kprintf&lt;/code&gt;打印状态 &amp;gt; GDB查看寄存器和调用栈 &amp;gt; &lt;code&gt;objdump&lt;/code&gt;反汇编 &amp;gt; &lt;code&gt;readelf&lt;/code&gt;查看ELF &amp;gt; &lt;code&gt;addr2line&lt;/code&gt;根据地址定位源码&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
 &lt;/ul&gt;

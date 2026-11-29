@@ -13,7 +13,7 @@
         <pubDate>Tue, 01 Jul 2025 04:46:39 +0800</pubDate>
         
         <guid>https://th4uma.github.io/post/fpvup/</guid>
-        <description>&lt;img src="https://th4uma.github.io/images/cover/ehj.jpg" alt="Featured image of post [002号机]FPV起飞装置" /&gt;&lt;h2 id=&#34;前言&#34;&gt;前言
+        <description>&lt;img src="https://th4uma.github.io/images/previews/da5b1c67594d041544b1090b245feea4ea728434be64f5b4613d9fb0d22b9db6_800.webp" alt="Featured image of post [002号机]FPV起飞装置" /&gt;&lt;h2 id=&#34;前言&#34;&gt;前言
 &lt;/h2&gt;&lt;p&gt;之后要参加的比赛要求赛机从一个桶中起飞，桶必须保持完整，因此我需要设计一个能快速开启的起飞装置&lt;/p&gt;
 &lt;p&gt;我的设想是桶分为外壳和内部支架两部分，关闭状态外壳下部被固定在支架上部，开启后外壳落下，这样能在保证桶完整的前提下，实现快速打开。开关部分打算用舵机或电磁铁&lt;/p&gt;
 &lt;p&gt;老登机如下：&lt;/p&gt;
@@ -31,19 +31,19 @@
 &lt;/h3&gt;&lt;p&gt;整体大改，这次想出了完整的供电方案，画了舵机架和桶导轨&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;&lt;strong&gt;硬件清单&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;两个 7.4V 锂电池，三个降压模块，两个ESP32，两个舵机&lt;/p&gt;
+&lt;p&gt;两个7.4V锂电池，三个降压模块，两个ESP32，两个舵机&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;接收端接线&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;接收端锂电池 → 并联两个降压模块：&lt;/p&gt;
 &lt;p&gt;降压模块1：
-输出5V → 两个舵机 VCC
+输出5V → 两个舵机VCC
 舵机GND ↔ 主GND&lt;/p&gt;
 &lt;p&gt;降压模块2：
-输出5V → ESP32 VIN 引脚
-ESP32 GND ↔ 降压模块2 GND ↔ 舵机 GND（共地）&lt;/p&gt;
+输出5V → ESP32 VIN引脚
+ESP32 GND ↔ 降压模块2 GND ↔ 舵机GND（共地）&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;遥控端接线&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;遥控端锂电池 → 降压模块：
 → ESP32 VIN
-→ ESP32 GND ↔ 降压模块 GND&lt;/p&gt;
+→ ESP32 GND ↔ 降压模块GND&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;通信采用ESP-NOW&lt;/strong&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;img src=&#34;ehj4.png&#34; style=&#34;width: 60%;&#34; /&gt;
@@ -51,16 +51,16 @@ ESP32 GND ↔ 降压模块2 GND ↔ 舵机 GND（共地）&lt;/p&gt;
 &lt;/h3&gt;&lt;p&gt;买的东西还没到，从老登机上拆零件时，突然琢磨明白了老登机的原理。原来老登机用的是433遥控器，比espnow成本低还稳定方便，所以打算改成这个新方案，不得不感慨我知识的不足&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;&lt;strong&gt;硬件清单&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;一个7.4V 锂电池，一个3.7V 锂电池，一个降压模块，一个ESP32，一个433MHz 发送与接收模块，两个舵机&lt;/p&gt;
+&lt;p&gt;一个7.4V锂电池，一个3.7V锂电池，一个降压模块，一个ESP32，一个433MHz发送与接收模块，两个舵机&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;电路接线&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;7.4V 锂电池 ──► 降压模块1 → 输出 5V → 并联连接两个舵机的 VCC和ESP32VIN
+&lt;p&gt;7.4V锂电池 ──► 降压模块1 → 输出5V → 并联连接两个舵机的VCC和ESP32VIN
 舵机GND → 接主GND
-3.7V 锂电池──►433模块 IN+
-433模块 IN- 接电池GND
-433模块 OUT- 接主GND
-433模块 OUT+ → 接 ESP32 数字输入引脚&lt;/p&gt;
+3.7V锂电池──►433模块IN+
+433模块IN- 接电池GND
+433模块OUT- 接主GND
+433模块OUT+ → 接ESP32数字输入引脚&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;&lt;strong&gt;注意：433 接收模块的电源地（IN-）不要和主电源地混接，但信号输出的 GND 要共地，否则 ESP32 无法识别信号，刚开始因为错误接线排查了好久&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;注意：433接收模块的电源地（IN-）不要和主电源地混接，但信号输出的GND要共地，否则ESP32无法识别信号，刚开始因为错误接线排查了好久&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;程序如下：&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
@@ -477,7 +477,7 @@ ESP32 GND ↔ 降压模块2 GND ↔ 舵机 GND（共地）&lt;/p&gt;
         <pubDate>Wed, 25 Jun 2025 23:26:20 +0800</pubDate>
         
         <guid>https://th4uma.github.io/post/nixie_tube/</guid>
-        <description>&lt;img src="https://th4uma.github.io/images/cover/yhj.jpg" alt="Featured image of post [001号机]辉光管时钟" /&gt;&lt;blockquote&gt;
+        <description>&lt;img src="https://th4uma.github.io/images/previews/27fde88d1d436ee109af164003640acbdfd62a50df21b8f0228d5dbb5c18e207_800.webp" alt="Featured image of post [001号机]辉光管时钟" /&gt;&lt;blockquote&gt;
 &lt;p&gt;本项目复刻自立创开源 &lt;a class=&#34;link&#34; href=&#34;https://oshwhub.com/squirrelmedia/1115-shi-jian-xian-bian-dong-yi&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;时间线变动仪-SQUIRRELMEDIA &lt;/a&gt;,初始作者是bilibili用户&lt;a class=&#34;link&#34; href=&#34;https://www.bilibili.com/video/BV1N44y1q7Tf&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt; &lt;strong&gt;@遗落之沙&lt;/strong&gt;&lt;/a&gt;，外观参考&lt;a class=&#34;link&#34; href=&#34;https://nixieclock.org/?p=893&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;

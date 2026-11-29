@@ -10,10 +10,10 @@
 <meta property='og:description' content="改进一下老古董课程实验">
 <meta property='og:url' content='https://th4uma.github.io/post/linux_kernel/'>
 <meta property='og:site_name' content='Thaumazein&#39;s Shelter'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-04-22T21:45:02&#43;08:00'/><meta property='article:modified_time' content='2026-04-22T21:45:02&#43;08:00'/><meta property='og:image' content='https://th4uma.github.io/images/cover/lk.jpg' />
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-04-22T21:45:02&#43;08:00'/><meta property='article:modified_time' content='2026-04-22T21:45:02&#43;08:00'/><meta property='og:image' content='https://th4uma.github.io/images/previews/8d74cebb4d2c7ecd8d8c7f3e3851dae8ff628740d81102042c7c58a219bbd75e_800.webp' />
 <meta name="twitter:title" content="Linux 内核编译及添加系统调用">
 <meta name="twitter:description" content="改进一下老古董课程实验"><meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content='https://th4uma.github.io/images/cover/lk.jpg' />
+    <meta name="twitter:image" content='https://th4uma.github.io/images/previews/8d74cebb4d2c7ecd8d8c7f3e3851dae8ff628740d81102042c7c58a219bbd75e_800.webp' />
     <link rel="shortcut icon" href="/favicon.ico" />
 
     </head>
@@ -292,7 +292,7 @@ unicode: "f6d2"
       </ol>
     </li>
     <li><a href="#进行测试">进行测试</a></li>
-    <li><a href="#附ubuntu-和-openeuler-的差异">附：Ubuntu 和 openEuler 的差异</a></li>
+    <li><a href="#附ubuntu和openeuler的差异">附：Ubuntu和openEuler的差异</a></li>
   </ol>
 </nav>
         </div>
@@ -306,11 +306,15 @@ unicode: "f6d2"
             <main class="main full-width">
     <article class="has-image main-article">
     <header class="article-header">
+        
+        
         <div class="article-image">
-            <a href="/post/linux_kernel/">
-                
-                    <img src="/images/cover/lk.jpg" loading="lazy" alt="Featured image of post Linux 内核编译及添加系统调用" />
-                
+            <a href="https://th4uma.github.io/images/cover/lk.jpg"
+                onclick="event.preventDefault()" ondblclick="event.preventDefault();window.open(this.href,'_blank','noopener')">
+                <img src="/images/previews/8d74cebb4d2c7ecd8d8c7f3e3851dae8ff628740d81102042c7c58a219bbd75e_800.webp" data-original="https://th4uma.github.io/images/cover/lk.jpg"
+                    srcset="/images/previews/8d74cebb4d2c7ecd8d8c7f3e3851dae8ff628740d81102042c7c58a219bbd75e_800.webp 800w, /images/previews/8d74cebb4d2c7ecd8d8c7f3e3851dae8ff628740d81102042c7c58a219bbd75e_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px"
+                    width="1600" height="1067"
+                    loading="lazy" alt="Featured image of post Linux 内核编译及添加系统调用">
             </a>
         </div>
     
@@ -384,18 +388,20 @@ unicode: "f6d2"
     <section class="article-content">
     
     
+    
+    
     <h2 id="前言">前言
 </h2><p>这学期上了一门挺感兴趣的操作系统课，课程实践内容就是标题。但问题来了，教程里面给的是华为云和openEuler发行版的教程，这让我很不理解。毋庸置疑这项任务是非常有学习价值的，但这种冷门发行版很多操作都和主流发行版不同，与其说是学习，不如说是照本宣科完成一项死板的任务。而之后真正需要用到的时候，又要重新学习一遍其他发行版的流程，无形中增加了学习成本。不过毕竟大学的教育就是这样，不合理的教学已经司空见惯了</p>
-<p>好在这次实验的核心其实和发行版关系不大，重点在于内核编译流程和系统调用的原理，只要保证方法正确，换环境不会影响结果。为了不让自己失去动力，从而随便糊弄过去，错失了宝贵的课堂学习机会，我就直接在 Ubuntu 上做了一遍</p>
+<p>好在这次实验的核心其实和发行版关系不大，重点在于内核编译流程和系统调用的原理，只要保证方法正确，换环境不会影响结果。为了不让自己失去动力，从而随便糊弄过去，错失了宝贵的课堂学习机会，我就直接在Ubuntu上做了一遍</p>
 <h2 id="环境">环境
 </h2><p>我使用的是Ubuntu 24.04.4 LTS 64位 的虚拟机</p>
 <ul>
-<li>CPU：4 核</li>
+<li>CPU：4核</li>
 <li>内存：8GB</li>
 <li>硬盘：50GB</li>
 <li>网络：NAT模式</li>
 </ul>
-<p><img src="/post/arp/1.png"
+<p><img src="/post/arp/1.png" data-original="https://th4uma.github.io/post/arp/1.png"
 	
 	
 	
@@ -432,13 +438,13 @@ unicode: "f6d2"
 </div>
 </div><h2 id="内核编译">内核编译
 </h2><h3 id="获取源码">获取源码
-</h3><p>从Linux内核官方归档网站下载源码。我下载的是 <code>5.15.148</code>版本</p>
+</h3><p>从Linux内核官方归档网站下载源码。我下载的是<code>5.15.148</code>版本</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">wget https://cdn.kernel.org/pub/linux/kernel/v5.x/linux-5.15.148.tar.xz
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">wget https://cdn.kernel.org/pub/linux/kernel/v5.x/linux-5.15.148.tar.xz
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>解压源码</p>
@@ -447,7 +453,7 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">tar -xvf linux-5.15.148.tar.xz
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">tar -xvf linux-5.15.148.tar.xz
 </span></span></code></pre></td></tr></table>
 </div>
 </div><h3 id="配置内核">配置内核
@@ -508,7 +514,7 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">grep <span class="s2">&#34;CONFIG_SYSTEM_TRUSTED_KEYS&#34;</span> .config
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="1.png" style="width: 100%;" />
+</div><img srcset="/images/previews/170baa7774a415b94d59a392551b3631b7adf01ddf064776a09e1fcaaca549ac_800.webp 800w, /images/previews/170baa7774a415b94d59a392551b3631b7adf01ddf064776a09e1fcaaca549ac_1600.webp 806w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/linux_kernel/1.png" data-original="https://th4uma.github.io/post/linux_kernel/1.png" style="width: 100%;" />
 <h3 id="编译">编译
 </h3><p>查看可编译项</p>
 <div class="highlight"><div class="chroma">
@@ -520,10 +526,10 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>可以看到<code>bzImage      - Compressed kernel image (arch/x86/boot/bzImage)</code>，这就是编译生成的内核镜像</p>
-<img src="2.png" style="width: 100%;" />
-<p>执行编译，这里 <code>$(nproc)</code> 是自动获取的 CPU 核数，这样可以同时运行多个编译任务，加快编译速度</p>
+<img srcset="/images/previews/fb28dae29f2f28e92245cf48a1dd126a81d786ce745209a5b364f72f7d0b4ce6_800.webp 800w, /images/previews/fb28dae29f2f28e92245cf48a1dd126a81d786ce745209a5b364f72f7d0b4ce6_1600.webp 807w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/linux_kernel/2.png" data-original="https://th4uma.github.io/post/linux_kernel/2.png" style="width: 100%;" />
+<p>执行编译，这里 <code>$(nproc)</code>是自动获取的CPU核数，这样可以同时运行多个编译任务，加快编译速度</p>
 <blockquote>
-<p>执行命令进行编译前务必确认剩余存储大于20G，否则很可能由于存储不足导致编译失败，可以执行 <code>df -h</code> 查看 <code>/</code> 分区</p>
+<p>执行命令进行编译前务必确认剩余存储大于20G，否则很可能由于存储不足导致编译失败，可以执行<code>df -h</code>查看<code>/</code>分区</p>
 </blockquote>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -541,7 +547,7 @@ unicode: "f6d2"
 <p>内核编译时间比较长，一般需要几十分钟甚至几小时</p>
 </blockquote>
 <p>一段时间后可以看到编译完成</p>
-<img src="3.png" style="width: 70%;" />
+<img srcset="/images/previews/d4b0871648d8c8d6b4382d92e7a44318ed4dac11b872e62327d80d950378f034_800.webp 604w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/linux_kernel/3.png" data-original="https://th4uma.github.io/post/linux_kernel/3.png" style="width: 70%;" />
 <h3 id="安装">安装
 </h3><p>编译完成后执行下面的命令，安装模块和内核镜像</p>
 <blockquote>
@@ -557,7 +563,7 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">sudo make install
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="5.png" style="width: 90%;" />
+</div><img srcset="/images/previews/1efb0386503577bbc112f009445059fc8cca43cd3bbc61d20d8000b1718c4dc8_800.webp 777w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/linux_kernel/5.png" data-original="https://th4uma.github.io/post/linux_kernel/5.png" style="width: 90%;" />
 <p>完成后重启系统</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -578,7 +584,7 @@ unicode: "f6d2"
 </div>
 </div><blockquote>
 <p><strong>遇到问题：重启后没有进入GRUB菜单，无法选择启动项，还是进入了原来的内核</strong></p>
-<img src="6.png" style="width: 70%;" />
+<img srcset="/images/previews/5e7b697f0a32328295b8ad6927e47af6e2658c97ab4339d75c4e47a45ab059d7_800.webp 524w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/linux_kernel/6.png" data-original="https://th4uma.github.io/post/linux_kernel/6.png" style="width: 70%;" />
 <p>检查GRUB配置文件</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -589,7 +595,7 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>可以看到GRUB菜单是隐藏的</p>
-<img src="7.png" style="width: 90%;" />
+<img srcset="/images/previews/e0eeb942ae3dc41a1b3d237199a25f748c9a8123269440b697c9752225ed6899_800.webp 800w, /images/previews/e0eeb942ae3dc41a1b3d237199a25f748c9a8123269440b697c9752225ed6899_1600.webp 803w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/linux_kernel/7.png" data-original="https://th4uma.github.io/post/linux_kernel/7.png" style="width: 90%;" />
 <p>设置开机时显示10秒GRUB菜单：</p>
 <ul>
 <li><code>GRUB_TIMEOUT_STYLE=menu</code></li>
@@ -605,14 +611,14 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>输出中有这一行<code>Found linux image: /boot/vmlinuz-5.15.148</code>，说明内核确实安装成功了，只是刚刚默认进入了原来的内核</p>
-<img src="8.png" style="width: 90%;" />
+<img srcset="/images/previews/31a1fbade3e8f35ff13ecfb0c79dd28e08269b5cc3241d5b38d3a01701c9e4b1_800.webp 775w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/linux_kernel/8.png" data-original="https://th4uma.github.io/post/linux_kernel/8.png" style="width: 90%;" />
 <p>再次重启，在 GRUB 界面选择<code>Advanced options for Ubuntu</code></p>
-<img src="9.png" style="width: 90%;" />
+<img src="https://th4uma.github.io/post/linux_kernel/9.png" data-original="https://th4uma.github.io/post/linux_kernel/9.png" style="width: 90%;" />
 <p>进入后，可以看到刚刚编译的内核<code>Ubuntu, with Linux 5.15.148</code>，选中并回车，进入系统后重新输入命令进行验证</p>
-<img src="10.png" style="width: 90%;" />
+<img src="https://th4uma.github.io/post/linux_kernel/10.png" data-original="https://th4uma.github.io/post/linux_kernel/10.png" style="width: 90%;" />
 </blockquote>
 <p>这里的输出是源码的版本号<code>5.15.148</code>，说明内核编译成功</p>
-<img src="4.png" style="width: 70%;" />
+<img srcset="/images/previews/00eeeba32f097a0eca4bac81a4a809bc3ee30c507872de79af51a45e731a4be0_800.webp 511w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/linux_kernel/4.png" data-original="https://th4uma.github.io/post/linux_kernel/4.png" style="width: 70%;" />
 <h2 id="添加-linux-的系统调用">添加 Linux 的系统调用
 </h2><blockquote>
 <p>用户程序的权限不足，无法直接访问内核，系统调用就是用户程序以syscall作为接口，通过调用表的方式来间接调用内核执行功能</p>
@@ -648,7 +654,7 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">450     common  my_syscall              sys_my_syscall
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="11.png" style="width: 90%;" />
+</div><img src="https://th4uma.github.io/post/linux_kernel/11.png" data-original="https://th4uma.github.io/post/linux_kernel/11.png" style="width: 90%;" />
 <h3 id="声明系统调用">声明系统调用
 </h3><blockquote>
 <p>这一步相当于在头文件启用函数的调用</p>
@@ -671,7 +677,7 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">asmlinkage long sys_my_syscall(void);
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="12.png" style="width: 70%;" />
+</div><img srcset="/images/previews/8a71ea2d037d32253486554f2dc9b2f33c32b74bbbbcd7fdd52a389e191f7a02_800.webp 526w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/linux_kernel/12.png" data-original="https://th4uma.github.io/post/linux_kernel/12.png" style="width: 70%;" />
 <h3 id="实现系统调用">实现系统调用
 </h3><p>在 <code>sys.c</code> 文件末尾添加系统调用的代码</p>
 <blockquote>
@@ -707,7 +713,7 @@ unicode: "f6d2"
 <li><code>printk</code> 相当于内核里的 printf</li>
 <li>输出在内核日志中，并不会在终端直接显示</li>
 </ul>
-<img src="13.png" style="width: 70%;" />
+<img srcset="/images/previews/8568419d9400dc0c8013dcaabb39e466bef9b29715331dfefdf9cc4b1088bc67_800.webp 528w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/linux_kernel/13.png" data-original="https://th4uma.github.io/post/linux_kernel/13.png" style="width: 70%;" />
 <h3 id="重新编译内核">重新编译内核
 </h3><p>只是修改源码并不能在当前内核直接生效，重新编译安装才是真正将前面的修改添加进内核</p>
 <div class="highlight"><div class="chroma">
@@ -725,9 +731,9 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>重启后进入刚刚编译好的内核，GRUB中可以看到有两个相同版本号的内核，其中一个有<code>.old</code>后缀，这个就是修改源码前第一次编译的内核，选择没有后缀的内核进入</p>
-<img src="15.png" style="width: 90%;" />
+<img src="https://th4uma.github.io/post/linux_kernel/15.png" data-original="https://th4uma.github.io/post/linux_kernel/15.png" style="width: 90%;" />
 <h2 id="进行测试">进行测试
-</h2><p>创建一个测试程序 <code>syscall_t.c</code></p>
+</h2><p>创建一个测试程序<code>syscall_t.c</code></p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -764,7 +770,7 @@ unicode: "f6d2"
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">gcc syscall_t.c -o syscall_t
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">gcc syscall_t.c -o syscall_t
 </span></span><span class="line"><span class="cl">./syscall_t
 </span></span></code></pre></td></tr></table>
 </div>
@@ -774,22 +780,22 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo dmesg | grep Student
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo dmesg <span class="p">|</span> grep Student
 </span></span></code></pre></td></tr></table>
 </div>
 </div><blockquote>
 <p>grep后面应该写想要搜索的日志或输出中的关键词，而不是程序名。这一步需要加sudo，是因为普通用户默认不可访问内核日志</p>
 </blockquote>
-<p>看到刚才 <code>printk</code> 的内容，就说明调用成功</p>
-<img src="14.png" style="width: 90%;" />
+<p>看到刚才<code>printk</code>的内容，就说明调用成功</p>
+<img srcset="/images/previews/9e6c22e2fb5b7ebbdde3d168fc25c516db13255f52c8c8404d93c7bf096c5aa1_800.webp 681w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/linux_kernel/14.png" data-original="https://th4uma.github.io/post/linux_kernel/14.png" style="width: 90%;" />
 <blockquote>
 <p>现象：进入这个内核以后，图形界面一直特别卡，操作延迟在一秒左右，查看系统监视器，发现CPU的四个核心轮流占用百分百，某一个核心运行的时候其他的几乎不工作</p>
-<img src="16.png" style="width: 80%;" />
-<p>可能原因：内核没有加载显卡驱动，桌面环境的所有图形计算都使用 CPU。而图形渲染是单线程，从而导致 CPU 满载。Linux 调度器会在不同 CPU 核之间迁移这个线程，也就是多个核心轮流100%占用</p>
+<img srcset="/images/previews/d51ee5f43e14ce25c5ad433ce6e75c5efa0e857bd4585ee9cdcaf6963f90e509_800.webp 639w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/linux_kernel/16.png" data-original="https://th4uma.github.io/post/linux_kernel/16.png" style="width: 80%;" />
+<p>可能原因：内核没有加载显卡驱动，桌面环境的所有图形计算都使用CPU。而图形渲染是单线程，从而导致CPU满载。Linux调度器会在不同CPU核之间迁移这个线程，也就是多个核心轮流100%占用</p>
 <p>这是缺少图形驱动导致的性能问题，不是内核编译错误</p>
 </blockquote>
-<p>实验成功后，在源码目录执行 <code>make clean</code> 清除编译文件</p>
-<h2 id="附ubuntu-和-openeuler-的差异">附：Ubuntu 和 openEuler 的差异
+<p>实验成功后，在源码目录执行<code>make clean</code>清除编译文件</p>
+<h2 id="附ubuntu和openeuler的差异">附：Ubuntu和openEuler的差异
 </h2><div class="table-wrapper"><table>
 	<thead>
 			<tr>
@@ -816,8 +822,8 @@ unicode: "f6d2"
 			</tr>
 			<tr>
 					<td><strong>设备树 (DTB)</strong></td>
-					<td>需要编译 <code>dtbs</code></td>
-					<td>x86平台不需要编译 <code>dtbs</code></td>
+					<td>需要编译<code>dtbs</code></td>
+					<td>x86平台不需要编译<code>dtbs</code></td>
 			</tr>
 			<tr>
 					<td><strong>系统调用表位置</strong></td>
@@ -827,11 +833,33 @@ unicode: "f6d2"
 			<tr>
 					<td><strong>调用约定</strong></td>
 					<td>依赖ARM64特定的调用约定和寄存器</td>
-					<td>依赖 x86_64 调用约定与 <code>SYSCALL_DEFINE</code> 宏</td>
+					<td>依赖x86_64调用约定与<code>SYSCALL_DEFINE</code>宏</td>
 			</tr>
 	</tbody>
 </table></div>
 
+    <script>
+    
+    {
+        const content = document.currentScript.parentElement;
+        content.addEventListener('click', event => {
+            if (event.target.closest('img[data-original]')) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+            }
+        }, true);
+        content.addEventListener('dblclick', event => {
+            const image = event.target.closest('img[data-original]');
+            if (!image) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            const sources = image.closest('picture')?.querySelectorAll('source[data-original]') || [];
+            const source = Array.from(sources).find(source => source.srcset.split(',').some(candidate =>
+                new URL(candidate.trim().split(/\s+/)[0], document.baseURI).href === image.currentSrc));
+            window.open(source?.dataset.original || image.dataset.original, '_blank', 'noopener');
+        }, true);
+    }
+    </script>
 </section>
 
 
@@ -908,13 +936,8 @@ unicode: "f6d2"
         
         
             <div class="article-image">
-                <img src="/post/hmwork/cover.a861fdb1e7703f9b1fd98f50fe3845a8_hu_2cf827a8da44a0bd.png" 
-                        width="250" 
-                        height="150" 
-                        loading="lazy"
-                        alt="Featured image of post 网络安全基础实验记录"
-                        
-                        data-hash="md5-qGH9sedwP5sf2Y9Q/jhFqA==">
+                
+                    <img src="/images/previews/362c651ceb31467560862d55b7b76667c6af14acd52a7def71b148ab81b00371_800.webp" loading="lazy" data-key="" data-hash="/images/previews/362c651ceb31467560862d55b7b76667c6af14acd52a7def71b148ab81b00371_800.webp"/>
                 
             </div>
         
@@ -933,7 +956,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/arch.jpg" loading="lazy" data-key="" data-hash="/images/cover/arch.jpg"/>
+                    <img src="/images/previews/427d7b517bea04b1e0f0dbde45de4c103aa1212f9156eb8bd45e3af3a0c194db_800.webp" loading="lazy" data-key="" data-hash="/images/previews/427d7b517bea04b1e0f0dbde45de4c103aa1212f9156eb8bd45e3af3a0c194db_800.webp"/>
                 
             </div>
         
@@ -952,7 +975,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/linux.jpg" loading="lazy" data-key="" data-hash="/images/cover/linux.jpg"/>
+                    <img src="/images/previews/14c6679fb1e229f95eeb5140d5d594b24e22d4ed8e0cbc805cb7d1d4ec6c943a_800.webp" loading="lazy" data-key="" data-hash="/images/previews/14c6679fb1e229f95eeb5140d5d594b24e22d4ed8e0cbc805cb7d1d4ec6c943a_800.webp"/>
                 
             </div>
         
@@ -1193,7 +1216,7 @@ unicode: "f6d2"
       共发表文章 
       <span class="number-highlight">35</span> 
       篇 ，总计 
-      <span class="number-highlight">172.77</span> 
+      <span class="number-highlight">178.52</span> 
       k 字
   </div>
   <div>
@@ -1356,17 +1379,8 @@ if (busuanziValue) {
     }
   </script>
 
-<script>
-    (function () {
-        const customFont = document.createElement('link');
-        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
 
-        customFont.type = "text/css";
-        customFont.rel = "stylesheet";
 
-        document.head.appendChild(customFont);
-    }());
-</script>
 <div id="particles-js" aria-hidden="true"></div>
 <div id="jsi-flying-fish-container"></div>
 
@@ -1402,9 +1416,9 @@ if (busuanziValue) {
 </style>
 
 
-<script src="/js/renderer.js?v=1795796717"></script>
+<script src="/js/renderer.js?v=1795943582"></script>
 
-<script defer src="/js/codex-bg-motion.js?v=1795796717"></script>
+<script defer src="/js/codex-bg-motion.js?v=1795943582"></script>
 
 
 <script>
@@ -1496,14 +1510,17 @@ if (busuanziValue) {
 
 
 <style>
+ 
 @font-face {
   font-family: 'songti';
-  src: url('/font/songti.ttf') format('opentype');
+  src: url('/font/songti.woff2') format('woff2');
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Ubuntu-R';
-  src: url('/font/Ubuntu-R.ttf') format('opentype');
+  src: url('/font/Ubuntu-R.ttf') format('truetype');
+  font-display: swap;
 }
 
 :root {

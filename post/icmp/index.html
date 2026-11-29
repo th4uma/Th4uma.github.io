@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <html lang="zh-cn" dir="ltr">
     <head><meta charset='utf-8'>
-<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="实验环境\r我使用的是 Ubuntu 24.04.4，基本环境配置见ARP攻击原理学习\n启动实验前先清理容器环境，防止被之前的网络配置干扰\n1 sudo docker system prune -f 进入实验目录并启动\n">
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="实验环境\r我使用的是Ubuntu 24.04.4，基本环境配置见ARP攻击原理学习\n启动实验前先清理容器环境，防止被之前的网络配置干扰\n1 sudo docker system prune -f 进入实验目录并启动\n">
 <title>ICMP重定向与中间人攻击</title>
 
 <link rel='canonical' href='https://th4uma.github.io/post/icmp/'>
 
 <link rel="stylesheet" href="/scss/style.min.ab6163c4f5f051adcf4eef79c8c9c5275e8ab4f0d1f546c83532daf6f8460d4f.css"><meta property='og:title' content="ICMP重定向与中间人攻击">
-<meta property='og:description' content="实验环境\r我使用的是 Ubuntu 24.04.4，基本环境配置见ARP攻击原理学习\n启动实验前先清理容器环境，防止被之前的网络配置干扰\n1 sudo docker system prune -f 进入实验目录并启动\n">
+<meta property='og:description' content="实验环境\r我使用的是Ubuntu 24.04.4，基本环境配置见ARP攻击原理学习\n启动实验前先清理容器环境，防止被之前的网络配置干扰\n1 sudo docker system prune -f 进入实验目录并启动\n">
 <meta property='og:url' content='https://th4uma.github.io/post/icmp/'>
 <meta property='og:site_name' content='Thaumazein&#39;s Shelter'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-05-10T19:08:02&#43;08:00'/><meta property='article:modified_time' content='2026-05-10T19:08:02&#43;08:00'/><meta property='og:image' content='https://th4uma.github.io/images/cover/icmp.jpg' />
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-05-10T19:08:02&#43;08:00'/><meta property='article:modified_time' content='2026-05-10T19:08:02&#43;08:00'/><meta property='og:image' content='https://th4uma.github.io/images/previews/7d1c0fe361e3eefe64f881398398fa42a4bd727e85a923b117920c8349869040_800.webp' />
 <meta name="twitter:title" content="ICMP重定向与中间人攻击">
-<meta name="twitter:description" content="实验环境\r我使用的是 Ubuntu 24.04.4，基本环境配置见ARP攻击原理学习\n启动实验前先清理容器环境，防止被之前的网络配置干扰\n1 sudo docker system prune -f 进入实验目录并启动\n"><meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content='https://th4uma.github.io/images/cover/icmp.jpg' />
+<meta name="twitter:description" content="实验环境\r我使用的是Ubuntu 24.04.4，基本环境配置见ARP攻击原理学习\n启动实验前先清理容器环境，防止被之前的网络配置干扰\n1 sudo docker system prune -f 进入实验目录并启动\n"><meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content='https://th4uma.github.io/images/previews/7d1c0fe361e3eefe64f881398398fa42a4bd727e85a923b117920c8349869040_800.webp' />
     <link rel="shortcut icon" href="/favicon.ico" />
 
     </head>
@@ -273,7 +273,7 @@ unicode: "f6d2"
             <nav id="TableOfContents">
   <ol>
     <li><a href="#实验环境">实验环境</a></li>
-    <li><a href="#icmp-重定向攻击">ICMP 重定向攻击</a>
+    <li><a href="#icmp重定向攻击">ICMP重定向攻击</a>
       <ol>
         <li><a href="#受害者">受害者</a></li>
         <li><a href="#攻击者">攻击者</a></li>
@@ -307,11 +307,15 @@ unicode: "f6d2"
             <main class="main full-width">
     <article class="has-image main-article">
     <header class="article-header">
+        
+        
         <div class="article-image">
-            <a href="/post/icmp/">
-                
-                    <img src="/images/cover/icmp.jpg" loading="lazy" alt="Featured image of post ICMP重定向与中间人攻击" />
-                
+            <a href="https://th4uma.github.io/images/cover/icmp.jpg"
+                onclick="event.preventDefault()" ondblclick="event.preventDefault();window.open(this.href,'_blank','noopener')">
+                <img src="/images/previews/7d1c0fe361e3eefe64f881398398fa42a4bd727e85a923b117920c8349869040_800.webp" data-original="https://th4uma.github.io/images/cover/icmp.jpg"
+                    srcset="/images/previews/7d1c0fe361e3eefe64f881398398fa42a4bd727e85a923b117920c8349869040_800.webp 800w, /images/previews/7d1c0fe361e3eefe64f881398398fa42a4bd727e85a923b117920c8349869040_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px"
+                    width="1600" height="1067"
+                    loading="lazy" alt="Featured image of post ICMP重定向与中间人攻击">
             </a>
         </div>
     
@@ -385,8 +389,10 @@ unicode: "f6d2"
     <section class="article-content">
     
     
+    
+    
     <h2 id="实验环境">实验环境
-</h2><p>我使用的是 Ubuntu  24.04.4，基本环境配置见<a class="link" href="https://th4uma.github.io/post/arp/#%e5%87%86%e5%a4%87"  target="_blank" rel="noopener"
+</h2><p>我使用的是Ubuntu  24.04.4，基本环境配置见<a class="link" href="https://th4uma.github.io/post/arp/#%e5%87%86%e5%a4%87"  target="_blank" rel="noopener"
     >ARP攻击原理学习</a></p>
 <p>启动实验前先清理容器环境，防止被之前的网络配置干扰</p>
 <div class="highlight"><div class="chroma">
@@ -394,10 +400,10 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo docker system prune -f
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo docker system prune -f
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="1.png" style="width: 90%;" />
+</div><img srcset="/images/previews/fface6aafee192ff48f3e9fc07f1fec7c93c6df56340a0f9ed3f7d00ba7f89c4_800.webp 800w, /images/previews/fface6aafee192ff48f3e9fc07f1fec7c93c6df56340a0f9ed3f7d00ba7f89c4_1600.webp 808w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/icmp/1.png" data-original="https://th4uma.github.io/post/icmp/1.png" style="width: 90%;" />
 <p>进入实验目录并启动</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -411,7 +417,7 @@ unicode: "f6d2"
 </div>
 </div><blockquote>
 <p>遇到问题：报错<code>Error response from daemon: interface specific sysctl setting &quot;net.ipv4.conf.eth0.send_redirects&quot; must be supplied using driver option 'com.docker.network.endpoint.sysctls'</code></p>
-<img src="2.png" style="width: 90%;" />
+<img srcset="/images/previews/ecf8d4eca7216dcac05eb76cf28f00bb961ff1c8a12878329aa1855d8bcea19a_800.webp 800w, /images/previews/ecf8d4eca7216dcac05eb76cf28f00bb961ff1c8a12878329aa1855d8bcea19a_1600.webp 812w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/icmp/2.png" data-original="https://th4uma.github.io/post/icmp/2.png" style="width: 90%;" />
 <p>编辑<code>docker-compose.yml</code>，删除这一行</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -435,12 +441,12 @@ unicode: "f6d2"
 			<tr>
 					<td><strong>受害者主机</strong></td>
 					<td><code>10.9.0.5</code></td>
-					<td>攻击目标。初始路由指向 <code>.11</code></td>
+					<td>攻击目标。初始路由指向<code>.11</code></td>
 			</tr>
 			<tr>
 					<td><strong>真实路由器</strong></td>
 					<td><code>10.9.0.11</code></td>
-					<td>连接两个网段的实际节点。它同时拥有 <code>10.9.0.11</code> 和 <code>192.168.60.11</code> 两个 IP</td>
+					<td>连接两个网段的实际节点。它同时拥有<code>10.9.0.11</code>和<code>192.168.60.11</code>两个IP</td>
 			</tr>
 			<tr>
 					<td><strong>恶意路由器</strong></td>
@@ -450,7 +456,7 @@ unicode: "f6d2"
 			<tr>
 					<td><strong>攻击者主机</strong></td>
 					<td><code>10.9.0.105</code></td>
-					<td>发送伪造 ICMP 重定向报文的节点</td>
+					<td>发送伪造ICMP重定向报文的节点</td>
 			</tr>
 			<tr>
 					<td><strong>目标主机</strong></td>
@@ -458,18 +464,18 @@ unicode: "f6d2"
 					<td>位于另一个网段的通信目标</td>
 			</tr>
 			<tr>
-					<td><strong>Docker 网关</strong></td>
+					<td><strong>Docker网关</strong></td>
 					<td><code>10.9.0.1</code></td>
-					<td>Docker 虚拟网络的默认出口，不参与实验</td>
+					<td>Docker虚拟网络的默认出口，不参与实验</td>
 			</tr>
 	</tbody>
 </table></div>
-<h2 id="icmp-重定向攻击">ICMP 重定向攻击
-</h2><p>ICMP Redirect 用于局域网优化路径。主机将数据包发送给网关时，如果网关发现存在更优的路径，会返回一个重定向报文来让主机更新路由缓存，之后的数据包就会经过新的网关。这个机制缺少认证，只要报文结构合法而且来源看似可信，就有可能被内核接受，因此可以伪造重定向来进行攻击</p>
+<h2 id="icmp重定向攻击">ICMP重定向攻击
+</h2><p>ICMP Redirect用于局域网优化路径。主机将数据包发送给网关时，如果网关发现存在更优的路径，会返回一个重定向报文来让主机更新路由缓存，之后的数据包就会经过新的网关。这个机制缺少认证，只要报文结构合法而且来源看似可信，就有可能被内核接受，因此可以伪造重定向来进行攻击</p>
 <p><strong>攻击目标是修改受害者的路由缓存，让受害者发往目标主机的流量途经恶意路由器</strong></p>
 <h3 id="受害者">受害者
 </h3><blockquote>
-<p>ICMP 重定向并不是无条件生效，需要存在对应的通信流量，否则内核可能直接忽略报文，因此必须让受害者与目标主机保持通信，这样重定向才有机会实行</p>
+<p>ICMP重定向并不是无条件生效，需要存在对应的通信流量，否则内核可能直接忽略报文，因此必须让受害者与目标主机保持通信，这样重定向才有机会实行</p>
 </blockquote>
 <p>进入受害者容器，执行ping命令且不中断</p>
 <div class="highlight"><div class="chroma">
@@ -482,10 +488,10 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">ping 192.168.60.5
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="3.png" style="width: 70%;" />
+</div><img srcset="/images/previews/ba632318e2affb1f86ff603cc1fa33a6d1e975969a8c681b3a5685ba5540e79e_800.webp 601w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/icmp/3.png" data-original="https://th4uma.github.io/post/icmp/3.png" style="width: 70%;" />
 <h3 id="攻击者">攻击者
 </h3><blockquote>
-<p>攻击者需要伪造来自网关的 ICMP Type 5 Redirect 报文，告诉受害者访问目标时改走新的路由。需要满足两个条件：重定向报文必须伪装成网关发送，以及报文中必须包含受害者当前正在进行的通信信息。一般通过抓包监听，ARP 欺骗，局域网嗅探等获取此信息</p>
+<p>攻击者需要伪造来自网关的ICMP Type 5 Redirect报文，告诉受害者访问目标时改走新的路由。需要满足两个条件：重定向报文必须伪装成网关发送，以及报文中必须包含受害者当前正在进行的通信信息。一般通过抓包监听，ARP欺骗，局域网嗅探等获取此信息</p>
 </blockquote>
 <p>进入攻击者容器</p>
 <div class="highlight"><div class="chroma">
@@ -539,7 +545,7 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl"><span class="n">send</span><span class="p">(</span><span class="n">redirect</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>发送伪造的 ICMP 重定向报文</p>
+</div><p>发送伪造的ICMP重定向报文</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -552,7 +558,7 @@ unicode: "f6d2"
 </h3><blockquote>
 <p>原本受害者访问目标主机时的路径为<code>受害者&gt;网关&gt;目标主机</code>，攻击成功后会变成<code>受害者&gt;攻击者&gt;目标主机</code></p>
 </blockquote>
-<p>攻击完成后，停止受害者机器上的 ping 命令，在受害者容器查看路由缓存</p>
+<p>攻击完成后，停止受害者机器上的ping命令，在受害者容器查看路由缓存</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -576,10 +582,10 @@ unicode: "f6d2"
 </div>
 </div><ul>
 <li>第一行说明默认网关是10.9.0.1</li>
-<li>第二行说明10.9.0.x 网段就在本地，不需要经过网关，可以直接发送</li>
-<li>第三行说明访问 192.168.60.x 网段时走静态路由10.9.0.11</li>
+<li>第二行说明10.9.0.x网段就在本地，不需要经过网关，可以直接发送</li>
+<li>第三行说明访问192.168.60.x网段时走静态路由10.9.0.11</li>
 </ul>
-<img src="4.png" style="width: 80%;" />
+<img srcset="/images/previews/b356500a9088fb515d65e16fd34d9bd69c30a1eb7646195bf41c0bc8ac21f585_800.webp 583w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/icmp/4.png" data-original="https://th4uma.github.io/post/icmp/4.png" style="width: 80%;" />
 <p>如果攻击成功，第三行应该显示的是10.9.0.111。攻击失败了，这是Docker中复杂的网络环境，以及现代Linux对ICMP重定向更严格的校验所导致，即使攻击报文成功发送，受害者也不一定更新缓存。因此手动添加路由进行模拟即可</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -598,11 +604,11 @@ unicode: "f6d2"
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo docker ps -a
-</span></span><span class="line"><span class="cl">sudo docker exec malicious-router-10.9.0.111 ip addr show eth0
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo docker ps -a
+</span></span><span class="line"><span class="cl">sudo docker <span class="nb">exec</span> malicious-router-10.9.0.111 ip addr show eth0
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="5.png" style="width: 100%;" />
+</div><img srcset="/images/previews/4b2bbbb0396cd05d006256aa86927712dcf64469baa6f52043f3c1c462e02b5b_800.webp 800w, /images/previews/4b2bbbb0396cd05d006256aa86927712dcf64469baa6f52043f3c1c462e02b5b_1600.webp 801w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/icmp/5.png" data-original="https://th4uma.github.io/post/icmp/5.png" style="width: 100%;" />
 <p>在发包的时候进行抓包，可以看到0a09006f中6f对应111，这里也没有问题</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -612,7 +618,7 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">tcpdump -i eth0 icmp -XX
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="6.png" style="width: 100%;" />
+</div><img src="https://th4uma.github.io/post/icmp/6.png" data-original="https://th4uma.github.io/post/icmp/6.png" style="width: 100%;" />
 <p>修改脚本中的攻击者ip为10.9.0.100，删除路由缓存后重新进行攻击，发现路由缓存没有变化，说明这个路由并不是更新的动态缓存，而是写在Docker配置里的静态路由</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -671,7 +677,7 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>这句话表示攻击报文中嵌套的原始数据包片段，声明受害者10.9.0.5正在向目标192.168.60.5发送一个8字节的Ping请求，内核通过核对这段嵌套信息与自身发出的真实流量是否一致，来决定是否接受路由重定向。这里说明发出的攻击包中确实附带了受害者最近的通信信息</p>
-<img src="7.png" style="width: 100%;" />
+<img srcset="/images/previews/7a7138a7f27ac7869cb2ceeba9df68055e80159fb571fc47dcf381866d11956f_800.webp 800w, /images/previews/7a7138a7f27ac7869cb2ceeba9df68055e80159fb571fc47dcf381866d11956f_1600.webp 809w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/icmp/7.png" data-original="https://th4uma.github.io/post/icmp/7.png" style="width: 100%;" />
 <p>删除受害者的静态路由，ping直接断掉，尝试发包依旧没有用</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -681,7 +687,7 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">ip route del 192.168.60.0/24 via 10.9.0.11
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="8.png" style="width: 80%;" />
+</div><img srcset="/images/previews/bd1ff5f9ba0ace235c35e6ec1fb9f18971dd29e04097effaa3de7e470f126daf_800.webp 663w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/icmp/8.png" data-original="https://th4uma.github.io/post/icmp/8.png" style="width: 80%;" />
 <p>验证攻击包到底有没有真的作用在受害者的网卡上，受害者执行<code>tcpdump -i eth0 icmp -nn</code>，输出如下，说明一切正常</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -692,9 +698,9 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>查看受害者内核计数器，<code>ICMP messages failed</code>为0，<code>ICMP redirects received</code>数量很多，说明大概率是内核拒绝了请求</p>
-<img src="9.png" style="width: 100%;" />
+<img srcset="/images/previews/3e6eef629562a681d6ca6a438d2afa1890917d3be440be1dbf6325331cf081f6_800.webp 800w, /images/previews/3e6eef629562a681d6ca6a438d2afa1890917d3be440be1dbf6325331cf081f6_1600.webp 806w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/icmp/9.png" data-original="https://th4uma.github.io/post/icmp/9.png" style="width: 100%;" />
 <h4 id="内核">内核
-</h4><p>Linux 内核还有一个反向路径过滤的防御机制，内核收到 <code>.1</code> 发来的重定向包，但它会检查如果向这个地址发包，路径是否是收到包的网口，如果不符合或者路由不通就不更改，在受害者容器内进行关闭</p>
+</h4><p>Linux内核还有一个反向路径过滤的防御机制，内核收到<code>.1</code>发来的重定向包，但它会检查如果向这个地址发包，路径是否是收到包的网口，如果不符合或者路由不通就不更改，在受害者容器内进行关闭</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -702,9 +708,9 @@ unicode: "f6d2"
 </span><span class="lnt">3
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sysctl -w net.ipv4.conf.all.accept_redirects=1
-</span></span><span class="line"><span class="cl">sysctl -w net.ipv4.conf.all.secure_redirects=0
-</span></span><span class="line"><span class="cl">sysctl -w net.ipv4.conf.all.rp_filter=0
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sysctl -w net.ipv4.conf.all.accept_redirects<span class="o">=</span><span class="m">1</span>
+</span></span><span class="line"><span class="cl">sysctl -w net.ipv4.conf.all.secure_redirects<span class="o">=</span><span class="m">0</span>
+</span></span><span class="line"><span class="cl">sysctl -w net.ipv4.conf.all.rp_filter<span class="o">=</span><span class="m">0</span>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>还是失败了，又把最开始的<code>.11</code>添加回去，依旧不行，说明实验确实无法正常完成，只能进行模拟</p>
@@ -738,11 +744,11 @@ unicode: "f6d2"
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">docker exec -it malicious-router-10.9.0.111 bash
-</span></span><span class="line"><span class="cl">sysctl net.ipv4.ip_forward=0
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">docker <span class="nb">exec</span> -it malicious-router-10.9.0.111 bash
+</span></span><span class="line"><span class="cl">sysctl net.ipv4.ip_forward<span class="o">=</span><span class="m">0</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="10.png" style="width: 100%;" />
+</div><img srcset="/images/previews/e0e225f333fb350493adda767cb88c74bf6066c2f97a2c4c68e90932d1301107_800.webp 797w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/icmp/10.png" data-original="https://th4uma.github.io/post/icmp/10.png" style="width: 100%;" />
 <h3 id="攻击">攻击
 </h3><p>进入脚本目录</p>
 <div class="highlight"><div class="chroma">
@@ -861,8 +867,30 @@ unicode: "f6d2"
 </div>
 </div><h3 id="验证-1">验证
 </h3><p>在受害者端发送任意字符串，目标主机接收到的内容被替换为相同长度的<code>A</code>，这说明数据已在传输过程中被修改</p>
-<img src="11.png" style="width: 50%;" />
+<img srcset="/images/previews/a2cdc191643e060cffb7490d4035b2d6f7c7cd0c9c3d4746bc60240cce7dd387_800.webp 425w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/icmp/11.png" data-original="https://th4uma.github.io/post/icmp/11.png" style="width: 50%;" />
 
+    <script>
+    
+    {
+        const content = document.currentScript.parentElement;
+        content.addEventListener('click', event => {
+            if (event.target.closest('img[data-original]')) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+            }
+        }, true);
+        content.addEventListener('dblclick', event => {
+            const image = event.target.closest('img[data-original]');
+            if (!image) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            const sources = image.closest('picture')?.querySelectorAll('source[data-original]') || [];
+            const source = Array.from(sources).find(source => source.srcset.split(',').some(candidate =>
+                new URL(candidate.trim().split(/\s+/)[0], document.baseURI).href === image.currentSrc));
+            window.open(source?.dataset.original || image.dataset.original, '_blank', 'noopener');
+        }, true);
+    }
+    </script>
 </section>
 
 
@@ -940,7 +968,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/firewall1.jpg" loading="lazy" data-key="" data-hash="/images/cover/firewall1.jpg"/>
+                    <img src="/images/previews/0dfee89992753c74042ed81b5728b389a5da6e5cd2f1998c4fcdfacd26733498_800.webp" loading="lazy" data-key="" data-hash="/images/previews/0dfee89992753c74042ed81b5728b389a5da6e5cd2f1998c4fcdfacd26733498_800.webp"/>
                 
             </div>
         
@@ -959,7 +987,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/firewall.jpg" loading="lazy" data-key="" data-hash="/images/cover/firewall.jpg"/>
+                    <img src="/images/previews/e9ba000619b38449d4d5f6f1e08c70e254e2c13ec334ee5cd57ff08f880f7dd7_800.webp" loading="lazy" data-key="" data-hash="/images/previews/e9ba000619b38449d4d5f6f1e08c70e254e2c13ec334ee5cd57ff08f880f7dd7_800.webp"/>
                 
             </div>
         
@@ -978,7 +1006,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/mitnick.jpg" loading="lazy" data-key="" data-hash="/images/cover/mitnick.jpg"/>
+                    <img src="/images/previews/f6ac8fb13e189773544e28af7e716c9e48f04c2f4f8714e04b95972fb3e0b618_800.webp" loading="lazy" data-key="" data-hash="/images/previews/f6ac8fb13e189773544e28af7e716c9e48f04c2f4f8714e04b95972fb3e0b618_800.webp"/>
                 
             </div>
         
@@ -997,7 +1025,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/tcp.jpg" loading="lazy" data-key="" data-hash="/images/cover/tcp.jpg"/>
+                    <img src="/images/previews/757b9324d5927b81081e764e30ea65f40da92273450851366707e6528d111de3_800.webp" loading="lazy" data-key="" data-hash="/images/previews/757b9324d5927b81081e764e30ea65f40da92273450851366707e6528d111de3_800.webp"/>
                 
             </div>
         
@@ -1016,7 +1044,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/dns.jpg" loading="lazy" data-key="" data-hash="/images/cover/dns.jpg"/>
+                    <img src="/images/previews/51620761dacb75e7db244fafa06c529e08f495f19f2ddef0254a93a96ebace85_800.webp" loading="lazy" data-key="" data-hash="/images/previews/51620761dacb75e7db244fafa06c529e08f495f19f2ddef0254a93a96ebace85_800.webp"/>
                 
             </div>
         
@@ -1257,7 +1285,7 @@ unicode: "f6d2"
       共发表文章 
       <span class="number-highlight">35</span> 
       篇 ，总计 
-      <span class="number-highlight">172.77</span> 
+      <span class="number-highlight">178.52</span> 
       k 字
   </div>
   <div>
@@ -1420,17 +1448,8 @@ if (busuanziValue) {
     }
   </script>
 
-<script>
-    (function () {
-        const customFont = document.createElement('link');
-        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
 
-        customFont.type = "text/css";
-        customFont.rel = "stylesheet";
 
-        document.head.appendChild(customFont);
-    }());
-</script>
 <div id="particles-js" aria-hidden="true"></div>
 <div id="jsi-flying-fish-container"></div>
 
@@ -1466,9 +1485,9 @@ if (busuanziValue) {
 </style>
 
 
-<script src="/js/renderer.js?v=1795796717"></script>
+<script src="/js/renderer.js?v=1795943582"></script>
 
-<script defer src="/js/codex-bg-motion.js?v=1795796717"></script>
+<script defer src="/js/codex-bg-motion.js?v=1795943582"></script>
 
 
 <script>
@@ -1560,14 +1579,17 @@ if (busuanziValue) {
 
 
 <style>
+ 
 @font-face {
   font-family: 'songti';
-  src: url('/font/songti.ttf') format('opentype');
+  src: url('/font/songti.woff2') format('woff2');
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Ubuntu-R';
-  src: url('/font/Ubuntu-R.ttf') format('opentype');
+  src: url('/font/Ubuntu-R.ttf') format('truetype');
+  font-display: swap;
 }
 
 :root {

@@ -10,10 +10,10 @@
 <meta property='og:description' content="分析目标是华为HG532">
 <meta property='og:url' content='https://th4uma.github.io/post/iot/'>
 <meta property='og:site_name' content='Thaumazein&#39;s Shelter'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-08-07T12:08:02&#43;08:00'/><meta property='article:modified_time' content='2026-08-07T12:08:02&#43;08:00'/><meta property='og:image' content='https://th4uma.github.io/images/cover/iot.jpg' />
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-08-07T12:08:02&#43;08:00'/><meta property='article:modified_time' content='2026-08-07T12:08:02&#43;08:00'/><meta property='og:image' content='https://th4uma.github.io/images/previews/559785f8dde052c32dc89740e0c399fd695647f03586537a2af2347a487726b0_800.webp' />
 <meta name="twitter:title" content="IoT安全入门之固件分析">
 <meta name="twitter:description" content="分析目标是华为HG532"><meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content='https://th4uma.github.io/images/cover/iot.jpg' />
+    <meta name="twitter:image" content='https://th4uma.github.io/images/previews/559785f8dde052c32dc89740e0c399fd695647f03586537a2af2347a487726b0_800.webp' />
     <link rel="shortcut icon" href="/favicon.ico" />
 
     </head>
@@ -309,11 +309,15 @@ unicode: "f6d2"
             <main class="main full-width">
     <article class="has-image main-article">
     <header class="article-header">
+        
+        
         <div class="article-image">
-            <a href="/post/iot/">
-                
-                    <img src="/images/cover/iot.jpg" loading="lazy" alt="Featured image of post IoT安全入门之固件分析" />
-                
+            <a href="https://th4uma.github.io/images/cover/iot.jpg"
+                onclick="event.preventDefault()" ondblclick="event.preventDefault();window.open(this.href,'_blank','noopener')">
+                <img src="/images/previews/559785f8dde052c32dc89740e0c399fd695647f03586537a2af2347a487726b0_800.webp" data-original="https://th4uma.github.io/images/cover/iot.jpg"
+                    srcset="/images/previews/559785f8dde052c32dc89740e0c399fd695647f03586537a2af2347a487726b0_800.webp 800w, /images/previews/559785f8dde052c32dc89740e0c399fd695647f03586537a2af2347a487726b0_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px"
+                    width="1600" height="1067"
+                    loading="lazy" alt="Featured image of post IoT安全入门之固件分析">
             </a>
         </div>
     
@@ -395,6 +399,8 @@ unicode: "f6d2"
     <section class="article-content">
     
     
+    
+    
     <h2 id="前言">前言
 </h2><p>想学IoT安全，但前置知识过于庞杂，现有的教程往往默认读者有固件分析和逆向基础。我的基础并不好，几乎看不懂文章，不知道每一步在做什么，而系统补基础容易变成空中楼阁且劝退，因此陷入了两难的境地</p>
 <p>这篇文章不分析漏洞，主要用于熟悉IoT安全的基本流程和逆向分析</p>
@@ -424,7 +430,7 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><ul>
-<li><code>ida</code>：对 ELF 程序进行静态分析</li>
+<li><code>ida</code>：对ELF程序进行静态分析</li>
 <li><code>qemu</code>：路由器固件一般是一套嵌入式Linux系统，适配路由器主机，无法在ubuntu下直接运行。为了让程序真正跑起来，需要用到QEMU。它模拟了固件运行所需的真实设备环境，翻译不同架构的指令</li>
 </ul>
 <div class="highlight"><div class="chroma">
@@ -452,8 +458,8 @@ unicode: "f6d2"
 <li><code>-M</code>： 提取后继续递归扫描里面的内容</li>
 </ul>
 <h3 id="文件分类">文件分类
-</h3><p>进入 <code>squashfs-root</code> 后，可以看到类似Linux系统的目录结构。<code>bin</code> 和 <code>sbin</code> 中是可执行程序，<code>etc</code> 中是配置文件，<code>lib</code>中是动态链接库</p>
-<img src="1.png" style="width: 90%;" />
+</h3><p>进入<code>squashfs-root</code>后，可以看到类似Linux系统的目录结构。<code>bin</code>和<code>sbin</code>中是可执行程序，<code>etc</code>中是配置文件，<code>lib</code>中是动态链接库</p>
+<img srcset="/images/previews/3666f4163d024946b19b075f2f99ae451eabc0f9315680255fd514a073e542e9_800.webp 787w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/iot/1.png" data-original="https://th4uma.github.io/post/iot/1.png" style="width: 90%;" />
 <p>注意到vscode只能打开<code>etc</code>中的文件，可执行文件打开会乱码。这是因为它只能打开文本类文件，可执行文件是编译后的机器指令</p>
 <p>使用下面的命令批量判断这些目录里每个文件的类型</p>
 <div class="highlight"><div class="chroma">
@@ -464,7 +470,7 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">file bin/* sbin/* etc/* lib/* usr/bin/* 2&gt;/dev/null
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="2.png" style="width: 90%;" />
+</div><img srcset="/images/previews/7cdd1c595450e5853de6f9a564315fc59f7eae5967fedbe96d9363b54b7258ba_800.webp 800w, /images/previews/7cdd1c595450e5853de6f9a564315fc59f7eae5967fedbe96d9363b54b7258ba_1600.webp 805w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/iot/2.png" data-original="https://th4uma.github.io/post/iot/2.png" style="width: 90%;" />
 <p>这里筛选几个有代表性的输出：</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -474,16 +480,16 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">bin/busybox: ELF 32-bit MSB executable, MIPS, MIPS32 rel2 version 1 (SYSV), dynamically linked, interpreter /lib/ld-uClibc.so.0, no section header
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>这是一个 ELF 可执行程序</p>
+</div><p>这是一个ELF可执行程序</p>
 <ul>
-<li><code>ELF</code>：Linux 下常见的二进制文件格式</li>
-<li><code>32-bit</code>：这是 32 位程序</li>
+<li><code>ELF</code>：Linux下常见的二进制文件格式</li>
+<li><code>32-bit</code>：这是32位程序</li>
 <li><code>MSB</code>：大端序，也就是高位字节放在前面</li>
-<li><code>MIPS</code>：这个程序的架构是 MIPS</li>
-<li><code>MIPS32 rel2</code>：MIPS 指令集版本</li>
+<li><code>MIPS</code>：这个程序的架构是MIPS</li>
+<li><code>MIPS32 rel2</code>：MIPS指令集版本</li>
 <li><code>dynamically linked</code>：程序运行时需要依赖动态库</li>
 <li><code>interpreter /lib/ld-uClibc.so.0</code>：程序启动时需要通过这个动态链接器加载运行</li>
-<li><code>no section header</code>：文件中没有 section header，很多固件程序会被精简掉这部分信息</li>
+<li><code>no section header</code>：文件中没有section header，很多固件程序会被精简掉这部分信息</li>
 </ul>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -497,9 +503,9 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">bin/sh:  symbolic link to busybox
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>这种文件是指向<code>BusyBox</code>的符号链接。它们并不是实现命令的二进制程序，真正的程序是<code>busybox</code>。因此无需分析这类文件，分析 <code>busybox</code>即可</p>
+</div><p>这种文件是指向<code>BusyBox</code>的符号链接。它们并不是实现命令的二进制程序，真正的程序是<code>busybox</code>。因此无需分析这类文件，分析<code>busybox</code>即可</p>
 <blockquote>
-<p>嵌入式设备为了节省存储空间，经常用一个BusyBox实现很多常用命令。比如系统调用 <code>ls</code> 时，实际运行的是 BusyBox，只是 BusyBox 会根据自己被调用时的名字执行对应功能</p>
+<p>嵌入式设备为了节省存储空间，经常用一个BusyBox实现很多常用命令。比如系统调用<code>ls</code>时，实际运行的是BusyBox，只是BusyBox会根据自己被调用时的名字执行对应功能</p>
 </blockquote>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -509,7 +515,7 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">sbin/init: symbolic link to ../bin/busybox
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p><code>init</code> 和系统启动流程有关，也指向 BusyBox</p>
+</div><p><code>init</code>和系统启动流程有关，也指向BusyBox</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -518,7 +524,7 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">bin/startbsp: POSIX shell script, ASCII text executable
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>这是 shell 脚本，是文本文件，可以直接打开阅读。<code>ASCII text executable</code> 表示它是文本且可执行。脚本能直接看出某些启动命令或配置逻辑，可以优先分析这类文件</p>
+</div><p>这是shell脚本，是文本文件，可以直接打开阅读。<code>ASCII text executable</code>表示它是文本且可执行。脚本能直接看出某些启动命令或配置逻辑，可以优先分析这类文件</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -527,7 +533,7 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">bin/sys: symbolic link to /dev/null
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>指向 <code>/dev/null</code>，也就是 Linux 里的空设备。写入的东西会被丢弃，也读不出来正常内容。所以这是占位或被废弃的命令</p>
+</div><p>指向<code>/dev/null</code>，也就是Linux里的空设备。写入的东西会被丢弃，也读不出来正常内容。所以这是占位或被废弃的命令</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -553,8 +559,8 @@ unicode: "f6d2"
 </div>
 </div><p>证书和私钥相关文件</p>
 <ul>
-<li><code>PEM certificate</code>：PEM 格式证书</li>
-<li><code>PEM RSA private key</code>：PEM 格式 RSA 私钥</li>
+<li><code>PEM certificate</code>：PEM格式证书</li>
+<li><code>PEM RSA private key</code>：PEM格式RSA私钥</li>
 </ul>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -575,7 +581,7 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">lib/ld-uClibc.so.0:      symbolic link to ld-uClibc-0.9.30.so
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>这是动态链接器相关文件。前面很多 ELF 程序里都有 <code>interpreter /lib/ld-uClibc.so.0</code>，说明这些程序运行时会通过这个路径找到动态链接器</p>
+</div><p>这是动态链接器相关文件。前面很多ELF程序里都有<code>interpreter /lib/ld-uClibc.so.0</code>，说明这些程序运行时会通过这个路径找到动态链接器</p>
 <ul>
 <li><code>ld-uClibc.so.0</code>：程序要找的动态链接器路径</li>
 <li><code>ld-uClibc-0.9.30.so</code>：实际存在的具体版本文件</li>
@@ -589,15 +595,15 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">lib/libhttpapi.so: ELF 32-bit MSB shared object, MIPS, MIPS32 rel2 version 1 (SYSV), dynamically linked, no section header
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>这是动态库，是供其他程序调用的库文件。固件中的程序运行时会依赖这些 <code>.so</code> 文件</p>
+</div><p>这是动态库，是供其他程序调用的库文件。固件中的程序运行时会依赖这些<code>.so</code>文件</p>
 <ul>
 <li><code>shared object</code>：共享库文件</li>
-<li><code>MIPS</code>：库文件的架构是 MIPS</li>
+<li><code>MIPS</code>：库文件的架构是MIPS</li>
 <li><code>dynamically linked</code>：它本身也可能依赖其他库</li>
-<li><code>no section header</code>：文件中没有 section header</li>
+<li><code>no section header</code>：文件中没有section header</li>
 </ul>
 <h3 id="启动流程">启动流程
-</h3><p>这个固件里 <code>/sbin/init</code> 指向 BusyBox，BusyBox 的 <code>init</code> 会读取 <code>/etc/inittab</code> 作为启动配置。所以观察启动流程首先看 <code>etc/inittab</code></p>
+</h3><p>这个固件里<code>/sbin/init</code>指向BusyBox，BusyBox的<code>init</code>会读取<code>/etc/inittab</code>作为启动配置。所以观察启动流程首先看<code>etc/inittab</code></p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -616,22 +622,22 @@ unicode: "f6d2"
 </div>
 </div><ul>
 <li>
-<p><code>::sysinit:/etc/init.d/rcS</code>：<code>init</code> 启动后，会在初始化阶段执行 <code>/etc/init.d/rcS</code></p>
+<p><code>::sysinit:/etc/init.d/rcS</code>：<code>init</code>启动后，会在初始化阶段执行<code>/etc/init.d/rcS</code></p>
 </li>
 <li>
-<p><code>::respawn:-/bin/sh</code>：反复拉起一个 shell。 <code>-</code>表示让 shell 按 login shell 方式启动， login shell 会读取 <code>/etc/profile</code>、<code>~/.profile</code>这类配置</p>
+<p><code>::respawn:-/bin/sh</code>：反复拉起一个shell。 <code>-</code>表示让shell按login shell方式启动， login shell会读取<code>/etc/profile</code>、<code>~/.profile</code>这类配置</p>
 </li>
 <li>
 <p><code># tty2::askfirst:-/bin/sh</code>：控制台登录。这行被注释了，不会执行</p>
 </li>
 <li>
-<p><code>#::ctrlaltdel:/bin/umount -a -r</code>：响应 Ctrl+Alt+Del 这类重启动作， <code>/bin/umount -a -r</code> 是卸载文件系统。这行被注释了，不会执行</p>
+<p><code>#::ctrlaltdel:/bin/umount -a -r</code>：响应Ctrl+Alt+Del这类重启动作， <code>/bin/umount -a -r</code>是卸载文件系统。这行被注释了，不会执行</p>
 </li>
 </ul>
 <blockquote>
 <p>这里主要需要查看两个文件：<code>etc/init.d/rcS</code>和<code>/etc/profile</code></p>
 </blockquote>
-<p><code>etc/init.d/rcS</code>只打印信息和设置 <code>PATH</code>，没有继续启动其他服务。这条线断掉了</p>
+<p><code>etc/init.d/rcS</code>只打印信息和设置<code>PATH</code>，没有继续启动其他服务。这条线断掉了</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -682,21 +688,21 @@ unicode: "f6d2"
 <p><code>bin/startbsp</code>：环境初始化的脚本，挂载目录</p>
 <p><code>bin/atserver</code>：没有找到对应文件，可能是残留逻辑</p>
 <p><code>bin/usbdiagd</code>：没有找到对应文件，可能是残留逻辑</p>
-<p><code>bin/atmcmdd</code>：后台启动的 ELF 程序，常驻运行</p>
-<p><code>bin/tcwdog</code>：后台启动的 ELF 程序，和看门狗相关。这里真正被启动的是 <code>tcwdog</code>，<code>/dev/watchdog</code> 是传给它的设备节点参数</p>
-<p><code>bin/mic</code>：最后执行的ELF程序，没有<code>&amp;</code>说明 <code>profile</code> 执行到这里后，它可能会接管后续流程</p>
+<p><code>bin/atmcmdd</code>：后台启动的ELF程序，常驻运行</p>
+<p><code>bin/tcwdog</code>：后台启动的ELF程序，和看门狗相关。这里真正被启动的是<code>tcwdog</code>，<code>/dev/watchdog</code>是传给它的设备节点参数</p>
+<p><code>bin/mic</code>：最后执行的ELF程序，没有<code>&amp;</code>说明<code>profile</code>执行到这里后，它可能会接管后续流程</p>
 <h3 id="逆向分析">逆向分析
 </h3><blockquote>
 <p>比较有分析价值的是<code>mic</code>和<code>atmcmdd</code>，这里先分析<code>mic</code></p>
 </blockquote>
 <p>用ida打开，首先确认识别的文件类型与架构和之前<code>file</code>命令输出的一致，其他保持默认即可</p>
-<img src="3.png" style="width: 90%;" />
-<p>打开<code>Functions window</code>窗口，它就是IDA 识别出来的函数目录</p>
-<img src="4.png" style="width: 100%;" />
+<img src="https://th4uma.github.io/post/iot/3.png" data-original="https://th4uma.github.io/post/iot/3.png" style="width: 90%;" />
+<p>打开<code>Functions window</code>窗口，它就是IDA识别出来的函数目录</p>
+<img src="https://th4uma.github.io/post/iot/4.png" data-original="https://th4uma.github.io/post/iot/4.png" style="width: 100%;" />
 <p>这里的函数名分为几类：</p>
 <ul>
 <li><code>_init</code>：前面带有下划线的函数，一般是ELF和运行库产生的，可以不重点分析</li>
-<li><code>sscanf</code>：比较熟悉常见的名称，是libc 或系统接口，无需单独分析</li>
+<li><code>sscanf</code>：比较熟悉常见的名称，是libc或系统接口，无需单独分析</li>
 <li><code>sub_40xxxx</code>：真实命名未知的函数，以地址临时命名</li>
 <li><code>ATP_xxx_yyy</code>：这里有大量<code>ATP</code>开头的函数，根据命名猜测是这个固件的功能函数。其中<code>xxx</code>是功能分类，<code>yyy</code>是具体操作
 <ul>
@@ -710,65 +716,65 @@ unicode: "f6d2"
 <ul>
 <li>只有短短一行，可以看到<code>.extern</code>，说明引用了这个函数，但它的实现代码不在这个文件里。也就是说这部分保存的是调用关系</li>
 </ul>
-<img src="7.png" style="width: 30%;" />
+<img src="https://th4uma.github.io/post/iot/7.png" data-original="https://th4uma.github.io/post/iot/7.png" style="width: 30%;" />
 <ul>
 <li>出现这样的流程图，说明真正进入了函数的实现逻辑。在这里可以按<code>F5</code>反编译，查看伪代码分析具体功能</li>
 </ul>
-<img src="8.png" style="width: 20%;" />
+<img srcset="/images/previews/495de6dd2ec1c43c965fb0af7f39afade7747bbf0191a9c2b156beab7cc8ec2c_800.webp 185w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/iot/8.png" data-original="https://th4uma.github.io/post/iot/8.png" style="width: 20%;" />
 <blockquote>
 <p>注意：如果<code>F5</code>报错<code>Sorry, the current file is not decompilable</code>，检查是否用ida64打开了32位程序，分析32位程序时应该使用普通版本的ida</p>
 </blockquote>
 <p>打开<code>Imports</code>窗口，这里记录了程序调用的外部库函数，也就是<code>.extern</code></p>
-<img src="6.png" style="width: 70%;" />
-<p>把光标放到函数上，然后按 <code>X</code>看交叉引用，这样就能看到程序里调用了这个外部函数的所有地方。这里主要分析调用时的上下文</p>
-<img src="9.png" style="width: 60%;" />
+<img src="https://th4uma.github.io/post/iot/6.png" data-original="https://th4uma.github.io/post/iot/6.png" style="width: 70%;" />
+<p>把光标放到函数上，然后按<code>X</code>看交叉引用，这样就能看到程序里调用了这个外部函数的所有地方。这里主要分析调用时的上下文</p>
+<img src="https://th4uma.github.io/post/iot/9.png" data-original="https://th4uma.github.io/post/iot/9.png" style="width: 60%;" />
 <p>注意到只有<code>ATP_MIC_xxx</code>在这个文件中实现，其他两个分类都是外部引用。下一步回到main函数，根据实际调用关系继续分析</p>
 <h2 id="main函数分析">Main函数分析
 </h2><p>双击main函数进入它的实现逻辑界面，首先看一下程序的流程图</p>
-<img src="5.png" style="width: 60%;" />
+<img srcset="/images/previews/00243878daba3cdca620335bb9f6624fcde5a53af65a90b98a07fd3659f96784_800.webp 557w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/iot/5.png" data-original="https://th4uma.github.io/post/iot/5.png" style="width: 60%;" />
 <h3 id="开头">开头
 </h3><p>这部分的意思是进入main后先检查启动参数。可以看到<code>main(int argc, char **argv, ...)</code>， <code>argc</code>是参数个数，<code>argv</code>是参数内容。这里先判断参数个数是不是2，然后取出<code>argv[1]</code>，调用<code>strcmp</code>把它和字符串<code>&quot;atpv&quot;</code>比较。如果返回0说明两个字符串相同，所以启动参数是<code>atpv</code>时，程序会进入左侧，否则进入正常启动流程</p>
-<img src="10.png" style="width: 80%;" />
+<img srcset="/images/previews/5e3858cb6a1943006413307da8206be2f3118553308078719befd763d02d4386_800.webp 615w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/iot/10.png" data-original="https://th4uma.github.io/post/iot/10.png" style="width: 80%;" />
 <p>左侧这部分调用了<code>GetVersion</code>，并且在最后直接退出，判断是用于打印版本信息</p>
-<img src="12.png" style="width: 50%;" />
+<img srcset="/images/previews/0b5224f02d3c6d8a6364ad3145f3473829a6cd8d4283f612f87785ca9dd20b48_800.webp 349w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/iot/12.png" data-original="https://th4uma.github.io/post/iot/12.png" style="width: 50%;" />
 <h3 id="初始化阶段">初始化阶段
 </h3><p>继续分析右侧。<code>puts</code>打印<code>&quot;Start mic now ...&quot;</code>说明这里是启动阶段。<code>signal</code>是注册信号处理函数。最后调用了init，是函数初始化部分</p>
-<img src="11.png" style="width: 50%;" />
+<img srcset="/images/previews/5a713024afa2e95238d300dcf2d7af2048df3880849963ea305beac294bad2e3_800.webp 403w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/iot/11.png" data-original="https://th4uma.github.io/post/iot/11.png" style="width: 50%;" />
 <p>如果这里初始化失败，会输出错误信息，然后直接来到结束阶段</p>
-<img src="13.png" style="width: 70%;" />
+<img srcset="/images/previews/6583f1722d15e1c830e8f3ab98c550cce2c4a3d2d3925430ce94e771a7f036fc_800.webp 494w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/iot/13.png" data-original="https://th4uma.github.io/post/iot/13.png" style="width: 70%;" />
 <blockquote>
 <p>这里注意到报错输出直接说明了每一部分的作用</p>
 </blockquote>
 <p><code>&quot;Create inetd app failed: %x.\n&quot;</code></p>
 <p>创建一个<code>inetd app</code>，也就是一个服务入口表，每个app是其中一个服务项</p>
-<img src="11.png" style="width: 50%;" />
+<img srcset="/images/previews/5a713024afa2e95238d300dcf2d7af2048df3880849963ea305beac294bad2e3_800.webp 403w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/iot/11.png" data-original="https://th4uma.github.io/post/iot/11.png" style="width: 50%;" />
 <p><code>&quot;Append stdin to inetd app failed: %x.\n&quot;</code></p>
 <p>把<code>stdin</code>加到<code>socket server</code>里，说明它能接收来自标准输入的数据</p>
-<img src="14.png" style="width: 50%;" />
+<img srcset="/images/previews/154fceba74a6a17c87f69af658eb92c8cbc54c37316ece9c95b722e4e511cd79_800.webp 289w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/iot/14.png" data-original="https://th4uma.github.io/post/iot/14.png" style="width: 50%;" />
 <p><code>&quot;Create msg svr failed: %x.\n&quot;</code></p>
-<p>创建msg server，说明 <code>mic</code> 有消息通信功能</p>
-<img src="15.png" style="width: 50%;" />
+<p>创建msg server，说明<code>mic</code>有消息通信功能</p>
+<img srcset="/images/previews/4944ae18289ea8c549fa04f655afffe143804066c166b0b26bd669c7abc45764_800.webp 251w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/iot/15.png" data-original="https://th4uma.github.io/post/iot/15.png" style="width: 50%;" />
 <p><code>&quot;Load cfm failed: %x.\n&quot;</code></p>
-<p>初始化 CFM 相关数据，也就是和配置与管理相关的部分。成功后便进入<code>inetd app</code>的启动阶段</p>
-<img src="16.png" style="width: 50%;" />
+<p>初始化CFM相关数据，也就是和配置与管理相关的部分。成功后便进入<code>inetd app</code>的启动阶段</p>
+<img srcset="/images/previews/6f1ec841de836f3af16090ffbc48a99beb62cf46a555cf1041b583ebc27e8c42_800.webp 399w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/iot/16.png" data-original="https://th4uma.github.io/post/iot/16.png" style="width: 50%;" />
 <h3 id="启动阶段">启动阶段
 </h3><p>这里首先打印了CFM正常的信息，然后检查dns服务。如果已经启动，会打印<code>Init app already start.</code>并继续，否则调用<code>ATP_MIC_InetdLaunchApp</code>进行启动。这里还出现了<code>Init kill pid = %d.</code> ，说明会清理已有进程</p>
-<img src="17.png" style="width: 100%;" />
+<img srcset="/images/previews/42fd7a55cf3da2d8d02ab4dcafea058373b692409e602d72297ce8fc826b976f_800.webp 800w, /images/previews/42fd7a55cf3da2d8d02ab4dcafea058373b692409e602d72297ce8fc826b976f_1600.webp 1117w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/iot/17.png" data-original="https://th4uma.github.io/post/iot/17.png" style="width: 100%;" />
 <p><code>&quot;Create monitor svr failed: %x.\n&quot;</code></p>
 <p>这部分是创建监听模块，用于监听后续事件</p>
-<img src="18.png" style="width: 50%;" />
+<img srcset="/images/previews/470aa8a81aae1bbba6a8f527ff00b0eb5055326681bdf3c393592663c0d6faf2_800.webp 441w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/iot/18.png" data-original="https://th4uma.github.io/post/iot/18.png" style="width: 50%;" />
 <p><code>&quot;Mic start return: %x.\n&quot;</code></p>
 <p>启动<code>log</code>和<code>cms</code>，让它们在后台运行，然后启动<code>socket</code>基础服务，让前面准备好的功能开始运行。调用结束后再检查返回值</p>
-<img src="19.png" style="width: 50%;" />
+<img srcset="/images/previews/7f852d8abc0b8bdcf0d5cce378438822727e38123e5aa0014c9cc37c6b99eaf8_800.webp 289w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/iot/19.png" data-original="https://th4uma.github.io/post/iot/19.png" style="width: 50%;" />
 <h3 id="结尾">结尾
-</h3><p>最后进入 <code>main</code> 的结尾，清理前面创建的<code>inetd</code>和<code>socket</code>环境，然后返回<code>0</code></p>
-<img src="20.png" style="width: 50%;" />
+</h3><p>最后进入<code>main</code>的结尾，清理前面创建的<code>inetd</code>和<code>socket</code>环境，然后返回<code>0</code></p>
+<img srcset="/images/previews/b938af11fbc12313c1cc7f2e0d67052b62dc4841e082a0ac52906def4072a2fd_800.webp 578w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/iot/20.png" data-original="https://th4uma.github.io/post/iot/20.png" style="width: 50%;" />
 <blockquote>
 <p>到这里已经将<code>main</code>函数的主要流程分析了一遍。后续可以通过<code>main</code>函数调用的功能函数来深入分析</p>
 </blockquote>
 <h2 id="qemu分析">QEMU分析
 </h2><p>前面的静态分析可以看到，<code>mic</code>的<code>main</code>函数会检查启动参数。如果参数是<code>atpv</code>，程序会进入版本信息分支打印结果，然后退出</p>
-<p>这里用 QEMU 进行验证。之前的<code>file</code>命令显示程序是大端 MIPS，所以用<code>qemu-mips-static</code>进行模拟，传入atpv参数</p>
+<p>这里用QEMU进行验证。之前的<code>file</code>命令显示程序是大端MIPS，所以用<code>qemu-mips-static</code>进行模拟，传入atpv参数</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -778,8 +784,30 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>可以看到如之前分析所见，输出了版本信息</p>
-<img src="21.png" style="width: 90%;" />
+<img srcset="/images/previews/76d2d6a4355c36802fc3b551cb9773c963e9a3d34fd53ce7225a2d9dc45d0f9d_800.webp 800w, /images/previews/76d2d6a4355c36802fc3b551cb9773c963e9a3d34fd53ce7225a2d9dc45d0f9d_1600.webp 803w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/iot/21.png" data-original="https://th4uma.github.io/post/iot/21.png" style="width: 90%;" />
 
+    <script>
+    
+    {
+        const content = document.currentScript.parentElement;
+        content.addEventListener('click', event => {
+            if (event.target.closest('img[data-original]')) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+            }
+        }, true);
+        content.addEventListener('dblclick', event => {
+            const image = event.target.closest('img[data-original]');
+            if (!image) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            const sources = image.closest('picture')?.querySelectorAll('source[data-original]') || [];
+            const source = Array.from(sources).find(source => source.srcset.split(',').some(candidate =>
+                new URL(candidate.trim().split(/\s+/)[0], document.baseURI).href === image.currentSrc));
+            window.open(source?.dataset.original || image.dataset.original, '_blank', 'noopener');
+        }, true);
+    }
+    </script>
 </section>
 
 
@@ -857,7 +885,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/cover.png" loading="lazy" data-key="" data-hash="/cover.png"/>
+                    <img src="https://th4uma.github.io/cover.png" loading="lazy" data-key="" data-hash="https://th4uma.github.io/cover.png"/>
                 
             </div>
         
@@ -875,13 +903,8 @@ unicode: "f6d2"
         
         
             <div class="article-image">
-                <img src="/post/dcs935l/cover.a34d336de299f8648d24db344de7255b_hu_de4e7d1bb2f84bb4.png" 
-                        width="250" 
-                        height="150" 
-                        loading="lazy"
-                        alt="Featured image of post CVE-2025-10779 DCS-935L摄像头栈溢出漏洞分析"
-                        
-                        data-hash="md5-o00zbeKZ&#43;GSNJNs0TeclWw==">
+                
+                    <img src="/images/previews/cfb2f4df50677172a0a4f3c9b5dd62a5560cd0516c045d32f148706dfe046196_800.webp" loading="lazy" data-key="" data-hash="/images/previews/cfb2f4df50677172a0a4f3c9b5dd62a5560cd0516c045d32f148706dfe046196_800.webp"/>
                 
             </div>
         
@@ -900,7 +923,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/hg532.jpg" loading="lazy" data-key="" data-hash="/images/cover/hg532.jpg"/>
+                    <img src="/images/previews/a6fa20fb4b28145791df28babf15e3f7794848d672c25149818ee7b592c39854_800.webp" loading="lazy" data-key="" data-hash="/images/previews/a6fa20fb4b28145791df28babf15e3f7794848d672c25149818ee7b592c39854_800.webp"/>
                 
             </div>
         
@@ -919,7 +942,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/esp0.jpg" loading="lazy" data-key="" data-hash="/images/cover/esp0.jpg"/>
+                    <img src="/images/previews/c5ec7f0e2385282fab6835311f848b30b0b21dbf975351f69379a71a3fae5abf_800.webp" loading="lazy" data-key="" data-hash="/images/previews/c5ec7f0e2385282fab6835311f848b30b0b21dbf975351f69379a71a3fae5abf_800.webp"/>
                 
             </div>
         
@@ -937,13 +960,8 @@ unicode: "f6d2"
         
         
             <div class="article-image">
-                <img src="/post/hmwork/cover.a861fdb1e7703f9b1fd98f50fe3845a8_hu_2cf827a8da44a0bd.png" 
-                        width="250" 
-                        height="150" 
-                        loading="lazy"
-                        alt="Featured image of post 网络安全基础实验记录"
-                        
-                        data-hash="md5-qGH9sedwP5sf2Y9Q/jhFqA==">
+                
+                    <img src="/images/previews/362c651ceb31467560862d55b7b76667c6af14acd52a7def71b148ab81b00371_800.webp" loading="lazy" data-key="" data-hash="/images/previews/362c651ceb31467560862d55b7b76667c6af14acd52a7def71b148ab81b00371_800.webp"/>
                 
             </div>
         
@@ -1184,7 +1202,7 @@ unicode: "f6d2"
       共发表文章 
       <span class="number-highlight">35</span> 
       篇 ，总计 
-      <span class="number-highlight">172.77</span> 
+      <span class="number-highlight">178.52</span> 
       k 字
   </div>
   <div>
@@ -1347,17 +1365,8 @@ if (busuanziValue) {
     }
   </script>
 
-<script>
-    (function () {
-        const customFont = document.createElement('link');
-        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
 
-        customFont.type = "text/css";
-        customFont.rel = "stylesheet";
 
-        document.head.appendChild(customFont);
-    }());
-</script>
 <div id="particles-js" aria-hidden="true"></div>
 <div id="jsi-flying-fish-container"></div>
 
@@ -1393,9 +1402,9 @@ if (busuanziValue) {
 </style>
 
 
-<script src="/js/renderer.js?v=1795796717"></script>
+<script src="/js/renderer.js?v=1795943582"></script>
 
-<script defer src="/js/codex-bg-motion.js?v=1795796717"></script>
+<script defer src="/js/codex-bg-motion.js?v=1795943582"></script>
 
 
 <script>
@@ -1487,14 +1496,17 @@ if (busuanziValue) {
 
 
 <style>
+ 
 @font-face {
   font-family: 'songti';
-  src: url('/font/songti.ttf') format('opentype');
+  src: url('/font/songti.woff2') format('woff2');
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Ubuntu-R';
-  src: url('/font/Ubuntu-R.ttf') format('opentype');
+  src: url('/font/Ubuntu-R.ttf') format('truetype');
+  font-display: swap;
 }
 
 :root {

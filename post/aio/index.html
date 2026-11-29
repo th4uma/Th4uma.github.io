@@ -10,10 +10,10 @@
 <meta property='og:description' content="all in one , one boom , all boom">
 <meta property='og:url' content='https://th4uma.github.io/post/aio/'>
 <meta property='og:site_name' content='Thaumazein&#39;s Shelter'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2025-10-16T16:42:39&#43;08:00'/><meta property='article:modified_time' content='2025-10-16T16:42:39&#43;08:00'/><meta property='og:image' content='https://th4uma.github.io/images/cover/aio.jpg' />
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2025-10-16T16:42:39&#43;08:00'/><meta property='article:modified_time' content='2025-10-16T16:42:39&#43;08:00'/><meta property='og:image' content='https://th4uma.github.io/images/previews/c27b8b6a7ddd7d815abd2a7dad3c14c8f135dcf8e03c4ad0e704a73e477afbcf_800.webp' />
 <meta name="twitter:title" content="J4125 小主机 All in One 搭建">
 <meta name="twitter:description" content="all in one , one boom , all boom"><meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content='https://th4uma.github.io/images/cover/aio.jpg' />
+    <meta name="twitter:image" content='https://th4uma.github.io/images/previews/c27b8b6a7ddd7d815abd2a7dad3c14c8f135dcf8e03c4ad0e704a73e477afbcf_800.webp' />
     <link rel="shortcut icon" href="/favicon.ico" />
 
     </head>
@@ -306,7 +306,7 @@ unicode: "f6d2"
     </li>
     <li><a href="#曾经的失败尝试">曾经的失败尝试</a>
       <ol>
-        <li><a href="#路由器-openwrt-方案">路由器 OpenWRT 方案</a>
+        <li><a href="#路由器openwrt方案">路由器OpenWRT方案</a>
           <ol>
             <li><a href="#准备-1">准备</a></li>
             <li><a href="#开启ssh">开启ssh</a></li>
@@ -329,11 +329,15 @@ unicode: "f6d2"
             <main class="main full-width">
     <article class="has-image main-article">
     <header class="article-header">
+        
+        
         <div class="article-image">
-            <a href="/post/aio/">
-                
-                    <img src="/images/cover/aio.jpg" loading="lazy" alt="Featured image of post J4125 小主机 All in One 搭建" />
-                
+            <a href="https://th4uma.github.io/images/cover/aio.jpg"
+                onclick="event.preventDefault()" ondblclick="event.preventDefault();window.open(this.href,'_blank','noopener')">
+                <img src="/images/previews/c27b8b6a7ddd7d815abd2a7dad3c14c8f135dcf8e03c4ad0e704a73e477afbcf_800.webp" data-original="https://th4uma.github.io/images/cover/aio.jpg"
+                    srcset="/images/previews/c27b8b6a7ddd7d815abd2a7dad3c14c8f135dcf8e03c4ad0e704a73e477afbcf_800.webp 800w, /images/previews/c27b8b6a7ddd7d815abd2a7dad3c14c8f135dcf8e03c4ad0e704a73e477afbcf_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px"
+                    width="1600" height="1067"
+                    loading="lazy" alt="Featured image of post J4125 小主机 All in One 搭建">
             </a>
         </div>
     
@@ -411,6 +415,8 @@ unicode: "f6d2"
     <section class="article-content">
     
     
+    
+    
     <h2 id="前言">前言
 </h2><p>大一期间没有办校园卡，宿舍一直靠手机热点上网，网速不稳定、流量受限，还经常断网，使用体验很差。暑假终于办了校园卡，准备认真折腾一下寝室网络，目标是稳定、多功能、可扩展</p>
 <h2 id="背景与目标">背景与目标
@@ -422,7 +428,7 @@ unicode: "f6d2"
 </ul>
 <h3 id="功能需求">功能需求
 </h3><blockquote>
-<p>我的需求包括广告过滤、科学上网、Docker 等功能，由于设备较多，我还需要一台 NAS 来实现数据共享。所以All in one符合我的需求</p>
+<p>我的需求包括广告过滤、科学上网、Docker等功能，由于设备较多，我还需要一台NAS来实现数据共享。所以All in one符合我的需求</p>
 </blockquote>
 <p><strong>All in one（AIO）</strong> 是一种将多台设备功能整合到同一硬件上、各系统相互独立又可同时运行的方案</p>
 <p>一般情况使用x86架构的设备作为硬件平台，虚拟机系统来做底层，将软路由、NAS、HTPC等系统安装到同一台物理机中，并且同时运行。对于我这种新手来说，All in one的好处就是能用较低成本体验不同系统的功能，并逐步找到最适合自己的方案</p>
@@ -437,32 +443,32 @@ unicode: "f6d2"
 <li>120 G 固态、8 G 内存</li>
 <li>红米 AC2100 作为 AP</li>
 </ul>
-<p>总花费 450 元</p>
-<img src="aio1.jpg" style="width: 70%;" />
-<img src="aio2.jpg" style="width: 70%;" />
+<p>总花费450元</p>
+<img srcset="/images/previews/d6c14e4f2016cce8d4bc7aecd37191133e042e866ef9169ffebf3d6cebd37a97_800.webp 800w, /images/previews/d6c14e4f2016cce8d4bc7aecd37191133e042e866ef9169ffebf3d6cebd37a97_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/aio/aio1.jpg" data-original="https://th4uma.github.io/post/aio/aio1.jpg" style="width: 70%;" />
+<img srcset="/images/previews/b969393eb3054cdb3c77b3d69b336db2d028521542bd86439d01304251074215_800.webp 800w, /images/previews/b969393eb3054cdb3c77b3d69b336db2d028521542bd86439d01304251074215_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/aio/aio2.jpg" data-original="https://th4uma.github.io/post/aio/aio2.jpg" style="width: 70%;" />
 <h3 id="底层虚拟机系统选择">底层虚拟机系统选择
 </h3><blockquote>
-<p>虚拟机分为两种类型：Type 1 和 Type 2。Type 1 虚拟机管理程序（如 Proxmox VE、ESXi）直接运行在硬件之上，没有宿主系统，性能更高、更稳定，常用于服务器或实验环境；Type 2 （如 VirtualBox、VMware Workstation）则依赖已有操作系统运行，启动方便但性能略低，更适合个人电脑或临时测试。常用的all in one虚拟机系统有PVE、ESXi、Windows Server + Hyper-v</p>
+<p>虚拟机分为两种类型：Type 1和Type 2。Type 1虚拟机管理程序（如Proxmox VE、ESXi）直接运行在硬件之上，没有宿主系统，性能更高、更稳定，常用于服务器或实验环境；Type 2 （如VirtualBox、VMware Workstation）则依赖已有操作系统运行，启动方便但性能略低，更适合个人电脑或临时测试。常用的all in one虚拟机系统有PVE、ESXi、Windows Server + Hyper-v</p>
 </blockquote>
-<p><strong>ESXi</strong> 属于企业级虚拟化系统，稳定且上手难度低。系统是官方定制的 Linux，只运行 VMware 自家的虚拟化层，不允许太多修改，虚拟机性能损耗较低，适合需要长期稳定运行的环境</p>
-<p><strong>PVE（Proxmox VE）</strong> 基于 Debian 的开源虚拟化平台，底层是 KVM。功能和玩法多，硬件兼容性强，快照与LXC 容器等功能对初学者很友好。适合喜欢折腾的人，灵活但风险也高，上手难度较大。因为是完整的 Linux 系统再加虚拟化层，性能上略低于 ESXi</p>
-<p><strong>Hyper-V</strong> 集成在 Windows Server 里。和 Windows 环境结合紧密，部署方便，适合内部测试和办公虚拟机。对 Linux 支持一般，系统体积大，不适合轻量化环境。稳定性介于两者之间，可玩性有限</p>
+<p><strong>ESXi</strong> 属于企业级虚拟化系统，稳定且上手难度低。系统是官方定制的Linux，只运行VMware自家的虚拟化层，不允许太多修改，虚拟机性能损耗较低，适合需要长期稳定运行的环境</p>
+<p><strong>PVE（Proxmox VE）</strong> 基于Debian的开源虚拟化平台，底层是KVM。功能和玩法多，硬件兼容性强，快照与LXC容器等功能对初学者很友好。适合喜欢折腾的人，灵活但风险也高，上手难度较大。因为是完整的Linux系统再加虚拟化层，性能上略低于ESXi</p>
+<p><strong>Hyper-V</strong> 集成在Windows Server里。和Windows环境结合紧密，部署方便，适合内部测试和办公虚拟机。对Linux支持一般，系统体积大，不适合轻量化环境。稳定性介于两者之间，可玩性有限</p>
 <blockquote>
 <p>生命在于折腾，而且企业环境的稳定性我也用不上，所以我最终选择了PVE</p>
 </blockquote>
 <h3 id="上层服务系统选择">上层服务系统选择
 </h3><h4 id="软路由">软路由
 </h4><p><strong>OpenWrt</strong> 是完全开源的路由系统，插件丰富，可定制度高，硬件支持广泛，更新活跃，但需要一定学习成本，适合不喜欢闭源，希望全部自定义的人</p>
-<p><strong>iKuai</strong> 基于 Linux 内核，定位家庭与小型企业，界面清晰，配置流程简单，适合缺乏技术基础，但需要使用较完整网络管理功能的人</p>
-<p><strong>ImmortalWrt</strong> 是 OpenWrt 的一个分支，更关注国内网络环境与性能表现。社区交流热度高，文档相对较少，适合具备一定基础并希望进一步提升网络体验的人</p>
-<p><strong>iStoreOS</strong> 也是 OpenWrt 的分支，强调轻量化和易用性，界面现代，应用商店方便实用，但深度玩法有限，硬件适配范围稍窄，适合希望快速部署，以家庭使用为主的人</p>
+<p><strong>iKuai</strong> 基于Linux内核，定位家庭与小型企业，界面清晰，配置流程简单，适合缺乏技术基础，但需要使用较完整网络管理功能的人</p>
+<p><strong>ImmortalWrt</strong> 是OpenWrt的一个分支，更关注国内网络环境与性能表现。社区交流热度高，文档相对较少，适合具备一定基础并希望进一步提升网络体验的人</p>
+<p><strong>iStoreOS</strong> 也是OpenWrt的分支，强调轻量化和易用性，界面现代，应用商店方便实用，但深度玩法有限，硬件适配范围稍窄，适合希望快速部署，以家庭使用为主的人</p>
 <blockquote>
 <p>我对折腾比较感兴趣，准备深入学习一下软路由，而且有一点电子洁癖，不希望被安装没有用或者不知道的插件，所以选择了原版OpenWrt</p>
 <p>考虑到把网络搞崩的风险，之后可能会加入ikuai当主路由，OpenWrt作为旁路由</p>
 </blockquote>
 <h4 id="nas">NAS
-</h4><p><strong>飞牛 OS</strong> 更偏向家庭存储，功能集中在文件共享与照片备份。系统资源占用较低，对硬件要求不高，可在小型主机或旧设备上稳定运行，适用于需要基础 NAS 能力且不爱折腾的人</p>
-<p><strong>黑群晖</strong> 依托 DSM 的完整生态体系，套件数量丰富，有多种功能。非官方安装在硬件兼容性方面存在一定不确定性，需要额外进行适配与测试。整体功能完善，适合重视系统完整度并具备一定折腾能力的人</p>
+</h4><p><strong>飞牛OS</strong> 更偏向家庭存储，功能集中在文件共享与照片备份。系统资源占用较低，对硬件要求不高，可在小型主机或旧设备上稳定运行，适用于需要基础NAS能力且不爱折腾的人</p>
+<p><strong>黑群晖</strong> 依托DSM的完整生态体系，套件数量丰富，有多种功能。非官方安装在硬件兼容性方面存在一定不确定性，需要额外进行适配与测试。整体功能完善，适合重视系统完整度并具备一定折腾能力的人</p>
 <p><strong>TrueNAS</strong> 面向高可靠性的存储场景，系统结构偏向专业化，对内存与处理器性能有较高要求，可玩性与可调参数显著多于前面的系统，更适合硬件条件充足，希望深入学习NAS与数据管理的人</p>
 <blockquote>
 <p>综上来看黑群晖最适合我，既可以折腾又不会太难入门，而且网上教程非常多</p>
@@ -490,11 +496,11 @@ unicode: "f6d2"
 </li>
 <li>
 <p>解压下载的Ventoy，运行<code>Ventoy2Disk.exe</code>，在右上角配置选项中将分区类型改为GPT</p>
-<img src="aio3.png" style="width: 60%;" />
+<img srcset="/images/previews/7d1cb3bb25ad86675a589940be5edd67b65326ddd2f75b9bc25d6790c5a65f61_800.webp 540w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/aio/aio3.png" data-original="https://th4uma.github.io/post/aio/aio3.png" style="width: 60%;" />
 </li>
 <li>
 <p>选择U盘，点击安装，然后将PVE的镜像复制进U盘</p>
-<img src="aio4.png" style="width: 60%;" />
+<img srcset="/images/previews/c97b4da1e93501b2edab7408e51558532665ff1cce6c2d5596613883917b0739_800.webp 540w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/aio/aio4.png" data-original="https://th4uma.github.io/post/aio/aio4.png" style="width: 60%;" />
 </li>
 <li>
 <p>将U盘插在小主机的USB口上，连接好显示器，键鼠，同时用网线将小主机连接到能联网的路由器上</p>
@@ -502,15 +508,15 @@ unicode: "f6d2"
 </ul>
 <h3 id="安装proxmoxve">安装ProxmoxVE
 </h3><p>开机连按<code>F11</code>进入BIOS，选择U盘</p>
-<img src="aio5.jpg" style="width: 60%;" />
+<img srcset="/images/previews/dee4642e1a17c44024e0ab54cce0234eef89948a644e41468d0365b95e0f2345_800.webp 800w, /images/previews/dee4642e1a17c44024e0ab54cce0234eef89948a644e41468d0365b95e0f2345_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/aio/aio5.jpg" data-original="https://th4uma.github.io/post/aio/aio5.jpg" style="width: 60%;" />
 <p>选择PVE的镜像</p>
-<img src="aio6.jpg" style="width: 100%;" />
+<img srcset="/images/previews/9a805a2599e046a0dfb7118fca3d2c97fb675077f7d4f378adb0fb4aab0bab2d_800.webp 800w, /images/previews/9a805a2599e046a0dfb7118fca3d2c97fb675077f7d4f378adb0fb4aab0bab2d_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/aio/aio6.jpg" data-original="https://th4uma.github.io/post/aio/aio6.jpg" style="width: 100%;" />
 <p>选择Install Proxmox VE (Graphical)</p>
-<img src="aio7.jpg" style="width: 100%;" />
+<img srcset="/images/previews/8f19906ea9f7a5b70cb0facd0f14237a1a0c954f4ff1a82b599098154593f485_800.webp 800w, /images/previews/8f19906ea9f7a5b70cb0facd0f14237a1a0c954f4ff1a82b599098154593f485_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/aio/aio7.jpg" data-original="https://th4uma.github.io/post/aio/aio7.jpg" style="width: 100%;" />
 <p>进入安装界面，选择<code>I agree</code></p>
-<img src="aio8.jpg" style="width: 100%;" />
+<img srcset="/images/previews/dff5750559e30c52dc21c29e5238e8025534aec4b143af2fdd104348f78dfd37_800.webp 800w, /images/previews/dff5750559e30c52dc21c29e5238e8025534aec4b143af2fdd104348f78dfd37_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/aio/aio8.jpg" data-original="https://th4uma.github.io/post/aio/aio8.jpg" style="width: 100%;" />
 <p>在下方选择系统盘，这一步会将硬盘格式化，注意备份数据</p>
-<img src="aio9.jpg" style="width: 100%;" />
+<img srcset="/images/previews/920375354db9e7b427045d0f45ca731e727959b6cd9c26bb44557cf3d8b0157c_800.webp 800w, /images/previews/920375354db9e7b427045d0f45ca731e727959b6cd9c26bb44557cf3d8b0157c_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/aio/aio9.jpg" data-original="https://th4uma.github.io/post/aio/aio9.jpg" style="width: 100%;" />
 <p>填写：</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -524,28 +530,28 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">Keyboard Layout : U.S. English
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="aio10.jpg" style="width: 100%;" />
+</div><img srcset="/images/previews/7cc6d8754f8d957dcc44fb0c7c3f253603d8fc484c9cc9edead4baaccf7661ab_800.webp 800w, /images/previews/7cc6d8754f8d957dcc44fb0c7c3f253603d8fc484c9cc9edead4baaccf7661ab_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/aio/aio10.jpg" data-original="https://th4uma.github.io/post/aio/aio10.jpg" style="width: 100%;" />
 <p>设置并确认PVE的密码，用于登录Web UI和连接SSH，填写自己的邮箱</p>
-<img src="aio11.jpg" style="width: 100%;" />
+<img srcset="/images/previews/70663680d10c8a84fd98a2c12444b03c7ce8b7d203037f5f22c23ca0aaf7351e_800.webp 800w, /images/previews/70663680d10c8a84fd98a2c12444b03c7ce8b7d203037f5f22c23ca0aaf7351e_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/aio/aio11.jpg" data-original="https://th4uma.github.io/post/aio/aio11.jpg" style="width: 100%;" />
 <p>设置IP地址，默认会通过DHCP获取到一个地址，后续访问Web UI或者连接SSH需要用到</p>
 <blockquote>
 <p><code>Management interface</code>为用于管理pve的端口，建议设定在之后打算用作lan的网口</p>
 <p><code>Hostname(FQDN)</code>为当前小主机在局域网中的主机名，不要设置成现有的网站名字，我的是<code>pve.j4125</code></p>
-<p><code>IP Address(CIDR)</code>为小主机的管理IP地址，安装完成后，这个地址会被设置成<strong>静态地址</strong>，修改起来比较麻烦，建议<strong>提前修改</strong>为想要的 IP 地址</p>
+<p><code>IP Address(CIDR)</code>为小主机的管理IP地址，安装完成后，这个地址会被设置成<strong>静态地址</strong>，修改起来比较麻烦，建议<strong>提前修改</strong>为想要的IP地址</p>
 <p><code>Gateway</code>为网关，连接路由器的情况下会自动填写</p>
 <p><code>DNS Server</code>为DNS服务器，可保持默认</p>
 </blockquote>
-<img src="aio12.jpg" style="width: 100%;" />
+<img srcset="/images/previews/4b7b033ded024525fd53539e91fe67adf93832dd969e2603bd13ee579f7ae80d_800.webp 800w, /images/previews/4b7b033ded024525fd53539e91fe67adf93832dd969e2603bd13ee579f7ae80d_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/aio/aio12.jpg" data-original="https://th4uma.github.io/post/aio/aio12.jpg" style="width: 100%;" />
 <p>确认信息并安装，安装完成后会自动重启，这时拔下U盘，成功启动后进入系统命令行界面</p>
 <p>最上方显示的IP为当前小主机PVE系统的管理网页地址。我的管理地址是<code>https://10.150.15.100:8006</code>。默认用户名为<code>root</code>，密码为上面安装过程中第四个界面设置的密码</p>
-<img src="aio14.jpg" style="width: 100%;" />
+<img srcset="/images/previews/da91c51f39a4d1e914805a4dbca50056c5e27a217a5d091912cce2c6cb9232f8_800.webp 800w, /images/previews/da91c51f39a4d1e914805a4dbca50056c5e27a217a5d091912cce2c6cb9232f8_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/aio/aio14.jpg" data-original="https://th4uma.github.io/post/aio/aio14.jpg" style="width: 100%;" />
 <h3 id="更换软件源">更换软件源
 </h3><p>浏览器访问PVE管理地址，跳过安全提醒进入控制界面，<a class="link" href="#%e9%99%84%e7%ae%a1%e7%90%86%e7%95%8c%e9%9d%a2%e6%97%a0%e6%b3%95%e8%bf%9b%e5%85%a5%e7%9a%84%e8%a7%a3%e5%86%b3%e6%96%b9%e6%b3%95" >若无法访问可尝试此方法</a></p>
-<img src="aio17.png" style="width: 80%;" />
+<img srcset="/images/previews/fccc1dc5625f3c1b26780bc6620c9dfd422b16b2fe471b1218b72c37ff88004d_800.webp 800w, /images/previews/fccc1dc5625f3c1b26780bc6620c9dfd422b16b2fe471b1218b72c37ff88004d_1600.webp 998w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/aio/aio17.png" data-original="https://th4uma.github.io/post/aio/aio17.png" style="width: 80%;" />
 <p>进入管理界面，修改语言为中文，登录账号为<code>root</code>，密码是安装时设置的密码</p>
-<img src="aio18.png" style="width: 60%;" />
+<img srcset="/images/previews/947bce0a856ccf11f23e151f7216c2aca782fac16b9acd1ae6084bc4de2613db_800.webp 491w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/aio/aio18.png" data-original="https://th4uma.github.io/post/aio/aio18.png" style="width: 60%;" />
 <p>进入<code>更新&gt;存储库</code>，禁用企业源<code>/etc/apt/sources.list.d/ceph.sources</code>和<code>/etc/apt/sources.list.d/pve-enterprise.sources</code></p>
-<img src="aio19.png" style="width: 100%;" />
+<img src="https://th4uma.github.io/post/aio/aio19.png" data-original="https://th4uma.github.io/post/aio/aio19.png" style="width: 100%;" />
 <p>shell中输入下列命令</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -629,15 +635,15 @@ unicode: "f6d2"
 </h3><p><a class="link" href="https://th4uma.github.io/post/pve_nas"  target="_blank" rel="noopener"
     >Proxmox VE 安装与部署黑群晖</a></p>
 <h2 id="曾经的失败尝试">曾经的失败尝试
-</h2><h3 id="路由器-openwrt-方案">路由器 OpenWRT 方案
-</h3><p>最开始因为不熟悉校园网结构，打算先在路由器上刷 OpenWRT 学习。计划后续将软路由独立出来，让路由器只做 AP，最终选用 H3C NX30 Pro</p>
+</h2><h3 id="路由器openwrt方案">路由器OpenWRT方案
+</h3><p>最开始因为不熟悉校园网结构，打算先在路由器上刷OpenWRT学习。计划后续将软路由独立出来，让路由器只做AP，最终选用H3C NX30 Pro</p>
 <h4 id="准备-1">准备
 </h4><ul>
 <li>
 <p>H3C NX30 Pro 路由器</p>
 </li>
 <li>
-<p>有网口的 Windows 电脑</p>
+<p>有网口的Windows电脑</p>
 </li>
 <li>
 <p><a class="link" href="https://th4uma.github.io/NX30Pro.zip"  target="_blank" rel="noopener"
@@ -645,22 +651,44 @@ unicode: "f6d2"
 </li>
 </ul>
 <h4 id="开启ssh">开启ssh
-</h4><p>确保路由器是联网的，NX30 Pro 默认开启 telnet，默认的地址是 192.168.124.1，端口是 99</p>
-<p>打开 Termius 选择<code>New Host</code>，Address 填写<code>192.168.124.1</code>，取消勾选<code>SSH</code>，勾选<code>Telnet</code>，Port 端口填写上<code>99</code>，用户名是<code>H3C</code>，密码为后台登录密码</p>
+</h4><p>确保路由器是联网的，NX30 Pro默认开启telnet，默认的地址是192.168.124.1，端口是99</p>
+<p>打开Termius选择<code>New Host</code>，Address填写<code>192.168.124.1</code>，取消勾选<code>SSH</code>，勾选<code>Telnet</code>，Port端口填写上<code>99</code>，用户名是<code>H3C</code>，密码为后台登录密码</p>
 <blockquote>
 <p>意外情况：这款路由器2025年8月厂家安装了新版V100R009系统，封闭了telnet 99端口且无法降级，因此无法免拆刷机。由于更新时间较短，网上几乎无资料，我选择路由器的时候并没有发现这种情况，最终只能放弃该方案</p>
 </blockquote>
 <h2 id="附管理界面无法进入的解决方法">附：管理界面无法进入的解决方法
 </h2><p>将管理端口用网线连接到电脑网口，电脑进入<code>控制面板&gt;网络和 Internet&gt;网络和共享中心</code>，点击这里的<code>以太网&gt;属性&gt;Internet协议版本4</code></p>
-<img src="aio15.png" style="width: 50%;" />
+<img srcset="/images/previews/73549043d96b0df600bd08b5c3c254486249f54704ded21e3e34e217c7804c4d_800.webp 508w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/aio/aio15.png" data-original="https://th4uma.github.io/post/aio/aio15.png" style="width: 50%;" />
 <p>选择<code>使用下面的IP地址</code>，ip地址填写和管理IP同网段的任意地址，网关填写管理ip，其他和图片填写保持一致</p>
-<img src="aio16.png" style="width: 50%;" />
+<img srcset="/images/previews/f60f1c4358b90748692ea4101147c6615e6773312ac5fbdd7d32a3948201d809_800.webp 568w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/aio/aio16.png" data-original="https://th4uma.github.io/post/aio/aio16.png" style="width: 50%;" />
 <h2 id="参考">参考
 </h2><p><a class="link" href="https://blog.welain.com/articles/2023/j4125-allinone-tutorial/"  target="_blank" rel="noopener"
     >超详细教程-J4125小主机从到手到安装PVE，iStoreOS作为主路由全过程小记(使用虚拟化) | 邮文的萤火屋</a></p>
 <p><a class="link" href="https://www.cnblogs.com/alittlemc/p/16996277.html"  target="_blank" rel="noopener"
     >All in one入门之All in one和三种PVE、ESXI、Windows Server方案 - alittlemc</a></p>
 
+    <script>
+    
+    {
+        const content = document.currentScript.parentElement;
+        content.addEventListener('click', event => {
+            if (event.target.closest('img[data-original]')) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+            }
+        }, true);
+        content.addEventListener('dblclick', event => {
+            const image = event.target.closest('img[data-original]');
+            if (!image) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            const sources = image.closest('picture')?.querySelectorAll('source[data-original]') || [];
+            const source = Array.from(sources).find(source => source.srcset.split(',').some(candidate =>
+                new URL(candidate.trim().split(/\s+/)[0], document.baseURI).href === image.currentSrc));
+            window.open(source?.dataset.original || image.dataset.original, '_blank', 'noopener');
+        }, true);
+    }
+    </script>
 </section>
 
 
@@ -738,7 +766,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/op.jpg" loading="lazy" data-key="" data-hash="/images/cover/op.jpg"/>
+                    <img src="/images/previews/49c9625b71e14eff37e6192b1265139a70dd93f147c64098dc31d8f8f6b0eaf4_800.webp" loading="lazy" data-key="" data-hash="/images/previews/49c9625b71e14eff37e6192b1265139a70dd93f147c64098dc31d8f8f6b0eaf4_800.webp"/>
                 
             </div>
         
@@ -757,7 +785,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/firewall1.jpg" loading="lazy" data-key="" data-hash="/images/cover/firewall1.jpg"/>
+                    <img src="/images/previews/0dfee89992753c74042ed81b5728b389a5da6e5cd2f1998c4fcdfacd26733498_800.webp" loading="lazy" data-key="" data-hash="/images/previews/0dfee89992753c74042ed81b5728b389a5da6e5cd2f1998c4fcdfacd26733498_800.webp"/>
                 
             </div>
         
@@ -776,7 +804,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/firewall.jpg" loading="lazy" data-key="" data-hash="/images/cover/firewall.jpg"/>
+                    <img src="/images/previews/e9ba000619b38449d4d5f6f1e08c70e254e2c13ec334ee5cd57ff08f880f7dd7_800.webp" loading="lazy" data-key="" data-hash="/images/previews/e9ba000619b38449d4d5f6f1e08c70e254e2c13ec334ee5cd57ff08f880f7dd7_800.webp"/>
                 
             </div>
         
@@ -795,7 +823,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/mitnick.jpg" loading="lazy" data-key="" data-hash="/images/cover/mitnick.jpg"/>
+                    <img src="/images/previews/f6ac8fb13e189773544e28af7e716c9e48f04c2f4f8714e04b95972fb3e0b618_800.webp" loading="lazy" data-key="" data-hash="/images/previews/f6ac8fb13e189773544e28af7e716c9e48f04c2f4f8714e04b95972fb3e0b618_800.webp"/>
                 
             </div>
         
@@ -814,7 +842,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/tcp.jpg" loading="lazy" data-key="" data-hash="/images/cover/tcp.jpg"/>
+                    <img src="/images/previews/757b9324d5927b81081e764e30ea65f40da92273450851366707e6528d111de3_800.webp" loading="lazy" data-key="" data-hash="/images/previews/757b9324d5927b81081e764e30ea65f40da92273450851366707e6528d111de3_800.webp"/>
                 
             </div>
         
@@ -1055,7 +1083,7 @@ unicode: "f6d2"
       共发表文章 
       <span class="number-highlight">35</span> 
       篇 ，总计 
-      <span class="number-highlight">172.77</span> 
+      <span class="number-highlight">178.52</span> 
       k 字
   </div>
   <div>
@@ -1218,17 +1246,8 @@ if (busuanziValue) {
     }
   </script>
 
-<script>
-    (function () {
-        const customFont = document.createElement('link');
-        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
 
-        customFont.type = "text/css";
-        customFont.rel = "stylesheet";
 
-        document.head.appendChild(customFont);
-    }());
-</script>
 <div id="particles-js" aria-hidden="true"></div>
 <div id="jsi-flying-fish-container"></div>
 
@@ -1264,9 +1283,9 @@ if (busuanziValue) {
 </style>
 
 
-<script src="/js/renderer.js?v=1795796713"></script>
+<script src="/js/renderer.js?v=1795943577"></script>
 
-<script defer src="/js/codex-bg-motion.js?v=1795796713"></script>
+<script defer src="/js/codex-bg-motion.js?v=1795943577"></script>
 
 
 <script>
@@ -1358,14 +1377,17 @@ if (busuanziValue) {
 
 
 <style>
+ 
 @font-face {
   font-family: 'songti';
-  src: url('/font/songti.ttf') format('opentype');
+  src: url('/font/songti.woff2') format('woff2');
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Ubuntu-R';
-  src: url('/font/Ubuntu-R.ttf') format('opentype');
+  src: url('/font/Ubuntu-R.ttf') format('truetype');
+  font-display: swap;
 }
 
 :root {

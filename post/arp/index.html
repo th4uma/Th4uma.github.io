@@ -10,10 +10,10 @@
 <meta property='og:description' content="很有收获的一门课">
 <meta property='og:url' content='https://th4uma.github.io/post/arp/'>
 <meta property='og:site_name' content='Thaumazein&#39;s Shelter'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-04-11T14:03:02&#43;08:00'/><meta property='article:modified_time' content='2026-04-11T14:03:02&#43;08:00'/><meta property='og:image' content='https://th4uma.github.io/images/cover/arp.jpg' />
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-04-11T14:03:02&#43;08:00'/><meta property='article:modified_time' content='2026-04-11T14:03:02&#43;08:00'/><meta property='og:image' content='https://th4uma.github.io/images/previews/72797209304a9fe7e0146aab16b921c4387d75bc9715555c2425d3cd28bcad83_800.webp' />
 <meta name="twitter:title" content="ARP攻击原理学习">
 <meta name="twitter:description" content="很有收获的一门课"><meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content='https://th4uma.github.io/images/cover/arp.jpg' />
+    <meta name="twitter:image" content='https://th4uma.github.io/images/previews/72797209304a9fe7e0146aab16b921c4387d75bc9715555c2425d3cd28bcad83_800.webp' />
     <link rel="shortcut icon" href="/favicon.ico" />
 
     </head>
@@ -278,10 +278,10 @@ unicode: "f6d2"
         <li><a href="#实验环境">实验环境</a></li>
       </ol>
     </li>
-    <li><a href="#arp-缓存投毒">ARP 缓存投毒</a>
+    <li><a href="#arp缓存投毒">ARP缓存投毒</a>
       <ol>
-        <li><a href="#arp-request-进行缓存投毒">ARP Request 进行缓存投毒</a></li>
-        <li><a href="#arp-reply-投毒">ARP Reply 投毒</a>
+        <li><a href="#arp-request进行缓存投毒">ARP Request进行缓存投毒</a></li>
+        <li><a href="#arp-reply投毒">ARP Reply投毒</a>
           <ol>
             <li><a href="#缓存中不存在ip">缓存中不存在IP</a></li>
             <li><a href="#缓存中存在ip">缓存中存在IP</a></li>
@@ -295,14 +295,14 @@ unicode: "f6d2"
         </li>
       </ol>
     </li>
-    <li><a href="#telnet-中间人攻击">Telnet 中间人攻击</a>
+    <li><a href="#telnet中间人攻击">Telnet中间人攻击</a>
       <ol>
         <li><a href="#双向投毒">双向投毒</a></li>
-        <li><a href="#ip-转发">IP 转发</a></li>
+        <li><a href="#ip转发">IP转发</a></li>
         <li><a href="#数据篡改">数据篡改</a></li>
       </ol>
     </li>
-    <li><a href="#netcat-中间人攻击">Netcat 中间人攻击</a></li>
+    <li><a href="#netcat中间人攻击">Netcat中间人攻击</a></li>
     <li><a href="#结论">结论</a></li>
     <li><a href="#参考">参考</a></li>
   </ol>
@@ -318,11 +318,15 @@ unicode: "f6d2"
             <main class="main full-width">
     <article class="has-image main-article">
     <header class="article-header">
+        
+        
         <div class="article-image">
-            <a href="/post/arp/">
-                
-                    <img src="/images/cover/arp.jpg" loading="lazy" alt="Featured image of post ARP攻击原理学习" />
-                
+            <a href="https://th4uma.github.io/images/cover/arp.jpg"
+                onclick="event.preventDefault()" ondblclick="event.preventDefault();window.open(this.href,'_blank','noopener')">
+                <img src="/images/previews/72797209304a9fe7e0146aab16b921c4387d75bc9715555c2425d3cd28bcad83_800.webp" data-original="https://th4uma.github.io/images/cover/arp.jpg"
+                    srcset="/images/previews/72797209304a9fe7e0146aab16b921c4387d75bc9715555c2425d3cd28bcad83_800.webp 800w, /images/previews/72797209304a9fe7e0146aab16b921c4387d75bc9715555c2425d3cd28bcad83_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px"
+                    width="1600" height="1067"
+                    loading="lazy" alt="Featured image of post ARP攻击原理学习">
             </a>
         </div>
     
@@ -400,16 +404,18 @@ unicode: "f6d2"
     <section class="article-content">
     
     
+    
+    
     <h2 id="准备">准备
 </h2><h3 id="基本环境">基本环境
 </h3><p>我使用的是Ubuntu 24.04.4 LTS 64位 的虚拟机</p>
 <ul>
-<li>CPU：4 核</li>
+<li>CPU：4核</li>
 <li>内存：8GB</li>
 <li>硬盘：50GB</li>
 <li>网络：NAT模式</li>
 </ul>
-<img src="1.png" style="width: 50%;" />
+<img src="https://th4uma.github.io/post/arp/1.png" data-original="https://th4uma.github.io/post/arp/1.png" style="width: 50%;" />
 <p>刷新系统包</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -417,7 +423,7 @@ unicode: "f6d2"
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo apt update
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo apt update
 </span></span><span class="line"><span class="cl">sudo apt upgrade -y
 </span></span></code></pre></td></tr></table>
 </div>
@@ -427,10 +433,10 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">sudo</span> <span class="n">apt</span> <span class="n">install</span> <span class="n">git</span> <span class="n">curl</span> <span class="n">net</span><span class="o">-</span><span class="n">tools</span> <span class="n">apt</span><span class="o">-</span><span class="n">transport</span><span class="o">-</span><span class="n">https</span> <span class="n">ca</span><span class="o">-</span><span class="n">certificates</span> <span class="n">software</span><span class="o">-</span><span class="n">properties</span><span class="o">-</span><span class="n">common</span>
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo apt install git curl net-tools apt-transport-https ca-certificates software-properties-common
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>添加 Docker 的官方 GPG 密钥</p>
+</div><p>添加Docker的官方GPG密钥</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -441,7 +447,7 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg docker.gpg
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>将 Docker 的稳定版仓库添加到 APT 源中，再次更新软件源以包含 Docker 仓库中的包</p>
+</div><p>将Docker的稳定版仓库添加到APT源中，再次更新软件源以包含Docker仓库中的包</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -452,7 +458,7 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">sudo apt update
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>安装 Docker CE 社区版、Docker CE CLI 和 Containerd</p>
+</div><p>安装Docker CE社区版、Docker CE CLI和Containerd</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -461,7 +467,7 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo apt install -y docker-ce docker-ce-cli containerd.io
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>启动 Docker 服务并设置为开机自启</p>
+</div><p>启动Docker服务并设置为开机自启</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -493,7 +499,7 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">head -n 5 /usr/local/bin/docker-compose
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">head -n <span class="m">5</span> /usr/local/bin/docker-compose
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>显示Not Found，说明没有安装成功，卸载并重装</p>
@@ -504,20 +510,20 @@ unicode: "f6d2"
 </span><span class="lnt">3
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo rm -f /usr/local/bin/docker-compose
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo rm -f /usr/local/bin/docker-compose
 </span></span><span class="line"><span class="cl">sudo rm -f /usr/bin/docker-compose
 </span></span><span class="line"><span class="cl">sudo rm -f /bin/docker-compose
 </span></span></code></pre></td></tr></table>
 </div>
 </div></blockquote>
 <h3 id="实验环境">实验环境
-</h3><p>使用 git 下载实验文件</p>
+</h3><p>使用git下载实验文件</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">git clone https://github.com/seed-labs/seed-labs.git
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">git clone https://github.com/seed-labs/seed-labs.git
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>启动实验环境：</p>
@@ -535,7 +541,7 @@ unicode: "f6d2"
 </div>
 </div><blockquote>
 <p><strong>遇到问题：docker compose一切正常，但这里却报错<code>/usr/local/bin/docker-compose:行 1:Not:未找到命令</code></strong></p>
-<p>判断是因为命令指向旧路径，清理 hash 缓存</p>
+<p>判断是因为命令指向旧路径，清理hash缓存</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -544,13 +550,13 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">hash -r
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>让 <code>docker-compose</code> 指向新版</p>
+</div><p>让<code>docker-compose</code>指向新版</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo ln -s /usr/bin/docker /usr/local/bin/docker-compose
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo ln -s /usr/bin/docker /usr/local/bin/docker-compose
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p><strong>之后又报错：</strong></p>
@@ -565,17 +571,17 @@ unicode: "f6d2"
 </span></span></span></code></pre></td></tr></table>
 </div>
 </div><p>判断是执行权限不足，命令前加sudo解决</p>
-<img src="2.png" style="width: 100%;" />
+<img srcset="/images/previews/d3b2852c6a8e6fbfc711100cda6913176eb18949d5f8b4273363744ab80c35d4_800.webp 800w, /images/previews/d3b2852c6a8e6fbfc711100cda6913176eb18949d5f8b4273363744ab80c35d4_1600.webp 814w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/arp/2.png" data-original="https://th4uma.github.io/post/arp/2.png" style="width: 100%;" />
 <p><strong>出现这个警告：the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion</strong></p>
-<p>是因为<code>docker-compose.yml</code> 文件中的 <code>version:</code> 字段在 Docker Compose v1.27.0+ 和 v2 中已经被弃用，不再需要指定，因此手动编辑删除即可</p>
-<img src="4.png" style="width: 100%;" />
+<p>是因为<code>docker-compose.yml</code>文件中的<code>version:</code>字段在Docker Compose v1.27.0+ 和v2中已经被弃用，不再需要指定，因此手动编辑删除即可</p>
+<img srcset="/images/previews/80fd71a0730ef0e2da932c16bca9eb492d464472e3c461a68c112d8a5f2363e5_800.webp 800w, /images/previews/80fd71a0730ef0e2da932c16bca9eb492d464472e3c461a68c112d8a5f2363e5_1600.webp 811w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/arp/4.png" data-original="https://th4uma.github.io/post/arp/4.png" style="width: 100%;" />
 </blockquote>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo docker ps
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo docker ps
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>记录三个主机：</p>
@@ -584,22 +590,22 @@ unicode: "f6d2"
 <li>Host B：10.9.0.6</li>
 <li>Attacker：10.9.0.105</li>
 </ul>
-<img src="3.png" style="width: 100%;" />
-<h2 id="arp-缓存投毒">ARP 缓存投毒
-</h2><p>ARP 协议用于建立 IP 地址到 MAC 地址的映射关系，但这个协议是无状态的，而且没有认证机制。主机在接收到 ARP 报文后，会直接根据其中的 IP-MAC 映射更新本地缓存，不会验证真实性</p>
-<p>这意味着攻击者可以通过构造伪造的 ARP 报文，欺骗受害主机修改缓存，从而影响数据的实际转发路径</p>
-<h3 id="arp-request-进行缓存投毒">ARP Request 进行缓存投毒
+<img srcset="/images/previews/89afe8975c070152f207181acafc909b6084f000ada0c84b46a1a5fb3315c2a2_800.webp 800w, /images/previews/89afe8975c070152f207181acafc909b6084f000ada0c84b46a1a5fb3315c2a2_1600.webp 811w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/arp/3.png" data-original="https://th4uma.github.io/post/arp/3.png" style="width: 100%;" />
+<h2 id="arp缓存投毒">ARP缓存投毒
+</h2><p>ARP协议用于建立IP地址到MAC地址的映射关系，但这个协议是无状态的，而且没有认证机制。主机在接收到ARP报文后，会直接根据其中的IP-MAC映射更新本地缓存，不会验证真实性</p>
+<p>这意味着攻击者可以通过构造伪造的ARP报文，欺骗受害主机修改缓存，从而影响数据的实际转发路径</p>
+<h3 id="arp-request进行缓存投毒">ARP Request进行缓存投毒
 </h3><blockquote>
-<p>实验目标：使 Host A 错误地将伪造 IP 10.9.0.99 映射到攻击者指定的 MAC 地址</p>
-<p>方法：构造 ARP 请求包，广播伪造数据包</p>
+<p>实验目标：使Host A错误地将伪造IP 10.9.0.99映射到攻击者指定的MAC地址</p>
+<p>方法：构造ARP请求包，广播伪造数据包</p>
 </blockquote>
-<p>进入容器 M</p>
+<p>进入容器M</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo docker exec -it M-10.9.0.105 bash
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo docker <span class="nb">exec</span> -it M-10.9.0.105 bash
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>切换到共享目录并创建攻击脚本</p>
@@ -641,7 +647,7 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><blockquote>
-<p>虽然 ARP Request 本质是查询，但很多情况下，只要报文中包含 IP-MAC 映射信息，仍然可能被写入缓存。因此可以利用伪造的 ARP Request 实现缓存投毒。</p>
+<p>虽然ARP Request本质是查询，但很多情况下，只要报文中包含IP-MAC映射信息，仍然可能被写入缓存。因此可以利用伪造的ARP Request实现缓存投毒。</p>
 </blockquote>
 <p>运行脚本</p>
 <div class="highlight"><div class="chroma">
@@ -650,11 +656,11 @@ unicode: "f6d2"
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">chmod +x arp_request.py
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">chmod +x arp_request.py
 </span></span><span class="line"><span class="cl">./arp_request.py
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="5.png" style="width: 70%;" />
+</div><img srcset="/images/previews/990de660b4bfb511000b81e6e02d12b92d60082a1a7406ea148fb220ab28dbf1_800.webp 536w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/arp/5.png" data-original="https://th4uma.github.io/post/arp/5.png" style="width: 70%;" />
 <p>查看攻击者MAC</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -664,8 +670,8 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">ip addr
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="6.png" style="width: 100%;" />
-<p>打开另一个终端，进入容器 A 查看 ARP 缓存</p>
+</div><img srcset="/images/previews/b487541948cc93cb7420b61fcdb02544096da393409038e0b0a8812250b32c9a_800.webp 792w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/arp/6.png" data-original="https://th4uma.github.io/post/arp/6.png" style="width: 100%;" />
+<p>打开另一个终端，进入容器A查看ARP缓存</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -676,18 +682,18 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">arp -n
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>Host A 出现伪造 IP 10.9.0.99，对应攻击者 MAC 地址</p>
-<img src="7.png" style="width: 100%;" />
+</div><p>Host A出现伪造IP 10.9.0.99，对应攻击者MAC地址</p>
+<img srcset="/images/previews/fc1306b394c2caad9036fb5e5f5a4afb25a62191b10c23b8553df4b13af165cf_800.webp 800w, /images/previews/fc1306b394c2caad9036fb5e5f5a4afb25a62191b10c23b8553df4b13af165cf_1600.webp 804w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/arp/7.png" data-original="https://th4uma.github.io/post/arp/7.png" style="width: 100%;" />
 <blockquote>
-<p>结论：ARP Request 可直接生成伪造缓存，ARP 缓存更新并不严格依赖于请求响应关系，只要报文格式合法，就可能被信任并写入缓存。当 Host A 向该 IP 发起通信时，会把数据发到攻击者的 MAC</p>
+<p>结论：ARP Request可直接生成伪造缓存，ARP缓存更新并不严格依赖于请求响应关系，只要报文格式合法，就可能被信任并写入缓存。当Host A向该IP发起通信时，会把数据发到攻击者的MAC</p>
 </blockquote>
-<h3 id="arp-reply-投毒">ARP Reply 投毒
+<h3 id="arp-reply投毒">ARP Reply投毒
 </h3><blockquote>
-<p>实验目标：验证未经请求的 ARP Reply 报文能否篡改受害者的 ARP 缓存</p>
-<p>方法：构造 ARP 返回包，广播伪造数据包，分别针对 Host A 缓存中存在和不存在的 IP 进行测试</p>
+<p>实验目标：验证未经请求的ARP Reply报文能否篡改受害者的ARP缓存</p>
+<p>方法：构造ARP返回包，广播伪造数据包，分别针对Host A缓存中存在和不存在的IP进行测试</p>
 </blockquote>
 <h4 id="缓存中不存在ip">缓存中不存在IP
-</h4><p>在容器M构造 ARP Reply 包<code>op=2 </code>，宣告一个 Host A 缓存中不存在的 IP</p>
+</h4><p>在容器M构造ARP Reply包<code>op=2 </code>，宣告一个Host A缓存中不存在的IP</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -730,14 +736,14 @@ unicode: "f6d2"
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">chmod +x arp_reply.py
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">chmod +x arp_reply.py
 </span></span><span class="line"><span class="cl">./arp_reply.py
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>在容器 A 查看 ARP 缓存，缓存没有新增</p>
-<img src="7.png" style="width: 100%;" />
+</div><p>在容器A查看ARP缓存，缓存没有新增</p>
+<img srcset="/images/previews/fc1306b394c2caad9036fb5e5f5a4afb25a62191b10c23b8553df4b13af165cf_800.webp 800w, /images/previews/fc1306b394c2caad9036fb5e5f5a4afb25a62191b10c23b8553df4b13af165cf_1600.webp 804w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/arp/7.png" data-original="https://th4uma.github.io/post/arp/7.png" style="width: 100%;" />
 <h4 id="缓存中存在ip">缓存中存在IP
-</h4><p>在容器M构造 ARP Reply 包，宣告一个 Host A 缓存中存在的 IP，但修改 MAC 地址</p>
+</h4><p>在容器M构造ARP Reply包，宣告一个Host A缓存中存在的IP，但修改MAC地址</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -783,23 +789,23 @@ unicode: "f6d2"
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">chmod +x arp_reply.py
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">chmod +x arp_reply.py
 </span></span><span class="line"><span class="cl">./arp_reply.py
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>在容器 A 查看 ARP 缓存， MAC 被篡改</p>
-<img src="8.png" style="width: 100%;" />
+</div><p>在容器A查看ARP缓存， MAC被篡改</p>
+<img srcset="/images/previews/e8e536b37374b3bb0405ebe827c007dc07fd279c6f3e1be044ee329ce79a00cc_800.webp 800w, /images/previews/e8e536b37374b3bb0405ebe827c007dc07fd279c6f3e1be044ee329ce79a00cc_1600.webp 801w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/arp/8.png" data-original="https://th4uma.github.io/post/arp/8.png" style="width: 100%;" />
 <blockquote>
-<p>结论：Linux 在处理 ARP Reply 时通常不会为未请求的 IP 创建新的缓存项，但允许更新已有条目</p>
+<p>结论：Linux在处理ARP Reply时通常不会为未请求的IP创建新的缓存项，但允许更新已有条目</p>
 </blockquote>
 <h3 id="arp无端报文">ARP无端报文
 </h3><blockquote>
-<p>实验目标：测试源 IP 和目的 IP 相同的特殊广播 ARP 报文的投毒效果</p>
-<p>方法：在攻击者 M 中发送无端 ARP 广播包，分别针对 Host A 缓存中存在和不存在的 IP 进行测试</p>
+<p>实验目标：测试源IP和目的IP相同的特殊广播ARP报文的投毒效果</p>
+<p>方法：在攻击者M中发送无端ARP广播包，分别针对Host A缓存中存在和不存在的IP进行测试</p>
 </blockquote>
-<p>Gratuitous ARP 本质是主机主动广播自己的 IP-MAC 映射，用于更新网络中其他主机的缓存</p>
+<p>Gratuitous ARP本质是主机主动广播自己的IP-MAC映射，用于更新网络中其他主机的缓存</p>
 <h4 id="缓存中不存在ip-1">缓存中不存在IP
-</h4><p>在容器M构造 ARP Gratuitous 包<code>psrc=pdst</code>，宣告一个 Host A 缓存中不存在的 IP</p>
+</h4><p>在容器M构造ARP Gratuitous包<code>psrc=pdst</code>，宣告一个Host A缓存中不存在的IP</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -844,14 +850,14 @@ unicode: "f6d2"
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">chmod +x arp_gratuitous.py
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">chmod +x arp_gratuitous.py
 </span></span><span class="line"><span class="cl">./arp_gratuitous.py
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>在容器 A 查看 ARP 缓存，缓存没有新增</p>
-<img src="8.png" style="width: 100%;" />
+</div><p>在容器A查看ARP缓存，缓存没有新增</p>
+<img srcset="/images/previews/e8e536b37374b3bb0405ebe827c007dc07fd279c6f3e1be044ee329ce79a00cc_800.webp 800w, /images/previews/e8e536b37374b3bb0405ebe827c007dc07fd279c6f3e1be044ee329ce79a00cc_1600.webp 801w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/arp/8.png" data-original="https://th4uma.github.io/post/arp/8.png" style="width: 100%;" />
 <h4 id="缓存中存在ip-1">缓存中存在IP
-</h4><p>在容器M构造 ARP Gratuitous 包，宣告一个 Host A 缓存中存在的 IP，但修改 MAC 地址</p>
+</h4><p>在容器M构造ARP Gratuitous包，宣告一个Host A缓存中存在的IP，但修改MAC地址</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -896,19 +902,19 @@ unicode: "f6d2"
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">chmod +x arp_gratuitous.py
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">chmod +x arp_gratuitous.py
 </span></span><span class="line"><span class="cl">./arp_gratuitous.py
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>在容器 A 查看 ARP 缓存， MAC 被篡改</p>
-<img src="9.png" style="width: 100%;" />
+</div><p>在容器A查看ARP缓存， MAC被篡改</p>
+<img srcset="/images/previews/1e6bd1feb3928c3681ea895b529739e3536bd493b98fcabcac6dae6f1668d465_800.webp 800w, /images/previews/1e6bd1feb3928c3681ea895b529739e3536bd493b98fcabcac6dae6f1668d465_1600.webp 805w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/arp/9.png" data-original="https://th4uma.github.io/post/arp/9.png" style="width: 100%;" />
 <blockquote>
-<p>结论：与上一个实验完全一致。无端 ARP 只能更新受害者缓存中已有的记录，无法凭空捏造新记录</p>
+<p>结论：与上一个实验完全一致。无端ARP只能更新受害者缓存中已有的记录，无法凭空捏造新记录</p>
 </blockquote>
-<h2 id="telnet-中间人攻击">Telnet 中间人攻击
+<h2 id="telnet中间人攻击">Telnet中间人攻击
 </h2><h3 id="双向投毒">双向投毒
 </h3><blockquote>
-<p>要实现中间人攻击，欺骗单一主机是不够的。攻击者必须同时欺骗通信双方，持续发送 ARP 伪造包，使   A 认为 B 的 MAC 是攻击者，B 认为 A 的 MAC 是攻击者</p>
+<p>要实现中间人攻击，欺骗单一主机是不够的。攻击者必须同时欺骗通信双方，持续发送ARP伪造包，使A认为B的MAC是攻击者，B认为A的MAC是攻击者</p>
 <p>这样双方的二层转发路径被劫持，所有流量都会先到达攻击者，再由攻击者转发</p>
 </blockquote>
 <p>在容器M构造投毒脚本</p>
@@ -976,21 +982,21 @@ unicode: "f6d2"
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">chmod +x arp_poisoning_mitm.py 
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">chmod +x arp_poisoning_mitm.py 
 </span></span><span class="line"><span class="cl">./arp_poisoning_mitm.py 
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="10.png" style="width: 80%;" />
-<p>容器 A 查看 ARP 缓存，可以发现显示的是容器B的IP地址和攻击者的MAC</p>
-<img src="11.png" style="width: 100%;" />
-<p>容器 B 查看 ARP 缓存，可以发现显示的是容器A的IP地址和攻击者的MAC</p>
-<img src="12.png" style="width: 100%;" />
+</div><img srcset="/images/previews/7dcc879c92a9ff443f168e4af89210bdb1e5022455cfd8b6ea8b2a9ab4c09e26_800.webp 639w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/arp/10.png" data-original="https://th4uma.github.io/post/arp/10.png" style="width: 80%;" />
+<p>容器A查看ARP缓存，可以发现显示的是容器B的IP地址和攻击者的MAC</p>
+<img srcset="/images/previews/65852b73cacff883a687c74e4b15927d4aff76b6ba7429d1c7dd573ef0abc0de_800.webp 800w, /images/previews/65852b73cacff883a687c74e4b15927d4aff76b6ba7429d1c7dd573ef0abc0de_1600.webp 803w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/arp/11.png" data-original="https://th4uma.github.io/post/arp/11.png" style="width: 100%;" />
+<p>容器B查看ARP缓存，可以发现显示的是容器A的IP地址和攻击者的MAC</p>
+<img srcset="/images/previews/f872c4909f8d4c6cc0c84fb5ac536db156b794ef38a624865ed346b4e94066e2_800.webp 800w, /images/previews/f872c4909f8d4c6cc0c84fb5ac536db156b794ef38a624865ed346b4e94066e2_1600.webp 802w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/arp/12.png" data-original="https://th4uma.github.io/post/arp/12.png" style="width: 100%;" />
 <blockquote>
-<p>ARP 缓存是有状态和生命周期的，且会被正常 ARP 报文刷新，因此攻击者必须持续高频发送伪造报文与合法更新竞争，才能维持投毒效果</p>
+<p>ARP缓存是有状态和生命周期的，且会被正常ARP报文刷新，因此攻击者必须持续高频发送伪造报文与合法更新竞争，才能维持投毒效果</p>
 </blockquote>
-<h3 id="ip-转发">IP 转发
+<h3 id="ip转发">IP转发
 </h3><blockquote>
-<p>投毒完成后，攻击者已经成为链路中的中间节点，如果不开启 IP 转发，相当于数据被截获但不再继续转发，从而表现为网络中断，包被 M 直接丢弃了</p>
+<p>投毒完成后，攻击者已经成为链路中的中间节点，如果不开启IP转发，相当于数据被截获但不再继续转发，从而表现为网络中断，包被M直接丢弃了</p>
 </blockquote>
 <p>原来的终端不动，重新打开一个终端，进入容器M，关闭IP转发</p>
 <div class="highlight"><div class="chroma">
@@ -998,22 +1004,22 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sysctl net.ipv4.ip_forward=0
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sysctl net.ipv4.ip_forward<span class="o">=</span><span class="m">0</span>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>主机A ping主机B，发现大量丢包</p>
-<img src="13.png" style="width: 80%;" />
+<img srcset="/images/previews/a835a86d775b8bc24978f973a82377f1572e78fa9ff7bebad3e8a21f182bdb9c_800.webp 731w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/arp/13.png" data-original="https://th4uma.github.io/post/arp/13.png" style="width: 80%;" />
 <p>攻击者开启IP转发</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sysctl net.ipv4.ip_forward=1
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sysctl net.ipv4.ip_forward<span class="o">=</span><span class="m">1</span>
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>主机A ping主机B，发现没有丢包</p>
-<img src="14.png" style="width: 80%;" />
+<img srcset="/images/previews/077e7241cd7a0d33ef26f5498a86c7590fd738ff2df15da0e84868d49ca602d2_800.webp 742w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/arp/14.png" data-original="https://th4uma.github.io/post/arp/14.png" style="width: 80%;" />
 <p>ping的过程中攻击者打开icmp监听</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -1023,14 +1029,14 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">tcpdump -i eth0 icmp
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>可以看到大量 ICMP 重定向消息</p>
-<img src="15.png" style="width: 90%;" />
+</div><p>可以看到大量ICMP重定向消息</p>
+<img srcset="/images/previews/af27c89674ed8ae471d65230382933a2ad10c7f2edbba612b4950fac8b79e6b0_800.webp 797w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/arp/15.png" data-original="https://th4uma.github.io/post/arp/15.png" style="width: 90%;" />
 <blockquote>
-<p>M 开启了转发，所以包能到达 B。但 M 发现 A 其实可以直接联系 B（在同一个子网 ），于是 M 遵守 ICMP 协议提醒 A 走错了路。</p>
+<p>M开启了转发，所以包能到达B。但M发现A其实可以直接联系B（在同一个子网 ），于是M遵守ICMP协议提醒A走错了路。</p>
 </blockquote>
 <h3 id="数据篡改">数据篡改
 </h3><blockquote>
-<p>在攻击者 M 中关闭IP转发，随后通过 Python 篡改脚本来实现篡改信息内容的目的，拦截 Host A 与 Host B 之间的 Telnet 流量，并将用户输入的所有字母篡改为 <code>A</code></p>
+<p>在攻击者M中关闭IP转发，随后通过Python篡改脚本来实现篡改信息内容的目的，拦截Host A与Host B之间的Telnet流量，并将用户输入的所有字母篡改为<code>A</code></p>
 </blockquote>
 <p>在容器M构造脚本</p>
 <div class="highlight"><div class="chroma">
@@ -1100,7 +1106,7 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl"><span class="n">sniff</span><span class="p">(</span><span class="nb">filter</span><span class="o">=</span><span class="s2">&#34;tcp&#34;</span><span class="p">,</span> <span class="n">prn</span><span class="o">=</span><span class="n">process</span><span class="p">,</span> <span class="n">store</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>问题在于直接修改捕获到的原始数据包并重新发送，没有区分原始流量和自己注入的流量，很容易导致同一个包被反复抓取处理，还破坏了 TCP 连接的正常状态，导致了无响应。解决方法是获取攻击者网卡 MAC 地址并在处理前加一行 if 判断跳过自身发出的包</p>
+</div><p>问题在于直接修改捕获到的原始数据包并重新发送，没有区分原始流量和自己注入的流量，很容易导致同一个包被反复抓取处理，还破坏了TCP连接的正常状态，导致了无响应。解决方法是获取攻击者网卡MAC地址并在处理前加一行if判断跳过自身发出的包</p>
 </blockquote>
 <blockquote>
 <details>
@@ -1171,10 +1177,10 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl"><span class="n">sniff</span><span class="p">(</span><span class="n">iface</span><span class="o">=</span><span class="s1">&#39;eth0&#39;</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">f</span><span class="p">,</span> <span class="n">prn</span><span class="o">=</span><span class="n">spoof_pkt</span><span class="p">)</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>后来发现问题不只是字符替换本身。虽然已经改成重新构造数据包再替换 payload，但 TCP 连接还是会卡顿甚至疯狂重传。原因是修改 payload 后，TCP 的序列号和确认号会受到影响。如果数据长度变化，但没有同步处理 seq 和 ack，通信双方就会认为对方的数据不对，开始不断重传。另外发包后如果没有过滤自身发出的数据包，脚本还会把自己注入的包再次抓回来，形成循环导致卡死</p>
-<p>把 sniff 的 <code>store=0</code> 打开减少缓存占用，再通过 MAC 地址和流量方向过滤掉自己注入的数据包，同时尽量使用等长替换，连接稳定了很多</p>
+</div><p>后来发现问题不只是字符替换本身。虽然已经改成重新构造数据包再替换payload，但TCP连接还是会卡顿甚至疯狂重传。原因是修改payload后，TCP的序列号和确认号会受到影响。如果数据长度变化，但没有同步处理seq和ack，通信双方就会认为对方的数据不对，开始不断重传。另外发包后如果没有过滤自身发出的数据包，脚本还会把自己注入的包再次抓回来，形成循环导致卡死</p>
+<p>把sniff的<code>store=0</code>打开减少缓存占用，再通过MAC地址和流量方向过滤掉自己注入的数据包，同时尽量使用等长替换，连接稳定了很多</p>
 </blockquote>
-<p>TCP 连接会校验序列号与确认号，中间人修改数据必须保证长度和序列号不变才能保持连接。最终代码如下：</p>
+<p>TCP连接会校验序列号与确认号，中间人修改数据必须保证长度和序列号不变才能保持连接。最终代码如下：</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
@@ -1265,7 +1271,7 @@ unicode: "f6d2"
 </span><span class="lnt">3
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sysctl net.ipv4.ip_forward=0
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sysctl net.ipv4.ip_forward<span class="o">=</span><span class="m">0</span>
 </span></span><span class="line"><span class="cl">chmod +x mitm_tcp.py
 </span></span><span class="line"><span class="cl">./mitm_tcp.py
 </span></span></code></pre></td></tr></table>
@@ -1279,22 +1285,22 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">telnet 10.9.0.6
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>在登陆这里输入任何字符都会变成 A，说明数据在传输过程中被修改</p>
-<img src="16.png" style="width: 60%;" />
-<h2 id="netcat-中间人攻击">Netcat 中间人攻击
+</div><p>在登陆这里输入任何字符都会变成A，说明数据在传输过程中被修改</p>
+<img srcset="/images/previews/7dda90150f3b7cac1f13970f8c20c91a2c9e0c5e738bd5b414f13ffc7a83ce15_800.webp 400w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/arp/16.png" data-original="https://th4uma.github.io/post/arp/16.png" style="width: 60%;" />
+<h2 id="netcat中间人攻击">Netcat中间人攻击
 </h2><blockquote>
-<p>实验目标：在不中断 TCP 连接的前提下，精准拦截 Netcat 通信并篡改信息内容</p>
+<p>实验目标：在不中断TCP连接的前提下，精准拦截Netcat通信并篡改信息内容</p>
 </blockquote>
-<p>由于 Netcat 需要完成 TCP 三次握手，为避免 Python 脚本处理过慢导致握手超时，首先在攻击者 M 中开启内核转发</p>
+<p>由于Netcat需要完成TCP三次握手，为避免Python脚本处理过慢导致握手超时，首先在攻击者M中开启内核转发</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sysctl net.ipv4.ip_forward=1
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sysctl net.ipv4.ip_forward<span class="o">=</span><span class="m">1</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>主机 B 终端开启 Netcat 监听：</p>
+</div><p>主机B终端开启Netcat监听：</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -1303,7 +1309,7 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">nc -lp 9090
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>主机 A 终端发起 Netcat 连接：</p>
+</div><p>主机A终端发起Netcat连接：</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -1312,9 +1318,9 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">nc 10.9.0.6 9090
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>测试：在 A 输入任意信息，确认 B 能收到，说明连接已建立。之后保持这两个窗口开启</p>
-<img src="17.png" style="width: 60%;" />
-<p>在攻击者 M 中关闭内核转发来切断原生路由，并立即启动中间人脚本接管会话</p>
+</div><p>测试：在A输入任意信息，确认B能收到，说明连接已建立。之后保持这两个窗口开启</p>
+<img srcset="/images/previews/6624d790e4952da18642d38f289b0ed55d91e042ad277d292ec6814208f9f5a2_800.webp 393w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/arp/17.png" data-original="https://th4uma.github.io/post/arp/17.png" style="width: 60%;" />
+<p>在攻击者M中关闭内核转发来切断原生路由，并立即启动中间人脚本接管会话</p>
 <blockquote>
 <p>经过测试发现，此环境下即使不先开启再关闭IP转发，而是全程保持关闭状态，脚本依然可以完成篡改</p>
 </blockquote>
@@ -1324,24 +1330,24 @@ unicode: "f6d2"
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sysctl net.ipv4.ip_forward=0
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sysctl net.ipv4.ip_forward<span class="o">=</span><span class="m">0</span>
 </span></span><span class="line"><span class="cl">./mitm_tcp.py
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>这时在A终端发送任意字符串，可以发现B终端实际接收到的内容全部变成了<code>A</code>，攻击成功且连接未断开。而由B发送给A的消息一切正常，因为我在脚本中只写了篡改A发送给B的消息</p>
-<img src="18.png" style="width: 60%;" />
+<img srcset="/images/previews/4dd02161600125bb077c3cf8d4ef580af69f93ba6591d7292d5af33dcfc5916e_800.webp 398w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/arp/18.png" data-original="https://th4uma.github.io/post/arp/18.png" style="width: 60%;" />
 <h2 id="结论">结论
 </h2><p>攻击效果：</p>
 <ul>
-<li>通过 ARP 投毒实现链路劫持，使通信流量强制经过攻击者</li>
-<li>在 Telnet / Netcat 明文通信中成功篡改应用层数据</li>
+<li>通过ARP投毒实现链路劫持，使通信流量强制经过攻击者</li>
+<li>在Telnet / Netcat明文通信中成功篡改应用层数据</li>
 <li>在关闭转发时可造成通信中断，体现拒绝服务效果</li>
 </ul>
 <p>防御方法:</p>
 <ul>
-<li>使用静态 ARP 或 DAI 防止缓存被篡改</li>
-<li>避免使用 Telnet / Netcat 等明文协议</li>
-<li>通过 HTTPS / SSH 等加密协议防止中间人读取或修改数据</li>
+<li>使用静态ARP或DAI防止缓存被篡改</li>
+<li>避免使用Telnet / Netcat等明文协议</li>
+<li>通过HTTPS / SSH等加密协议防止中间人读取或修改数据</li>
 </ul>
 <h2 id="参考">参考
 </h2><p><a class="link" href="https://zhuanlan.zhihu.com/p/29053435112"  target="_blank" rel="noopener"
@@ -1351,6 +1357,28 @@ unicode: "f6d2"
 <p><a class="link" href="https://zhuanlan.zhihu.com/p/370507243"  target="_blank" rel="noopener"
     >彻底搞懂系列之：ARP协议 - 知乎</a></p>
 
+    <script>
+    
+    {
+        const content = document.currentScript.parentElement;
+        content.addEventListener('click', event => {
+            if (event.target.closest('img[data-original]')) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+            }
+        }, true);
+        content.addEventListener('dblclick', event => {
+            const image = event.target.closest('img[data-original]');
+            if (!image) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            const sources = image.closest('picture')?.querySelectorAll('source[data-original]') || [];
+            const source = Array.from(sources).find(source => source.srcset.split(',').some(candidate =>
+                new URL(candidate.trim().split(/\s+/)[0], document.baseURI).href === image.currentSrc));
+            window.open(source?.dataset.original || image.dataset.original, '_blank', 'noopener');
+        }, true);
+    }
+    </script>
 </section>
 
 
@@ -1428,7 +1456,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/firewall1.jpg" loading="lazy" data-key="" data-hash="/images/cover/firewall1.jpg"/>
+                    <img src="/images/previews/0dfee89992753c74042ed81b5728b389a5da6e5cd2f1998c4fcdfacd26733498_800.webp" loading="lazy" data-key="" data-hash="/images/previews/0dfee89992753c74042ed81b5728b389a5da6e5cd2f1998c4fcdfacd26733498_800.webp"/>
                 
             </div>
         
@@ -1447,7 +1475,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/firewall.jpg" loading="lazy" data-key="" data-hash="/images/cover/firewall.jpg"/>
+                    <img src="/images/previews/e9ba000619b38449d4d5f6f1e08c70e254e2c13ec334ee5cd57ff08f880f7dd7_800.webp" loading="lazy" data-key="" data-hash="/images/previews/e9ba000619b38449d4d5f6f1e08c70e254e2c13ec334ee5cd57ff08f880f7dd7_800.webp"/>
                 
             </div>
         
@@ -1466,7 +1494,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/mitnick.jpg" loading="lazy" data-key="" data-hash="/images/cover/mitnick.jpg"/>
+                    <img src="/images/previews/f6ac8fb13e189773544e28af7e716c9e48f04c2f4f8714e04b95972fb3e0b618_800.webp" loading="lazy" data-key="" data-hash="/images/previews/f6ac8fb13e189773544e28af7e716c9e48f04c2f4f8714e04b95972fb3e0b618_800.webp"/>
                 
             </div>
         
@@ -1485,7 +1513,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/tcp.jpg" loading="lazy" data-key="" data-hash="/images/cover/tcp.jpg"/>
+                    <img src="/images/previews/757b9324d5927b81081e764e30ea65f40da92273450851366707e6528d111de3_800.webp" loading="lazy" data-key="" data-hash="/images/previews/757b9324d5927b81081e764e30ea65f40da92273450851366707e6528d111de3_800.webp"/>
                 
             </div>
         
@@ -1504,7 +1532,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/icmp.jpg" loading="lazy" data-key="" data-hash="/images/cover/icmp.jpg"/>
+                    <img src="/images/previews/7d1c0fe361e3eefe64f881398398fa42a4bd727e85a923b117920c8349869040_800.webp" loading="lazy" data-key="" data-hash="/images/previews/7d1c0fe361e3eefe64f881398398fa42a4bd727e85a923b117920c8349869040_800.webp"/>
                 
             </div>
         
@@ -1745,7 +1773,7 @@ unicode: "f6d2"
       共发表文章 
       <span class="number-highlight">35</span> 
       篇 ，总计 
-      <span class="number-highlight">172.77</span> 
+      <span class="number-highlight">178.52</span> 
       k 字
   </div>
   <div>
@@ -1908,17 +1936,8 @@ if (busuanziValue) {
     }
   </script>
 
-<script>
-    (function () {
-        const customFont = document.createElement('link');
-        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
 
-        customFont.type = "text/css";
-        customFont.rel = "stylesheet";
 
-        document.head.appendChild(customFont);
-    }());
-</script>
 <div id="particles-js" aria-hidden="true"></div>
 <div id="jsi-flying-fish-container"></div>
 
@@ -1954,9 +1973,9 @@ if (busuanziValue) {
 </style>
 
 
-<script src="/js/renderer.js?v=1795796714"></script>
+<script src="/js/renderer.js?v=1795943578"></script>
 
-<script defer src="/js/codex-bg-motion.js?v=1795796714"></script>
+<script defer src="/js/codex-bg-motion.js?v=1795943578"></script>
 
 
 <script>
@@ -2048,14 +2067,17 @@ if (busuanziValue) {
 
 
 <style>
+ 
 @font-face {
   font-family: 'songti';
-  src: url('/font/songti.ttf') format('opentype');
+  src: url('/font/songti.woff2') format('woff2');
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Ubuntu-R';
-  src: url('/font/Ubuntu-R.ttf') format('opentype');
+  src: url('/font/Ubuntu-R.ttf') format('truetype');
+  font-display: swap;
 }
 
 :root {

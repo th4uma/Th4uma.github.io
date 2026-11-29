@@ -10,10 +10,10 @@
 <meta property='og:description' content="前言\r平时上课我喜欢带上笔记本学习，但笔记本的续航只能撑四节课，而且很沉，再带上电源的话，电脑包就完全成了一个累赘，而平板就是一个好选择。在工作室时有时学累了想打游戏，由于笔记本性能不足，就需要连接寝室里的台式来玩\n">
 <meta property='og:url' content='https://th4uma.github.io/post/streaming/'>
 <meta property='og:site_name' content='Thaumazein&#39;s Shelter'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-02-17T23:35:02&#43;08:00'/><meta property='article:modified_time' content='2026-02-17T23:35:02&#43;08:00'/><meta property='og:image' content='https://th4uma.github.io/images/cover/st1.jpg' />
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-02-17T23:35:02&#43;08:00'/><meta property='article:modified_time' content='2026-02-17T23:35:02&#43;08:00'/><meta property='og:image' content='https://th4uma.github.io/images/previews/50eaa8d6f95c1a187c5ff4717286281408bd84b1ea1f966e523346fa86536a62_800.webp' />
 <meta name="twitter:title" content="Sunshine+Moonlight远程串流">
 <meta name="twitter:description" content="前言\r平时上课我喜欢带上笔记本学习，但笔记本的续航只能撑四节课，而且很沉，再带上电源的话，电脑包就完全成了一个累赘，而平板就是一个好选择。在工作室时有时学累了想打游戏，由于笔记本性能不足，就需要连接寝室里的台式来玩\n"><meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content='https://th4uma.github.io/images/cover/st1.jpg' />
+    <meta name="twitter:image" content='https://th4uma.github.io/images/previews/50eaa8d6f95c1a187c5ff4717286281408bd84b1ea1f966e523346fa86536a62_800.webp' />
     <link rel="shortcut icon" href="/favicon.ico" />
 
     </head>
@@ -300,11 +300,15 @@ unicode: "f6d2"
             <main class="main full-width">
     <article class="has-image main-article">
     <header class="article-header">
+        
+        
         <div class="article-image">
-            <a href="/post/streaming/">
-                
-                    <img src="/images/cover/st1.jpg" loading="lazy" alt="Featured image of post Sunshine&#43;Moonlight远程串流" />
-                
+            <a href="https://th4uma.github.io/images/cover/st1.jpg"
+                onclick="event.preventDefault()" ondblclick="event.preventDefault();window.open(this.href,'_blank','noopener')">
+                <img src="/images/previews/50eaa8d6f95c1a187c5ff4717286281408bd84b1ea1f966e523346fa86536a62_800.webp" data-original="https://th4uma.github.io/images/cover/st1.jpg"
+                    srcset="/images/previews/50eaa8d6f95c1a187c5ff4717286281408bd84b1ea1f966e523346fa86536a62_800.webp 800w, /images/previews/50eaa8d6f95c1a187c5ff4717286281408bd84b1ea1f966e523346fa86536a62_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px"
+                    width="1600" height="1067"
+                    loading="lazy" alt="Featured image of post Sunshine&#43;Moonlight远程串流">
             </a>
         </div>
     
@@ -378,6 +382,8 @@ unicode: "f6d2"
     <section class="article-content">
     
     
+    
+    
     <h2 id="前言">前言
 </h2><p>平时上课我喜欢带上笔记本学习，但笔记本的续航只能撑四节课，而且很沉，再带上电源的话，电脑包就完全成了一个累赘，而平板就是一个好选择。在工作室时有时学累了想打游戏，由于笔记本性能不足，就需要连接寝室里的台式来玩</p>
 <p>因此在不改变目前设备位置与数量的情况下，我需要串流来实现我的需求</p>
@@ -407,40 +413,40 @@ unicode: "f6d2"
 </h2><blockquote>
 <p>WOL（Wake on LAN）可以通过网络控制电脑开机，这样就解决了电脑关机情况下在外无法随时串流的问题</p>
 </blockquote>
-<p><strong>前提条件：</strong> 主板和网卡必须支持 WOL，需要使用有线网卡</p>
+<p><strong>前提条件：</strong> 主板和网卡必须支持WOL，需要使用有线网卡</p>
 <h3 id="主机端设置">主机端设置
 </h3><p>开机进入BIOS，进入高级模式，将<code>由PCI-E设备唤醒</code>设置为<code>开启</code></p>
 <p>WOL需要网卡待机供电，因此将ErP设置为<code>关闭</code></p>
-<img src="zj55.jpg" style="width: 100%;" />
+<img srcset="/images/previews/0393884242783639c6049cb0abb973c37c8527c7c0585450cdc1c0e11262b972_800.webp 800w, /images/previews/0393884242783639c6049cb0abb973c37c8527c7c0585450cdc1c0e11262b972_1600.webp 1024w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/streaming/zj55.jpg" data-original="https://th4uma.github.io/post/streaming/zj55.jpg" style="width: 100%;" />
 <p>打开<code>设备管理器&gt;网络适配器&gt;右键网卡&gt;属性&gt;电源管理</code>，勾选<code>允许此设备唤醒计算机</code></p>
-<img src="zj64.png" style="width: 80%;" />
+<img srcset="/images/previews/17fbfece55c0789252773301275f315605623fbbefe7c3e5f930801bf29d5b39_800.webp 776w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/streaming/zj64.png" data-original="https://th4uma.github.io/post/streaming/zj64.png" style="width: 80%;" />
 <p>进入<code>高级</code>选项卡，将<code>唤醒幻数据包</code>和<code>唤醒模式匹配</code>设置为开启</p>
-<img src="zj65.png" style="width: 50%;" />
+<img src="https://th4uma.github.io/post/streaming/zj65.png" data-original="https://th4uma.github.io/post/streaming/zj65.png" style="width: 50%;" />
 <h3 id="控制端设置">控制端设置
 </h3><p>手机下载<code>Fing</code>，和电脑连接同一网络</p>
-<img src="cl1.jpg" style="width: 40%;" />
+<img srcset="/images/previews/814088a0ab6e4898928686e4fa43a2af662b197737ee1a6b3d133c32718c2d45_800.webp 800w, /images/previews/814088a0ab6e4898928686e4fa43a2af662b197737ee1a6b3d133c32718c2d45_1600.webp 859w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/streaming/cl1.jpg" data-original="https://th4uma.github.io/post/streaming/cl1.jpg" style="width: 40%;" />
 <p>点击扫描现有网络，在设备界面找到主机设备名</p>
-<img src="cl2.jpg" style="width: 40%;" />
+<img srcset="/images/previews/882bdf611c0c8a1f3ea3a8fe83934ef5d48c945cb311f2413ec91ac10f204e09_800.webp 800w, /images/previews/882bdf611c0c8a1f3ea3a8fe83934ef5d48c945cb311f2413ec91ac10f204e09_1600.webp 859w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/streaming/cl2.jpg" data-original="https://th4uma.github.io/post/streaming/cl2.jpg" style="width: 40%;" />
 <p>进入主机的界面，点击<code>LAN唤醒</code>，这里会自动填写好信息，点击发送即可</p>
-<img src="cl3.jpg" style="width: 40%;" />
+<img srcset="/images/previews/b8356b0b4f225221bf40dd1c4bd3fc98a6a9e3e6b026f83917aa4ce6bc5ee4f9_800.webp 800w, /images/previews/b8356b0b4f225221bf40dd1c4bd3fc98a6a9e3e6b026f83917aa4ce6bc5ee4f9_1600.webp 859w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/streaming/cl3.jpg" data-original="https://th4uma.github.io/post/streaming/cl3.jpg" style="width: 40%;" />
 <blockquote>
 <p>如果需要远程串流，还需要进一步配置远程WOL，详见<a class="link" href="https://th4uma.github.io/post/op_add/#wake-on-lan"  target="_blank" rel="noopener"
     >OpenWrt插件推荐与配置</a></p>
 </blockquote>
 <h2 id="内网串流">内网串流
 </h2><p>服务端安装Sunshine，然后以管理员身份运行，这里会给出管理地址</p>
-<img src="cl7.png" style="width: 80%;" />
+<img src="https://th4uma.github.io/post/streaming/cl7.png" data-original="https://th4uma.github.io/post/streaming/cl7.png" style="width: 80%;" />
 <p>访问<a class="link" href="https://localhost:47990"  target="_blank" rel="noopener"
     >管理地址</a>，第一次进入的时候浏览器会警告非私密链接，选择继续访问</p>
-<img src="cl8.png" style="width: 80%;" />
+<img src="https://th4uma.github.io/post/streaming/cl8.png" data-original="https://th4uma.github.io/post/streaming/cl8.png" style="width: 80%;" />
 <p>设置管理员用户名和密码，这个用户名密码是存储在本地的，必须牢记，如果忘记没办法找回，就无法进入配置页面</p>
-<img src="cl9.png" style="width: 100%;" />
+<img srcset="/images/previews/84df47627379fe581e51b85ce8609f72be52124cfdfe747cd871667280b59750_800.webp 800w, /images/previews/84df47627379fe581e51b85ce8609f72be52124cfdfe747cd871667280b59750_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/streaming/cl9.png" data-original="https://th4uma.github.io/post/streaming/cl9.png" style="width: 100%;" />
 <p>确认账号密码后进行登录，然后跳转到这个界面</p>
-<img src="cl10.png" style="width: 100%;" />
+<img srcset="/images/previews/4787a9a6c2e5fdab0e1cdb44dfbe5c63397e28d86724870a5c4e0e0efebc2986_800.webp 800w, /images/previews/4787a9a6c2e5fdab0e1cdb44dfbe5c63397e28d86724870a5c4e0e0efebc2986_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/streaming/cl10.png" data-original="https://th4uma.github.io/post/streaming/cl10.png" style="width: 100%;" />
 <p>调整网页语言，进入<code>Configuration&gt;General&gt;Locale</code>，选择简体中文，保存并应用</p>
-<img src="cl11.png" style="width: 100%;" />
+<img src="https://th4uma.github.io/post/streaming/cl11.png" data-original="https://th4uma.github.io/post/streaming/cl11.png" style="width: 100%;" />
 <p>客户端安装Moonlight，和服务端连接同一局域网，刷新后设备列表出现服务端，进行配对即可</p>
-<img src="cl5.jpg" style="width: 40%;" />
+<img srcset="/images/previews/912e25cbe1d7f86aeae73c84aef7c44f0c6d5093ac8a9ae8356810b3e15f49b2_800.webp 800w, /images/previews/912e25cbe1d7f86aeae73c84aef7c44f0c6d5093ac8a9ae8356810b3e15f49b2_1600.webp 859w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/streaming/cl5.jpg" data-original="https://th4uma.github.io/post/streaming/cl5.jpg" style="width: 40%;" />
 <h2 id="外网串流">外网串流
 </h2><blockquote>
 <p>有公网IP是最好的，但很可惜我并没有，于是我选择了虚拟局域网组网。最开始用的<a class="link" href="https://th4uma.github.io/post/op_add/#zerotier"  target="_blank" rel="noopener"
@@ -450,12 +456,34 @@ unicode: "f6d2"
     >皎月连</a>，然后注册一个账号</p>
 <p>启动并访问<a class="link" href="http://localhost:33272"  target="_blank" rel="noopener"
     >控制界面</a>，登录后进入<code>服务端</code>，开启组网模式并设置密码，这里就能看到虚拟局域网的IP，然后开启服务</p>
-<img src="cl13.png" style="width: 100%;" />
+<img srcset="/images/previews/b7c9f5a87f625877320f74169ea50cff4cd566bdf196129ec4c92206b5987f9f_800.webp 800w, /images/previews/b7c9f5a87f625877320f74169ea50cff4cd566bdf196129ec4c92206b5987f9f_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/streaming/cl13.png" data-original="https://th4uma.github.io/post/streaming/cl13.png" style="width: 100%;" />
 <p>客户端登录后可以看到服务端设备名，选中后点击连接</p>
-<img src="cl14.jpg" style="width: 40%;" />
+<img srcset="/images/previews/99e0b8d243bb27c00c7edde74280e8013f41f108c4f9a14e447f246009e15292_800.webp 800w, /images/previews/99e0b8d243bb27c00c7edde74280e8013f41f108c4f9a14e447f246009e15292_1600.webp 859w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/streaming/cl14.jpg" data-original="https://th4uma.github.io/post/streaming/cl14.jpg" style="width: 40%;" />
 <p>打开Moonlight，点击右上角的加号，输入虚拟局域网的IP地址，然后添加，可以看到设备可用，这样就可以在外进行串流了</p>
-<img src="cl15.jpg" style="width: 40%;" />
+<img srcset="/images/previews/03fc31448eeee8fd9badf2e3cf7e4c139ff3fd2f95838489167fc8dcbf1e2586_800.webp 800w, /images/previews/03fc31448eeee8fd9badf2e3cf7e4c139ff3fd2f95838489167fc8dcbf1e2586_1600.webp 859w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/streaming/cl15.jpg" data-original="https://th4uma.github.io/post/streaming/cl15.jpg" style="width: 40%;" />
 
+    <script>
+    
+    {
+        const content = document.currentScript.parentElement;
+        content.addEventListener('click', event => {
+            if (event.target.closest('img[data-original]')) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+            }
+        }, true);
+        content.addEventListener('dblclick', event => {
+            const image = event.target.closest('img[data-original]');
+            if (!image) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            const sources = image.closest('picture')?.querySelectorAll('source[data-original]') || [];
+            const source = Array.from(sources).find(source => source.srcset.split(',').some(candidate =>
+                new URL(candidate.trim().split(/\s+/)[0], document.baseURI).href === image.currentSrc));
+            window.open(source?.dataset.original || image.dataset.original, '_blank', 'noopener');
+        }, true);
+    }
+    </script>
 </section>
 
 
@@ -533,7 +561,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/firewall1.jpg" loading="lazy" data-key="" data-hash="/images/cover/firewall1.jpg"/>
+                    <img src="/images/previews/0dfee89992753c74042ed81b5728b389a5da6e5cd2f1998c4fcdfacd26733498_800.webp" loading="lazy" data-key="" data-hash="/images/previews/0dfee89992753c74042ed81b5728b389a5da6e5cd2f1998c4fcdfacd26733498_800.webp"/>
                 
             </div>
         
@@ -552,7 +580,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/firewall.jpg" loading="lazy" data-key="" data-hash="/images/cover/firewall.jpg"/>
+                    <img src="/images/previews/e9ba000619b38449d4d5f6f1e08c70e254e2c13ec334ee5cd57ff08f880f7dd7_800.webp" loading="lazy" data-key="" data-hash="/images/previews/e9ba000619b38449d4d5f6f1e08c70e254e2c13ec334ee5cd57ff08f880f7dd7_800.webp"/>
                 
             </div>
         
@@ -571,7 +599,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/mitnick.jpg" loading="lazy" data-key="" data-hash="/images/cover/mitnick.jpg"/>
+                    <img src="/images/previews/f6ac8fb13e189773544e28af7e716c9e48f04c2f4f8714e04b95972fb3e0b618_800.webp" loading="lazy" data-key="" data-hash="/images/previews/f6ac8fb13e189773544e28af7e716c9e48f04c2f4f8714e04b95972fb3e0b618_800.webp"/>
                 
             </div>
         
@@ -590,7 +618,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/tcp.jpg" loading="lazy" data-key="" data-hash="/images/cover/tcp.jpg"/>
+                    <img src="/images/previews/757b9324d5927b81081e764e30ea65f40da92273450851366707e6528d111de3_800.webp" loading="lazy" data-key="" data-hash="/images/previews/757b9324d5927b81081e764e30ea65f40da92273450851366707e6528d111de3_800.webp"/>
                 
             </div>
         
@@ -609,7 +637,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/icmp.jpg" loading="lazy" data-key="" data-hash="/images/cover/icmp.jpg"/>
+                    <img src="/images/previews/7d1c0fe361e3eefe64f881398398fa42a4bd727e85a923b117920c8349869040_800.webp" loading="lazy" data-key="" data-hash="/images/previews/7d1c0fe361e3eefe64f881398398fa42a4bd727e85a923b117920c8349869040_800.webp"/>
                 
             </div>
         
@@ -850,7 +878,7 @@ unicode: "f6d2"
       共发表文章 
       <span class="number-highlight">35</span> 
       篇 ，总计 
-      <span class="number-highlight">172.77</span> 
+      <span class="number-highlight">178.52</span> 
       k 字
   </div>
   <div>
@@ -1013,17 +1041,8 @@ if (busuanziValue) {
     }
   </script>
 
-<script>
-    (function () {
-        const customFont = document.createElement('link');
-        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
 
-        customFont.type = "text/css";
-        customFont.rel = "stylesheet";
 
-        document.head.appendChild(customFont);
-    }());
-</script>
 <div id="particles-js" aria-hidden="true"></div>
 <div id="jsi-flying-fish-container"></div>
 
@@ -1059,9 +1078,9 @@ if (busuanziValue) {
 </style>
 
 
-<script src="/js/renderer.js?v=1795796717"></script>
+<script src="/js/renderer.js?v=1795943585"></script>
 
-<script defer src="/js/codex-bg-motion.js?v=1795796717"></script>
+<script defer src="/js/codex-bg-motion.js?v=1795943585"></script>
 
 
 <script>
@@ -1153,14 +1172,17 @@ if (busuanziValue) {
 
 
 <style>
+ 
 @font-face {
   font-family: 'songti';
-  src: url('/font/songti.ttf') format('opentype');
+  src: url('/font/songti.woff2') format('woff2');
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Ubuntu-R';
-  src: url('/font/Ubuntu-R.ttf') format('opentype');
+  src: url('/font/Ubuntu-R.ttf') format('truetype');
+  font-display: swap;
 }
 
 :root {

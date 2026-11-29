@@ -297,11 +297,15 @@ unicode: "f6d2"
             <main class="main full-width">
     <article class="has-image main-article">
     <header class="article-header">
+        
+        
         <div class="article-image">
-            <a href="/post/iotgoat/">
-                
-                    <img src="/cover.png" loading="lazy" alt="Featured image of post IotGoat实战记录" />
-                
+            <a href="https://th4uma.github.io/cover.png"
+                onclick="event.preventDefault()" ondblclick="event.preventDefault();window.open(this.href,'_blank','noopener')">
+                <img src="https://th4uma.github.io/cover.png" data-original="https://th4uma.github.io/cover.png"
+                    
+                     
+                    loading="lazy" alt="Featured image of post IotGoat实战记录">
             </a>
         </div>
     
@@ -375,6 +379,8 @@ unicode: "f6d2"
     <section class="article-content">
     
     
+    
+    
     <h2 id="前言">前言
 </h2><p>做了这么多复现，总该开始自己的分析了，因此我选择了基于OpenWrt的故意不安全固件<a class="link" href="https://github.com/OWASP/IoTGoat"  target="_blank" rel="noopener"
     >IoTGoat</a></p>
@@ -382,10 +388,10 @@ unicode: "f6d2"
 </h2><p>在<a class="link" href="https://github.com/OWASP/IoTGoat/releases/tag/v1.0"  target="_blank" rel="noopener"
     >Release</a>中获取固件的VMware虚拟磁盘文件，下载IoTGoat-x86.vmdk</p>
 <p>打开VMware，新建虚拟机，选择<code>自定义&gt;稍后安装操作系统&gt;其他linux 4.x内核</code>，后续一直保持默认选项，直到来到选择磁盘这一步，选择刚刚下载的虚拟磁盘，然后选择保持现有设置</p>
-<img src="1.png" style="width: 48%;" />
-<img src="2.png" style="width: 49%;" />
+<img src="https://th4uma.github.io/post/iotgoat/1.png" data-original="https://th4uma.github.io/post/iotgoat/1.png" style="width: 48%;" />
+<img srcset="/images/previews/17553b9594eb147d73acc46cb8a6b788900dc858eebc6bcc8497576e6051b4f0_800.webp 561w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/iotgoat/2.png" data-original="https://th4uma.github.io/post/iotgoat/2.png" style="width: 49%;" />
 <p>完成设置后开启虚拟机，看到这个界面就说明环境配置成功</p>
-<img src="3.png" style="width: 100%;" />
+<img src="https://th4uma.github.io/post/iotgoat/3.png" data-original="https://th4uma.github.io/post/iotgoat/3.png" style="width: 100%;" />
 <h2 id="弱口令或硬编码口令"><strong>弱口令或硬编码口令</strong>
 </h2><blockquote>
 <p>设备使用过于简单或已经公开的密码，攻击者可能通过猜测或暴力破解获得访问权限。有些设备还会将账号密码直接写入固件或客户端程序中，且无法修改，甚至预留不需要正常认证就能进入设备的后门</p>
@@ -427,6 +433,28 @@ unicode: "f6d2"
 <p>如果设备缺少必要的物理保护，攻击者就可能通过拆解设备、连接调试接口或直接读取存储芯片获取内部数据，甚至修改固件。获取到的账号凭据和密钥还可能被用于后续的远程攻击。</p>
 </blockquote>
 
+    <script>
+    
+    {
+        const content = document.currentScript.parentElement;
+        content.addEventListener('click', event => {
+            if (event.target.closest('img[data-original]')) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+            }
+        }, true);
+        content.addEventListener('dblclick', event => {
+            const image = event.target.closest('img[data-original]');
+            if (!image) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            const sources = image.closest('picture')?.querySelectorAll('source[data-original]') || [];
+            const source = Array.from(sources).find(source => source.srcset.split(',').some(candidate =>
+                new URL(candidate.trim().split(/\s+/)[0], document.baseURI).href === image.currentSrc));
+            window.open(source?.dataset.original || image.dataset.original, '_blank', 'noopener');
+        }, true);
+    }
+    </script>
 </section>
 
 
@@ -503,13 +531,8 @@ unicode: "f6d2"
         
         
             <div class="article-image">
-                <img src="/post/dcs935l/cover.a34d336de299f8648d24db344de7255b_hu_de4e7d1bb2f84bb4.png" 
-                        width="250" 
-                        height="150" 
-                        loading="lazy"
-                        alt="Featured image of post CVE-2025-10779 DCS-935L摄像头栈溢出漏洞分析"
-                        
-                        data-hash="md5-o00zbeKZ&#43;GSNJNs0TeclWw==">
+                
+                    <img src="/images/previews/cfb2f4df50677172a0a4f3c9b5dd62a5560cd0516c045d32f148706dfe046196_800.webp" loading="lazy" data-key="" data-hash="/images/previews/cfb2f4df50677172a0a4f3c9b5dd62a5560cd0516c045d32f148706dfe046196_800.webp"/>
                 
             </div>
         
@@ -528,7 +551,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/hg532.jpg" loading="lazy" data-key="" data-hash="/images/cover/hg532.jpg"/>
+                    <img src="/images/previews/a6fa20fb4b28145791df28babf15e3f7794848d672c25149818ee7b592c39854_800.webp" loading="lazy" data-key="" data-hash="/images/previews/a6fa20fb4b28145791df28babf15e3f7794848d672c25149818ee7b592c39854_800.webp"/>
                 
             </div>
         
@@ -547,7 +570,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/iot.jpg" loading="lazy" data-key="" data-hash="/images/cover/iot.jpg"/>
+                    <img src="/images/previews/559785f8dde052c32dc89740e0c399fd695647f03586537a2af2347a487726b0_800.webp" loading="lazy" data-key="" data-hash="/images/previews/559785f8dde052c32dc89740e0c399fd695647f03586537a2af2347a487726b0_800.webp"/>
                 
             </div>
         
@@ -566,7 +589,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/esp0.jpg" loading="lazy" data-key="" data-hash="/images/cover/esp0.jpg"/>
+                    <img src="/images/previews/c5ec7f0e2385282fab6835311f848b30b0b21dbf975351f69379a71a3fae5abf_800.webp" loading="lazy" data-key="" data-hash="/images/previews/c5ec7f0e2385282fab6835311f848b30b0b21dbf975351f69379a71a3fae5abf_800.webp"/>
                 
             </div>
         
@@ -584,13 +607,8 @@ unicode: "f6d2"
         
         
             <div class="article-image">
-                <img src="/post/hmwork/cover.a861fdb1e7703f9b1fd98f50fe3845a8_hu_2cf827a8da44a0bd.png" 
-                        width="250" 
-                        height="150" 
-                        loading="lazy"
-                        alt="Featured image of post 网络安全基础实验记录"
-                        
-                        data-hash="md5-qGH9sedwP5sf2Y9Q/jhFqA==">
+                
+                    <img src="/images/previews/362c651ceb31467560862d55b7b76667c6af14acd52a7def71b148ab81b00371_800.webp" loading="lazy" data-key="" data-hash="/images/previews/362c651ceb31467560862d55b7b76667c6af14acd52a7def71b148ab81b00371_800.webp"/>
                 
             </div>
         
@@ -831,7 +849,7 @@ unicode: "f6d2"
       共发表文章 
       <span class="number-highlight">35</span> 
       篇 ，总计 
-      <span class="number-highlight">172.77</span> 
+      <span class="number-highlight">178.52</span> 
       k 字
   </div>
   <div>
@@ -994,17 +1012,8 @@ if (busuanziValue) {
     }
   </script>
 
-<script>
-    (function () {
-        const customFont = document.createElement('link');
-        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
 
-        customFont.type = "text/css";
-        customFont.rel = "stylesheet";
 
-        document.head.appendChild(customFont);
-    }());
-</script>
 <div id="particles-js" aria-hidden="true"></div>
 <div id="jsi-flying-fish-container"></div>
 
@@ -1040,9 +1049,9 @@ if (busuanziValue) {
 </style>
 
 
-<script src="/js/renderer.js?v=1795796717"></script>
+<script src="/js/renderer.js?v=1795943582"></script>
 
-<script defer src="/js/codex-bg-motion.js?v=1795796717"></script>
+<script defer src="/js/codex-bg-motion.js?v=1795943582"></script>
 
 
 <script>
@@ -1134,14 +1143,17 @@ if (busuanziValue) {
 
 
 <style>
+ 
 @font-face {
   font-family: 'songti';
-  src: url('/font/songti.ttf') format('opentype');
+  src: url('/font/songti.woff2') format('woff2');
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Ubuntu-R';
-  src: url('/font/Ubuntu-R.ttf') format('opentype');
+  src: url('/font/Ubuntu-R.ttf') format('truetype');
+  font-display: swap;
 }
 
 :root {

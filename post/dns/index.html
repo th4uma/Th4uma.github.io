@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <html lang="zh-cn" dir="ltr">
     <head><meta charset='utf-8'>
-<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="实验环境\r我使用的是 Ubuntu 24.04.4，基本环境配置见ARP攻击原理学习\n核心工具：Docker / Docker-Compose、Firefox浏览器、nano / vim\n">
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="实验环境\r我使用的是Ubuntu 24.04.4，基本环境配置见ARP攻击原理学习\n核心工具：Docker / Docker-Compose、Firefox浏览器、nano / vim\n">
 <title>DNS重绑定攻击实验</title>
 
 <link rel='canonical' href='https://th4uma.github.io/post/dns/'>
 
 <link rel="stylesheet" href="/scss/style.min.ab6163c4f5f051adcf4eef79c8c9c5275e8ab4f0d1f546c83532daf6f8460d4f.css"><meta property='og:title' content="DNS重绑定攻击实验">
-<meta property='og:description' content="实验环境\r我使用的是 Ubuntu 24.04.4，基本环境配置见ARP攻击原理学习\n核心工具：Docker / Docker-Compose、Firefox浏览器、nano / vim\n">
+<meta property='og:description' content="实验环境\r我使用的是Ubuntu 24.04.4，基本环境配置见ARP攻击原理学习\n核心工具：Docker / Docker-Compose、Firefox浏览器、nano / vim\n">
 <meta property='og:url' content='https://th4uma.github.io/post/dns/'>
 <meta property='og:site_name' content='Thaumazein&#39;s Shelter'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-04-14T22:03:02&#43;08:00'/><meta property='article:modified_time' content='2026-04-14T22:03:02&#43;08:00'/><meta property='og:image' content='https://th4uma.github.io/images/cover/dns.jpg' />
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2026-04-14T22:03:02&#43;08:00'/><meta property='article:modified_time' content='2026-04-14T22:03:02&#43;08:00'/><meta property='og:image' content='https://th4uma.github.io/images/previews/51620761dacb75e7db244fafa06c529e08f495f19f2ddef0254a93a96ebace85_800.webp' />
 <meta name="twitter:title" content="DNS重绑定攻击实验">
-<meta name="twitter:description" content="实验环境\r我使用的是 Ubuntu 24.04.4，基本环境配置见ARP攻击原理学习\n核心工具：Docker / Docker-Compose、Firefox浏览器、nano / vim\n"><meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content='https://th4uma.github.io/images/cover/dns.jpg' />
+<meta name="twitter:description" content="实验环境\r我使用的是Ubuntu 24.04.4，基本环境配置见ARP攻击原理学习\n核心工具：Docker / Docker-Compose、Firefox浏览器、nano / vim\n"><meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content='https://th4uma.github.io/images/previews/51620761dacb75e7db244fafa06c529e08f495f19f2ddef0254a93a96ebace85_800.webp' />
     <link rel="shortcut icon" href="/favicon.ico" />
 
     </head>
@@ -276,19 +276,19 @@ unicode: "f6d2"
     <li><a href="#修改firefox浏览器的dns缓存时间">修改Firefox浏览器的DNS缓存时间</a></li>
     <li><a href="#配置本地dns服务器">配置本地DNS服务器</a></li>
     <li><a href="#修改本地host文件">修改本地Host文件</a></li>
-    <li><a href="#启动-docker-容器">启动 Docker 容器</a></li>
+    <li><a href="#启动docker容器">启动Docker容器</a></li>
     <li><a href="#验证同源策略">验证同源策略</a></li>
     <li><a href="#修改攻击脚本">修改攻击脚本</a></li>
-    <li><a href="#dns-重绑定攻击">DNS 重绑定攻击</a></li>
+    <li><a href="#dns重绑定攻击">DNS重绑定攻击</a></li>
     <li><a href="#攻击效果">攻击效果</a></li>
     <li><a href="#结论">结论</a></li>
     <li><a href="#踩坑记录">踩坑记录</a>
       <ol>
-        <li><a href="#resolvconf-路径不存在">resolvconf 路径不存在</a></li>
-        <li><a href="#etcresolvconf-无法修改">/etc/resolv.conf 无法修改</a></li>
-        <li><a href="#修改-resolvedconf-不生效">修改 resolved.conf 不生效</a></li>
-        <li><a href="#resolvectl-dns-是临时方案">resolvectl dns 是临时方案</a></li>
-        <li><a href="#attacker-域名解析到-godaddy">attacker 域名解析到 GoDaddy</a></li>
+        <li><a href="#resolvconf路径不存在">resolvconf路径不存在</a></li>
+        <li><a href="#etcresolvconf无法修改">/etc/resolv.conf无法修改</a></li>
+        <li><a href="#修改resolvedconf不生效">修改resolved.conf不生效</a></li>
+        <li><a href="#resolvectl-dns是临时方案">resolvectl dns是临时方案</a></li>
+        <li><a href="#attacker域名解析到godaddy">attacker域名解析到GoDaddy</a></li>
         <li><a href="#攻击者域名未重绑定iot设备">攻击者域名未重绑定iot设备</a></li>
       </ol>
     </li>
@@ -305,11 +305,15 @@ unicode: "f6d2"
             <main class="main full-width">
     <article class="has-image main-article">
     <header class="article-header">
+        
+        
         <div class="article-image">
-            <a href="/post/dns/">
-                
-                    <img src="/images/cover/dns.jpg" loading="lazy" alt="Featured image of post DNS重绑定攻击实验" />
-                
+            <a href="https://th4uma.github.io/images/cover/dns.jpg"
+                onclick="event.preventDefault()" ondblclick="event.preventDefault();window.open(this.href,'_blank','noopener')">
+                <img src="/images/previews/51620761dacb75e7db244fafa06c529e08f495f19f2ddef0254a93a96ebace85_800.webp" data-original="https://th4uma.github.io/images/cover/dns.jpg"
+                    srcset="/images/previews/51620761dacb75e7db244fafa06c529e08f495f19f2ddef0254a93a96ebace85_800.webp 800w, /images/previews/51620761dacb75e7db244fafa06c529e08f495f19f2ddef0254a93a96ebace85_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px"
+                    width="1600" height="950"
+                    loading="lazy" alt="Featured image of post DNS重绑定攻击实验">
             </a>
         </div>
     
@@ -383,59 +387,61 @@ unicode: "f6d2"
     <section class="article-content">
     
     
+    
+    
     <h2 id="实验环境">实验环境
-</h2><p>我使用的是 Ubuntu  24.04.4，基本环境配置见<a class="link" href="https://th4uma.github.io/post/arp/#%e5%87%86%e5%a4%87"  target="_blank" rel="noopener"
+</h2><p>我使用的是Ubuntu  24.04.4，基本环境配置见<a class="link" href="https://th4uma.github.io/post/arp/#%e5%87%86%e5%a4%87"  target="_blank" rel="noopener"
     >ARP攻击原理学习</a></p>
 <p>核心工具：Docker / Docker-Compose、Firefox浏览器、nano / vim</p>
 <div class="table-wrapper"><table>
 	<thead>
 			<tr>
 					<th>节点类型</th>
-					<th>IP 地址</th>
+					<th>IP地址</th>
 					<th>域名</th>
 					<th>作用说明</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
-					<td>IoT 恒温器</td>
+					<td>IoT恒温器</td>
 					<td>192.168.60.80</td>
 					<td><a class="link" href="https://www.seedIoT32.com"  target="_blank" rel="noopener"
     >www.seedIoT32.com</a></td>
 					<td>位于内网，被路由器防火墙保护的目标设备</td>
 			</tr>
 			<tr>
-					<td>本地 DNS 缓存服务器</td>
+					<td>本地DNS缓存服务器</td>
 					<td>10.9.0.53</td>
 					<td>无</td>
-					<td>模拟受害者网络中的 DNS 解析与缓存</td>
+					<td>模拟受害者网络中的DNS解析与缓存</td>
 			</tr>
 			<tr>
-					<td>攻击者 Web 服务器</td>
+					<td>攻击者Web服务器</td>
 					<td>10.9.0.180</td>
 					<td><a class="link" href="https://www.attacker32.com"  target="_blank" rel="noopener"
     >www.attacker32.com</a></td>
 					<td>提供恶意网页或脚本</td>
 			</tr>
 			<tr>
-					<td>攻击者 DNS 服务器</td>
+					<td>攻击者DNS服务器</td>
 					<td>10.9.0.153</td>
 					<td>无</td>
-					<td>解析，实现 DNS 重绑定</td>
+					<td>解析，实现DNS重绑定</td>
 			</tr>
 	</tbody>
 </table></div>
 <h2 id="修改firefox浏览器的dns缓存时间">修改Firefox浏览器的DNS缓存时间
 </h2><blockquote>
-<p>Firefox 浏览器默认会缓存 DNS 查询结果 60 秒。为了让 DNS 重绑定攻击能快速生效，需要人为缩短缓存时间</p>
+<p>Firefox浏览器默认会缓存DNS查询结果60秒。为了让DNS重绑定攻击能快速生效，需要人为缩短缓存时间</p>
 </blockquote>
-<p>在 Firefox 浏览器地址栏输入 <code>about:config</code>并回车，接受风险提示，然后在搜索栏输入<code>network.dnsCacheExpiration</code></p>
-<img src="1.png" style="width: 60%;" />
+<p>在Firefox浏览器地址栏输入<code>about:config</code>并回车，接受风险提示，然后在搜索栏输入<code>network.dnsCacheExpiration</code></p>
+<img srcset="/images/previews/23d7a5e2b2d426b77b94df5aa2f7f3ed6c0c1ed8fbe8f16ba5ae407288dfb8b6_800.webp 530w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dns/1.png" data-original="https://th4uma.github.io/post/dns/1.png" style="width: 60%;" />
 <p>双击出现的两个结果<code>network.dnsCacheExpiration</code>和<code>network.dnsCacheExpirationGracePeriod</code>，将值更改为10秒，重启浏览器使配置生效，这样可以更快触发二次解析</p>
-<img src="2.png" style="width: 100%;" />
+<img srcset="/images/previews/bec03aa8316d18750da36777fb719d61c82c56e871d0e543c90568f3462a83a2_800.webp 800w, /images/previews/bec03aa8316d18750da36777fb719d61c82c56e871d0e543c90568f3462a83a2_1600.webp 1208w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dns/2.png" data-original="https://th4uma.github.io/post/dns/2.png" style="width: 100%;" />
 <h2 id="配置本地dns服务器">配置本地DNS服务器
 </h2><blockquote>
-<p>Ubuntu 24.04 使用 systemd-resolved 管理 DNS，<code>/etc/resolv.conf</code> 是自动生成的文件，不应该直接编辑。为了完成实验，我对<code>resolv.conf</code>进行了替换</p>
+<p>Ubuntu 24.04使用systemd-resolved管理DNS，<code>/etc/resolv.conf</code>是自动生成的文件，不应该直接编辑。为了完成实验，我对<code>resolv.conf</code>进行了替换</p>
 </blockquote>
 <p>备份原配置</p>
 <div class="highlight"><div class="chroma">
@@ -443,7 +449,7 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo mv /etc/resolv.conf /etc/resolv.conf.bak
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo mv /etc/resolv.conf /etc/resolv.conf.bak
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>创建新的静态配置</p>
@@ -452,10 +458,10 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo nano /etc/resolv.conf
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo nano /etc/resolv.conf
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>写入下面一行，这样系统所有 DNS 请求将直接发送到实验 DNS 服务器</p>
+</div><p>写入下面一行，这样系统所有DNS请求将直接发送到实验DNS服务器</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -485,15 +491,15 @@ unicode: "f6d2"
 </div>
 </div><h2 id="修改本地host文件">修改本地Host文件
 </h2><blockquote>
-<p>将 IoT 域名手动解析到内网地址</p>
+<p>将IoT域名手动解析到内网地址</p>
 </blockquote>
-<p>编辑 hosts 文件</p>
+<p>编辑hosts文件</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo nano /etc/hosts
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo nano /etc/hosts
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>在文件末尾添加以下映射，保存并退出</p>
@@ -505,15 +511,15 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">192.168.60.80    www.seedIoT32.com
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="6.png" style="width: 80%;" />
-<h2 id="启动-docker-容器">启动 Docker 容器
-</h2><p>先在虚拟机里下载实验文件，如果没有 wget，也可以用浏览器下载再拖进去</p>
+</div><img srcset="/images/previews/8087741a6327b6b13e79968cb35a97eaac7335597c20c74ba27a61b83dd2eb05_800.webp 603w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dns/6.png" data-original="https://th4uma.github.io/post/dns/6.png" style="width: 80%;" />
+<h2 id="启动docker容器">启动Docker容器
+</h2><p>先在虚拟机里下载实验文件，如果没有wget，也可以用浏览器下载再拖进去</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">wget https://seedsecuritylabs.org/Labs_20.04/Files/DNS_Rebinding/Labsetup.zip
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">wget https://seedsecuritylabs.org/Labs_20.04/Files/DNS_Rebinding/Labsetup.zip
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>下载完在当前目录解压</p>
@@ -526,7 +532,7 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><blockquote>
-<p>这里一定要在 Linux 里解压，是因为 Windows 解压会把换行符从 LF 变成 CRLF，容器里的脚本在执行时就可能报 exec format error</p>
+<p>这里一定要在Linux里解压，是因为Windows解压会把换行符从LF变成CRLF，容器里的脚本在执行时就可能报exec format error</p>
 </blockquote>
 <p>解压后进入目录</p>
 <div class="highlight"><div class="chroma">
@@ -544,7 +550,7 @@ unicode: "f6d2"
 </span><span class="lnt">2
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo docker compose build
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo docker compose build
 </span></span><span class="line"><span class="cl">sudo docker compose up -d
 </span></span></code></pre></td></tr></table>
 </div>
@@ -556,7 +562,7 @@ unicode: "f6d2"
     >www.attacker32.com</a></li>
 </ul>
 <p>确认页面是否可以正常打开</p>
-<img src="9.png" style="width: 100%;" />
+<img srcset="/images/previews/16fd3957f061164da3a97e58c9cf7050a0f2901d205da7f763d274953b70922b_800.webp 800w, /images/previews/16fd3957f061164da3a97e58c9cf7050a0f2901d205da7f763d274953b70922b_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dns/9.png" data-original="https://th4uma.github.io/post/dns/9.png" style="width: 100%;" />
 <h2 id="验证同源策略">验证同源策略
 </h2><p>依次访问并点击修改按钮：</p>
 <ul>
@@ -568,17 +574,17 @@ unicode: "f6d2"
     >www.attacker32.com/change</a></li>
 </ul>
 <p>前两个可以成功修改温度，</p>
-<img src="10.png" style="width: 100%;" />
+<img srcset="/images/previews/b5375f44cdf30ad6e7b218fc6443514218cfd2a943241c3f16f61e6629e1891c_800.webp 800w, /images/previews/b5375f44cdf30ad6e7b218fc6443514218cfd2a943241c3f16f61e6629e1891c_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dns/10.png" data-original="https://th4uma.github.io/post/dns/10.png" style="width: 100%;" />
 <p>第三个失败</p>
-<img src="11.png" style="width: 100%;" />
+<img srcset="/images/previews/24c6b6c1491bbf91a57fde865b0f780b3fc7b57274fb586b27de6b8f6e0c0b92_800.webp 800w, /images/previews/24c6b6c1491bbf91a57fde865b0f780b3fc7b57274fb586b27de6b8f6e0c0b92_1600.webp 1569w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dns/11.png" data-original="https://th4uma.github.io/post/dns/11.png" style="width: 100%;" />
 <blockquote>
-<p>前两个属于同源请求，能够成功修改温度。第三个 URL 由于与目标站点的域名不同，触发了浏览器的同源策略限制</p>
+<p>前两个属于同源请求，能够成功修改温度。第三个URL由于与目标站点的域名不同，触发了浏览器的同源策略限制</p>
 </blockquote>
-<p>按 F12 可以在控制台看到请求被拦截的 CORS 报错</p>
-<img src="12.png" style="width: 100%;" />
+<p>按F12可以在控制台看到请求被拦截的CORS报错</p>
+<img srcset="/images/previews/af2b9070630a776d61d80a0f2f6ca0c1c925702485f055d5be72caaccbc380c6_800.webp 800w, /images/previews/af2b9070630a776d61d80a0f2f6ca0c1c925702485f055d5be72caaccbc380c6_1600.webp 903w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dns/12.png" data-original="https://th4uma.github.io/post/dns/12.png" style="width: 100%;" />
 <h2 id="修改攻击脚本">修改攻击脚本
 </h2><blockquote>
-<p>修改攻击者的前端脚本，使其向自身域名发送请求，从而在前端骗过 SOP 检验</p>
+<p>修改攻击者的前端脚本，使其向自身域名发送请求，从而在前端骗过SOP检验</p>
 </blockquote>
 <p>进入攻击者容器：</p>
 <div class="highlight"><div class="chroma">
@@ -586,10 +592,10 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo docker exec -it attacker-www-10.9.0.180 /bin/bash
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo docker <span class="nb">exec</span> -it attacker-www-10.9.0.180 /bin/bash
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>修改 JS 脚本</p>
+</div><p>修改JS脚本</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -618,19 +624,19 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">sudo docker restart attacker-www-10.9.0.180
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>刷新攻击页面。此时同源策略已放行，F12 控制台不再报错，但温度仍未改变。因为请求实际发给了攻击者的外网 Web 服务器，而不是真正的 IoT 靶机，返回状态码<code>405 METHOD NOT ALLOWED</code></p>
-<img src="17.png" style="width: 100%;" />
-<h2 id="dns-重绑定攻击">DNS 重绑定攻击
+</div><p>刷新攻击页面。此时同源策略已放行，F12控制台不再报错，但温度仍未改变。因为请求实际发给了攻击者的外网Web服务器，而不是真正的IoT靶机，返回状态码<code>405 METHOD NOT ALLOWED</code></p>
+<img srcset="/images/previews/d3e6429f909f6abc9d826aee048c8125365f8a5459bc1acec59c9afd74b99be9_800.webp 800w, /images/previews/d3e6429f909f6abc9d826aee048c8125365f8a5459bc1acec59c9afd74b99be9_1600.webp 896w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dns/17.png" data-original="https://th4uma.github.io/post/dns/17.png" style="width: 100%;" />
+<h2 id="dns重绑定攻击">DNS重绑定攻击
 </h2><blockquote>
-<p>篡改攻击者的 DNS A 记录，将域名解析结果从 Web 服务器切换为内网 IoT 设备</p>
+<p>篡改攻击者的DNS A记录，将域名解析结果从Web服务器切换为内网IoT设备</p>
 </blockquote>
-<p>进入攻击者 DNS 容器</p>
+<p>进入攻击者DNS容器</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo docker exec -it attacker-ns-10.9.0.153 /bin/bash
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo docker <span class="nb">exec</span> -it attacker-ns-10.9.0.153 /bin/bash
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>编辑区域配置文件</p>
@@ -643,8 +649,8 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><ul>
-<li>将 TTL 设为比较小的值，让缓存更快更新</li>
-<li>找到 www 对应的记录，将 IP 篡改为 IoT 靶机 IP，保存退出</li>
+<li>将TTL设为比较小的值，让缓存更快更新</li>
+<li>找到www对应的记录，将IP篡改为IoT靶机IP，保存退出</li>
 </ul>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -654,8 +660,8 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">www    IN    A    192.168.60.80
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="18.png" style="width: 90%;" />
-<p>重新加载 DNS 配置，清空缓存</p>
+</div><img srcset="/images/previews/94bda9cad423f345eab3480b9367c1e67889baf685e6cc2e7c149541212671b4_800.webp 800w, /images/previews/94bda9cad423f345eab3480b9367c1e67889baf685e6cc2e7c149541212671b4_1600.webp 803w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dns/18.png" data-original="https://th4uma.github.io/post/dns/18.png" style="width: 90%;" />
+<p>重新加载DNS配置，清空缓存</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -664,7 +670,7 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">rndc</span> <span class="n">reload</span> <span class="n">attacker32</span><span class="o">.</span><span class="n">com</span>
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>重新进入攻击者 DNS 容器</p>
+</div><p>重新进入攻击者DNS容器</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -685,46 +691,46 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><h2 id="攻击效果">攻击效果
-</h2><p>返回受害者浏览器。由于步骤一设置了 10s 的缓存过期时间，当倒计时脚本重新发起请求时，浏览器重新发起了 DNS 查询，获取到了篡改后的 IoT 设备 IP</p>
+</h2><p>返回受害者浏览器。由于步骤一设置了10s的缓存过期时间，当倒计时脚本重新发起请求时，浏览器重新发起了DNS查询，获取到了篡改后的IoT设备IP</p>
 <p>由于浏览器只核对请求的域名是否一致，也就是 <a class="link" href="https://www.attacker32.com"  target="_blank" rel="noopener"
-    >www.attacker32.com</a>，因此 SOP 予以放行。最终，请求成功穿透防火墙打入内网靶机，将温度修改至 88 度</p>
-<img src="19.png" style="width: 100%;" />
+    >www.attacker32.com</a>，因此 SOP予以放行。最终，请求成功穿透防火墙打入内网靶机，将温度修改至88度</p>
+<img srcset="/images/previews/56ee14a80d716ec787e79fa18af01f85f5d074d6b4dd450531d7a87177dafba4_800.webp 800w, /images/previews/56ee14a80d716ec787e79fa18af01f85f5d074d6b4dd450531d7a87177dafba4_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dns/19.png" data-original="https://th4uma.github.io/post/dns/19.png" style="width: 100%;" />
 <h2 id="结论">结论
 </h2><p><strong>实验原理</strong>：</p>
-<p>IoT 设备部署在内网，外部无法直接访问，同时浏览器同源策略限制跨域请求。DNS 重绑定的核心在于浏览器只校验域名是否一致，而不关心该域名解析到的 IP 是否发生变化。</p>
-<p>在本实验中，攻击者借助低 TTL 和 DNS 重新解析，将浏览器从访问外网服务器引导至内网设备，实现了对 IoT 设备的越权操作。本质上浏览器被利用为攻击者的代理，从而绕过了网络边界防护</p>
+<p>IoT设备部署在内网，外部无法直接访问，同时浏览器同源策略限制跨域请求。DNS重绑定的核心在于浏览器只校验域名是否一致，而不关心该域名解析到的IP是否发生变化。</p>
+<p>在本实验中，攻击者借助低TTL和DNS重新解析，将浏览器从访问外网服务器引导至内网设备，实现了对IoT设备的越权操作。本质上浏览器被利用为攻击者的代理，从而绕过了网络边界防护</p>
 <p><strong>攻击过程</strong>：</p>
-<p>受害者缩短浏览器 DNS 缓存时间，使解析更快更新，而攻击者知道内网IoT设备的IP地址</p>
+<p>受害者缩短浏览器DNS缓存时间，使解析更快更新，而攻击者知道内网IoT设备的IP地址</p>
 <p>受害者访问了攻击者的恶意域名，浏览器加载页面并执行其中的脚本。攻击脚本尝试访问IoT设备但因为跨域被同源策略拦截</p>
 <p>攻击者将脚本的请求域名改成当前页面的域名，请求在同源策略下被允许，但此时域名仍然解析到攻击者服务器，请求实际是发给攻击者端</p>
-<p>攻击者修改DNS服务器中的配置，缩短TTL并将域名指向 IoT 设备。这样当浏览器缓存过期再次解析时，得到的是内网 IP。脚本继续向同一个域名发请求，但目标已经变成 IoT 设备，从而完成对内网设备的攻击</p>
+<p>攻击者修改DNS服务器中的配置，缩短TTL并将域名指向IoT设备。这样当浏览器缓存过期再次解析时，得到的是内网IP。脚本继续向同一个域名发请求，但目标已经变成IoT设备，从而完成对内网设备的攻击</p>
 <h2 id="踩坑记录">踩坑记录
-</h2><h3 id="resolvconf-路径不存在">resolvconf 路径不存在
-</h3><p>将系统 DNS 指向实验环境中的 DNS 服务器</p>
+</h2><h3 id="resolvconf路径不存在">resolvconf路径不存在
+</h3><p>将系统DNS指向实验环境中的DNS服务器</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo nano /etc/resolvconf/resolv.conf.d/head
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo nano /etc/resolvconf/resolv.conf.d/head
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>提示此文件不存在</p>
-<img src="3.png" style="width: 55%;" />
+<img srcset="/images/previews/c229669cef65ae7424ef30287f6ecf61e9785e3123f2e5895772cf3633f0ded9_800.webp 469w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dns/3.png" data-original="https://th4uma.github.io/post/dns/3.png" style="width: 55%;" />
 <p>查看resolvconf文件夹，发现连这个文件夹都不存在，判断是ubuntu版本不同导致目录结构不同</p>
-<img src="4.png" style="width: 100%;" />
-<h3 id="etcresolvconf-无法修改">/etc/resolv.conf 无法修改
+<img srcset="/images/previews/d1a2f37ae1790a0dd18548c687a98a76d55c206adcaf87ef201f75427ea21696_800.webp 793w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dns/4.png" data-original="https://th4uma.github.io/post/dns/4.png" style="width: 100%;" />
+<h3 id="etcresolvconf无法修改">/etc/resolv.conf无法修改
 </h3><p>查看<code>/etc/resolv.conf</code>发现虽然文件存在但不可以编辑</p>
-<img src="5.png" style="width: 100%;" />
-<p>可以看到这一行<code>This is /run/systemd/resolve/stub-resolv.conf managed by man:systemd-resolved&gt;</code>，说明当前 DNS 由<code>systemd-resolved</code>管理</p>
-<h3 id="修改-resolvedconf-不生效">修改 resolved.conf 不生效
+<img srcset="/images/previews/adf7f34db4473876d661ba1b913fe39d8d94e12da894c4e412d72c6b52711a6f_800.webp 795w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dns/5.png" data-original="https://th4uma.github.io/post/dns/5.png" style="width: 100%;" />
+<p>可以看到这一行<code>This is /run/systemd/resolve/stub-resolv.conf managed by man:systemd-resolved&gt;</code>，说明当前DNS由<code>systemd-resolved</code>管理</p>
+<h3 id="修改resolvedconf不生效">修改resolved.conf不生效
 </h3><p>我修改了<code>systemd-resolved</code>配置</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo nano /etc/systemd/resolved.conf
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo nano /etc/systemd/resolved.conf
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>添加这一行</p>
@@ -742,10 +748,10 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo systemctl restart systemd-resolved
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo systemctl restart systemd-resolved
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>使用 <code>resolvectl status</code> 查看，发现 DNS 并未生效</p>
+</div><p>使用<code>resolvectl status</code>查看，发现DNS并未生效</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -756,26 +762,26 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">    DNS Servers:192.168.116.2
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="7.png" style="width: 100%;" />
+</div><img srcset="/images/previews/53ab16c5d540b9b710f4a227e4236f2d1aba4488f1e0a50c337f3ec56d40d444_800.webp 800w, /images/previews/53ab16c5d540b9b710f4a227e4236f2d1aba4488f1e0a50c337f3ec56d40d444_1600.webp 806w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dns/7.png" data-original="https://th4uma.github.io/post/dns/7.png" style="width: 100%;" />
 <blockquote>
-<p>这是因为 systemd-resolved 的优先级机制中，网卡 DNS 配置优先级高于 resolved.conf 配置，也就是说网卡（ens33）直接覆盖了刚刚写的 DNS</p>
+<p>这是因为systemd-resolved的优先级机制中，网卡DNS配置优先级高于resolved.conf配置，也就是说网卡（ens33）直接覆盖了刚刚写的DNS</p>
 </blockquote>
-<h3 id="resolvectl-dns-是临时方案">resolvectl dns 是临时方案
-</h3><p>手动指定网卡 DNS</p>
+<h3 id="resolvectl-dns是临时方案">resolvectl dns是临时方案
+</h3><p>手动指定网卡DNS</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo resolvectl dns ens33 10.9.0.53
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo resolvectl dns ens33 10.9.0.53
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>这个命令是<strong>临时的</strong>，重启就没了，好处是适合实验，不影响环境</p>
-<img src="8.png" style="width: 100%;" />
-<h3 id="attacker-域名解析到-godaddy">attacker 域名解析到 GoDaddy
+<img srcset="/images/previews/39772eda780b555f542d700294dbc93cbf115ee6757343ef37f0d1877217dcb1_800.webp 800w, /images/previews/39772eda780b555f542d700294dbc93cbf115ee6757343ef37f0d1877217dcb1_1600.webp 806w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dns/8.png" data-original="https://th4uma.github.io/post/dns/8.png" style="width: 100%;" />
+<h3 id="attacker域名解析到godaddy">attacker域名解析到GoDaddy
 </h3><p>在浏览器中访问<a class="link" href="http://www.attacker32.com"  target="_blank" rel="noopener"
-    >www.attacker32.com</a>，发现显示 GoDaddy 停放页</p>
-<img src="13.png" style="width: 100%;" />
+    >www.attacker32.com</a>，发现显示 GoDaddy停放页</p>
+<img srcset="/images/previews/6d3239a5db17d9043ea323620aec326152005343a427cb1e091be0aa00aa2dee_800.webp 800w, /images/previews/6d3239a5db17d9043ea323620aec326152005343a427cb1e091be0aa00aa2dee_1600.webp 1253w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dns/13.png" data-original="https://th4uma.github.io/post/dns/13.png" style="width: 100%;" />
 <p>通过命令验证：</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -794,7 +800,7 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">www.attacker32.com → 198.18.1.65
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="14.png" style="width: 90%;" />
+</div><img srcset="/images/previews/db89d83e91499d4261d3447af9bc65661f60e8eda5f5fe09b1e766dc391bc38c_800.webp 715w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dns/14.png" data-original="https://th4uma.github.io/post/dns/14.png" style="width: 90%;" />
 <p>同时验证攻击机服务</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
@@ -804,18 +810,18 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">http://10.9.0.180
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>可以正常访问，说明 Web 服务运行正常</p>
-<img src="15.png" style="width: 100%;" />
-<p>清理 systemd-resolved 缓存</p>
+</div><p>可以正常访问，说明Web服务运行正常</p>
+<img srcset="/images/previews/b52ad138279b4baf05d909af4e93c1c59e2e8ad0fb86e3adf4064ed78a6baacf_800.webp 800w, /images/previews/b52ad138279b4baf05d909af4e93c1c59e2e8ad0fb86e3adf4064ed78a6baacf_1600.webp 1306w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dns/15.png" data-original="https://th4uma.github.io/post/dns/15.png" style="width: 100%;" />
+<p>清理systemd-resolved缓存</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span></code></pre></td>
 <td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo resolvectl flush-caches
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo resolvectl flush-caches
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>直接查询实验 DNS，返回正确结果 <code>10.9.0.180</code>，说明容器服务正常</p>
+</div><p>直接查询实验DNS，返回正确结果<code>10.9.0.180</code>，说明容器服务正常</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -824,10 +830,10 @@ unicode: "f6d2"
 <pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">dig @10.9.0.53 www.attacker32.com
 </span></span></code></pre></td></tr></table>
 </div>
-</div><img src="16.png" style="width: 100%;" />
+</div><img srcset="/images/previews/d5416788fdfd2f6ef37169bc1585e05d0eb82bb02862215ebcb64be1aa4b4843_800.webp 795w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/dns/16.png" data-original="https://th4uma.github.io/post/dns/16.png" style="width: 100%;" />
 <p>尝试清除浏览器缓存，关闭安全浏览和doh都无效，访问域名会提示不安全一秒左右，然后跳转到错误的页面。最后通过替换<code>resolv.conf</code>使域名可以正常访问</p>
 <h3 id="攻击者域名未重绑定iot设备">攻击者域名未重绑定iot设备
-</h3><p>重新加载 DNS 配置，清空缓存这一步我输入了下面的命令，但回到浏览器发现依旧报错405</p>
+</h3><p>重新加载DNS配置，清空缓存这一步我输入了下面的命令，但回到浏览器发现依旧报错405</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -840,9 +846,31 @@ unicode: "f6d2"
 </div>
 </div><p>最后尝试先执行第一个命令，然后exit退出并重新进入容器，再执行第二个命令，问题解决</p>
 <blockquote>
-<p>这是因为在连续输入命令时，BIND 服务的配置还没有重新加载完成就执行了清空缓存，导致实际上并没有起作用，本地 DNS 仍然缓存了旧的解析记录</p>
+<p>这是因为在连续输入命令时，BIND服务的配置还没有重新加载完成就执行了清空缓存，导致实际上并没有起作用，本地DNS仍然缓存了旧的解析记录</p>
 </blockquote>
 
+    <script>
+    
+    {
+        const content = document.currentScript.parentElement;
+        content.addEventListener('click', event => {
+            if (event.target.closest('img[data-original]')) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+            }
+        }, true);
+        content.addEventListener('dblclick', event => {
+            const image = event.target.closest('img[data-original]');
+            if (!image) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            const sources = image.closest('picture')?.querySelectorAll('source[data-original]') || [];
+            const source = Array.from(sources).find(source => source.srcset.split(',').some(candidate =>
+                new URL(candidate.trim().split(/\s+/)[0], document.baseURI).href === image.currentSrc));
+            window.open(source?.dataset.original || image.dataset.original, '_blank', 'noopener');
+        }, true);
+    }
+    </script>
 </section>
 
 
@@ -920,7 +948,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/firewall1.jpg" loading="lazy" data-key="" data-hash="/images/cover/firewall1.jpg"/>
+                    <img src="/images/previews/0dfee89992753c74042ed81b5728b389a5da6e5cd2f1998c4fcdfacd26733498_800.webp" loading="lazy" data-key="" data-hash="/images/previews/0dfee89992753c74042ed81b5728b389a5da6e5cd2f1998c4fcdfacd26733498_800.webp"/>
                 
             </div>
         
@@ -939,7 +967,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/firewall.jpg" loading="lazy" data-key="" data-hash="/images/cover/firewall.jpg"/>
+                    <img src="/images/previews/e9ba000619b38449d4d5f6f1e08c70e254e2c13ec334ee5cd57ff08f880f7dd7_800.webp" loading="lazy" data-key="" data-hash="/images/previews/e9ba000619b38449d4d5f6f1e08c70e254e2c13ec334ee5cd57ff08f880f7dd7_800.webp"/>
                 
             </div>
         
@@ -958,7 +986,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/mitnick.jpg" loading="lazy" data-key="" data-hash="/images/cover/mitnick.jpg"/>
+                    <img src="/images/previews/f6ac8fb13e189773544e28af7e716c9e48f04c2f4f8714e04b95972fb3e0b618_800.webp" loading="lazy" data-key="" data-hash="/images/previews/f6ac8fb13e189773544e28af7e716c9e48f04c2f4f8714e04b95972fb3e0b618_800.webp"/>
                 
             </div>
         
@@ -977,7 +1005,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/tcp.jpg" loading="lazy" data-key="" data-hash="/images/cover/tcp.jpg"/>
+                    <img src="/images/previews/757b9324d5927b81081e764e30ea65f40da92273450851366707e6528d111de3_800.webp" loading="lazy" data-key="" data-hash="/images/previews/757b9324d5927b81081e764e30ea65f40da92273450851366707e6528d111de3_800.webp"/>
                 
             </div>
         
@@ -996,7 +1024,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/icmp.jpg" loading="lazy" data-key="" data-hash="/images/cover/icmp.jpg"/>
+                    <img src="/images/previews/7d1c0fe361e3eefe64f881398398fa42a4bd727e85a923b117920c8349869040_800.webp" loading="lazy" data-key="" data-hash="/images/previews/7d1c0fe361e3eefe64f881398398fa42a4bd727e85a923b117920c8349869040_800.webp"/>
                 
             </div>
         
@@ -1237,7 +1265,7 @@ unicode: "f6d2"
       共发表文章 
       <span class="number-highlight">35</span> 
       篇 ，总计 
-      <span class="number-highlight">172.77</span> 
+      <span class="number-highlight">178.52</span> 
       k 字
   </div>
   <div>
@@ -1400,17 +1428,8 @@ if (busuanziValue) {
     }
   </script>
 
-<script>
-    (function () {
-        const customFont = document.createElement('link');
-        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
 
-        customFont.type = "text/css";
-        customFont.rel = "stylesheet";
 
-        document.head.appendChild(customFont);
-    }());
-</script>
 <div id="particles-js" aria-hidden="true"></div>
 <div id="jsi-flying-fish-container"></div>
 
@@ -1446,9 +1465,9 @@ if (busuanziValue) {
 </style>
 
 
-<script src="/js/renderer.js?v=1795796714"></script>
+<script src="/js/renderer.js?v=1795943580"></script>
 
-<script defer src="/js/codex-bg-motion.js?v=1795796714"></script>
+<script defer src="/js/codex-bg-motion.js?v=1795943580"></script>
 
 
 <script>
@@ -1540,14 +1559,17 @@ if (busuanziValue) {
 
 
 <style>
+ 
 @font-face {
   font-family: 'songti';
-  src: url('/font/songti.ttf') format('opentype');
+  src: url('/font/songti.woff2') format('woff2');
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Ubuntu-R';
-  src: url('/font/Ubuntu-R.ttf') format('opentype');
+  src: url('/font/Ubuntu-R.ttf') format('truetype');
+  font-display: swap;
 }
 
 :root {

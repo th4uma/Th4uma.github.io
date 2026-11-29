@@ -10,10 +10,10 @@
 <meta property='og:description' content="记录使用 Hugo + GitHub Pages 搭建个人博客的全过程">
 <meta property='og:url' content='https://th4uma.github.io/post/hugo_blog/'>
 <meta property='og:site_name' content='Thaumazein&#39;s Shelter'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2025-06-24T11:24:02&#43;08:00'/><meta property='article:modified_time' content='2025-06-24T11:24:02&#43;08:00'/><meta property='og:image' content='https://th4uma.github.io/images/cover/hugo00.jpg' />
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2025-06-24T11:24:02&#43;08:00'/><meta property='article:modified_time' content='2025-06-24T11:24:02&#43;08:00'/><meta property='og:image' content='https://th4uma.github.io/images/previews/a7ea0c145204d76daa5653415cbe7dd4489da36727dfe419cae9aae057e933c8_800.webp' />
 <meta name="twitter:title" content="Hugo + GitHub博客搭建记录">
 <meta name="twitter:description" content="记录使用 Hugo + GitHub Pages 搭建个人博客的全过程"><meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content='https://th4uma.github.io/images/cover/hugo00.jpg' />
+    <meta name="twitter:image" content='https://th4uma.github.io/images/previews/a7ea0c145204d76daa5653415cbe7dd4489da36727dfe419cae9aae057e933c8_800.webp' />
     <link rel="shortcut icon" href="/favicon.ico" />
 
     </head>
@@ -308,11 +308,15 @@ unicode: "f6d2"
             <main class="main full-width">
     <article class="has-image main-article">
     <header class="article-header">
+        
+        
         <div class="article-image">
-            <a href="/post/hugo_blog/">
-                
-                    <img src="/images/cover/hugo00.jpg" loading="lazy" alt="Featured image of post Hugo &#43; GitHub博客搭建记录" />
-                
+            <a href="https://th4uma.github.io/images/cover/hugo00.jpg"
+                onclick="event.preventDefault()" ondblclick="event.preventDefault();window.open(this.href,'_blank','noopener')">
+                <img src="/images/previews/a7ea0c145204d76daa5653415cbe7dd4489da36727dfe419cae9aae057e933c8_800.webp" data-original="https://th4uma.github.io/images/cover/hugo00.jpg"
+                    srcset="/images/previews/a7ea0c145204d76daa5653415cbe7dd4489da36727dfe419cae9aae057e933c8_800.webp 800w, /images/previews/a7ea0c145204d76daa5653415cbe7dd4489da36727dfe419cae9aae057e933c8_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px"
+                    width="1600" height="413"
+                    loading="lazy" alt="Featured image of post Hugo &#43; GitHub博客搭建记录">
             </a>
         </div>
     
@@ -386,6 +390,8 @@ unicode: "f6d2"
     <section class="article-content">
     
     
+    
+    
     <h2 id="环境准备">环境准备
 </h2><ul>
 <li>
@@ -393,10 +399,10 @@ unicode: "f6d2"
     >Hugo</a></p>
 </li>
 <li>
-<p>将 Hugo 解压路径添加至系统 PATH</p>
+<p>将Hugo解压路径添加至系统PATH</p>
 </li>
 </ul>
-<img src="hugo1.png" style="width: 60%;" />
+<img srcset="/images/previews/bddc16941acf2bf5dae8a22682a6fdc3d51208e1edb94277c5aa6ea2c1e4a796_800.webp 580w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/hugo_blog/hugo1.png" data-original="https://th4uma.github.io/post/hugo_blog/hugo1.png" style="width: 60%;" />
 <ul>
 <li>注册<a class="link" href="https://github.com/"  target="_blank" rel="noopener"
     >GitHub</a></li>
@@ -406,10 +412,10 @@ unicode: "f6d2"
 <h2 id="搭建博客">搭建博客
 </h2><h3 id="创建站点">创建站点
 </h3><p>hugo目录下打开命令行，输入<code>hugo new site blog</code>，新建一个存放网站文件的文件夹，成功后出现提示</p>
-<p><img src="/post/hugo_blog/hugo2.png"
+<p><img src="/post/hugo_blog/hugo2.png" data-original="https://th4uma.github.io/post/hugo_blog/hugo2.png"
 	width="839"
 	height="243"
-	srcset="/post/hugo_blog/hugo2_hu_cf74d516cff0d92d.png 480w, /post/hugo_blog/hugo2_hu_5b337f3ec6f8681d.png 1024w"
+	
 	loading="lazy"
 	
 		alt="屏幕截图"
@@ -440,10 +446,10 @@ unicode: "f6d2"
 <p>此时网站框架完成，输入<code>hugo server --buildDrafts</code>命令启动服务，打开输出的地址，如<code>http://localhost:1313/</code>，就可以看到网站的框架了</p>
 </li>
 </ul>
-<p><img src="/post/hugo_blog/hugo3.png"
-	width="1815"
-	height="1381"
-	srcset="/post/hugo_blog/hugo3_hu_698e5934964ccdd1.png 480w, /post/hugo_blog/hugo3_hu_1280be592125e76d.png 1024w"
+<p><img src="/post/hugo_blog/hugo3.png" data-original="https://th4uma.github.io/post/hugo_blog/hugo3.png"
+	width="1600"
+	height="1217"
+	srcset="/images/previews/276ef0911eb2a0d6074eb1101135e90e0b55404e5a1f8ba1574a035f2561b6bb_800.webp 800w, /images/previews/276ef0911eb2a0d6074eb1101135e90e0b55404e5a1f8ba1574a035f2561b6bb_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px"
 	loading="lazy"
 	
 		alt="屏幕截图"
@@ -465,7 +471,7 @@ unicode: "f6d2"
 	<tbody>
 			<tr>
 					<td><code>assets</code></td>
-					<td>放置图标、JS 脚本、CSS 样式等资源</td>
+					<td>放置图标、JS脚本、CSS样式等资源</td>
 			</tr>
 			<tr>
 					<td><code>content</code></td>
@@ -477,7 +483,7 @@ unicode: "f6d2"
 			</tr>
 			<tr>
 					<td><code>public</code></td>
-					<td>Hugo 编译输出目录，不建议手动修改</td>
+					<td>Hugo编译输出目录，不建议手动修改</td>
 			</tr>
 			<tr>
 					<td><code>static</code></td>
@@ -502,7 +508,7 @@ unicode: "f6d2"
 <p>命令行输入<code>hugo new content post/myfirstblog/index.md</code></p>
 </li>
 <li>
-<p>md文件名的后缀是语言编码，如<code>index.en.md</code>在英文环境，<code>index.zh-cn</code>在中文环境，默认使用 <code>index.md</code> 即可</p>
+<p>md文件名的后缀是语言编码，如<code>index.en.md</code>在英文环境，<code>index.zh-cn</code>在中文环境，默认使用<code>index.md</code>即可</p>
 </li>
 </ul>
 <h2 id="基本参数设置">基本参数设置
@@ -684,10 +690,10 @@ unicode: "f6d2"
 </span></span></span><span class="line"><span class="cl"><span class="w">              </span><span class="nt">icon</span><span class="p">:</span><span class="w"> </span><span class="l">brand-github</span><span class="w"> </span><span class="c">#图标文件名</span><span class="w">
 </span></span></span></code></pre></td></tr></table>
 </div>
-</div><p>到这里本地的设置和调试基本完成了，网站现在是这样：<img src="/post/hugo_blog/hugo4.png"
-	width="1896"
-	height="1381"
-	srcset="/post/hugo_blog/hugo4_hu_7b309908880deb3d.png 480w, /post/hugo_blog/hugo4_hu_228ae11750fa44ca.png 1024w"
+</div><p>到这里本地的设置和调试基本完成了，网站现在是这样：<img src="/post/hugo_blog/hugo4.png" data-original="https://th4uma.github.io/post/hugo_blog/hugo4.png"
+	width="1600"
+	height="1165"
+	srcset="/images/previews/f16fd947274d0a97cf96773f3c08d8d0e0f77d114e0d945095ad2eed07bc8b83_800.webp 800w, /images/previews/f16fd947274d0a97cf96773f3c08d8d0e0f77d114e0d945095ad2eed07bc8b83_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px"
 	loading="lazy"
 	
 		alt="屏幕截图"
@@ -701,7 +707,7 @@ unicode: "f6d2"
 <h2 id="部署到github">部署到GitHub
 </h2><h3 id="手动部署">手动部署
 </h3><p>github新建一个公有仓库，命名建议<code>github用户名.github.io</code></p>
-<img src="hugo5.png" style="width: 60%;" />
+<img srcset="/images/previews/c45911549faa6fedd6421747a6b6fa12a980df4978d354a68b98c59ca198ba9e_800.webp 734w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/hugo_blog/hugo5.png" data-original="https://th4uma.github.io/post/hugo_blog/hugo5.png" style="width: 60%;" />
 <p>修改<code>hugo.yaml</code>文件<code>baseurl</code>参数为<code>https://用户名.github.io/</code></p>
 <p>我们需要把public文件夹下的文件上传，因此在此文件夹下打开命令行，然后依次输入下列命令</p>
 <div class="highlight"><div class="chroma">
@@ -723,7 +729,7 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>仓库界面进入<code>settings&gt;pages&gt;branch</code>选择main，保存，刷新后出现自己网站的url，部署成功</p>
-<img src="hugo6.png" style="width: 40%;" />
+<img srcset="/images/previews/e360083a6d175d5e2e18645d12497a461952abcb6878e8f237da1dbd4446a874_800.webp 405w" sizes="(max-width: 800px) 100vw, 800px" src="https://th4uma.github.io/post/hugo_blog/hugo6.png" data-original="https://th4uma.github.io/post/hugo_blog/hugo6.png" style="width: 40%;" />
 <h3 id="github-action实现自动化部署">GitHub Action实现自动化部署
 </h3><p>github新建一个仓库用来存放hugo主文件，建议设置成私有</p>
 <p>由于自动生成的文件比如public不需要上传，因此在<code>\hugo\blog</code>文件夹新建一个<code>.gitignore</code>文件来忽略上传，文件中写入</p>
@@ -759,10 +765,10 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><p>在<a class="link" href="https://github.com/settings/tokens"  target="_blank" rel="noopener"
-    >Personal Access Tokens (Classic)</a>新建一个token，设置如下<img src="/post/hugo_blog/hugo7.png"
+    >Personal Access Tokens (Classic)</a>新建一个token，设置如下<img src="/post/hugo_blog/hugo7.png" data-original="https://th4uma.github.io/post/hugo_blog/hugo7.png"
 	width="1397"
 	height="684"
-	srcset="/post/hugo_blog/hugo7_hu_c0bd31ab77b8d726.png 480w, /post/hugo_blog/hugo7_hu_2065aa1e93735cf3.png 1024w"
+	srcset="/images/previews/3fc94d4d963671252516f6696d187a92cae6e937ba0f86e8c2e89b04fcd02a3d_800.webp 800w, /images/previews/3fc94d4d963671252516f6696d187a92cae6e937ba0f86e8c2e89b04fcd02a3d_1600.webp 1397w" sizes="(max-width: 800px) 100vw, 800px"
 	loading="lazy"
 	
 	
@@ -860,16 +866,16 @@ unicode: "f6d2"
 </span></span><span class="line"><span class="cl">git push
 </span></span></code></pre></td></tr></table>
 </div>
-</div><p>仓库中显示运行成功，部署完成<img src="/post/hugo_blog/hugo8.png"
-	width="1773"
-	height="592"
-	srcset="/post/hugo_blog/hugo8_hu_85ac1b165e760990.png 480w, /post/hugo_blog/hugo8_hu_37304dbfad3f6be2.png 1024w"
+</div><p>仓库中显示运行成功，部署完成<img src="/post/hugo_blog/hugo8.png" data-original="https://th4uma.github.io/post/hugo_blog/hugo8.png"
+	width="1600"
+	height="534"
+	srcset="/images/previews/4580c8054a04fc9343ba5990ebfc860118505531564dca2b21a43c1172cee342_800.webp 800w, /images/previews/4580c8054a04fc9343ba5990ebfc860118505531564dca2b21a43c1172cee342_1600.webp 1600w" sizes="(max-width: 800px) 100vw, 800px"
 	loading="lazy"
 	
 	
 		class="gallery-image" 
 		data-flex-grow="299"
-		data-flex-basis="718px"
+		data-flex-basis="719px"
 	
 ></p>
 <h2 id="附图片引用问题">附：图片引用问题
@@ -892,9 +898,9 @@ unicode: "f6d2"
 </span></span></code></pre></td></tr></table>
 </div>
 </div><blockquote>
-<p><strong>重要：</strong> GitHub Pages 是 Linux 环境，区分大小写，而Windows默认不区分。如果图片用了大写的后缀，本地可以正常加载但push后不行</p>
+<p><strong>重要：</strong> GitHub Pages是Linux环境，区分大小写，而Windows默认不区分。如果图片用了大写的后缀，本地可以正常加载但push后不行</p>
 </blockquote>
-<p>如果已经 push 过大写文件名，单纯改大小写不会被 Git 识别，需要使用 git mv 刷新。解决方法就是将图片后缀都改成小写，然后在当前博客项目目录执行</p>
+<p>如果已经push过大写文件名，单纯改大小写不会被Git识别，需要使用git mv刷新。解决方法就是将图片后缀都改成小写，然后在当前博客项目目录执行</p>
 <div class="highlight"><div class="chroma">
 <table class="lntable"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
@@ -912,6 +918,28 @@ unicode: "f6d2"
 <p><a class="link" href="https://morick66.com/post/20240321055915/"  target="_blank" rel="noopener"
     >【博客搭建】我的Hugo博客搭建记录</a></p>
 
+    <script>
+    
+    {
+        const content = document.currentScript.parentElement;
+        content.addEventListener('click', event => {
+            if (event.target.closest('img[data-original]')) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+            }
+        }, true);
+        content.addEventListener('dblclick', event => {
+            const image = event.target.closest('img[data-original]');
+            if (!image) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            const sources = image.closest('picture')?.querySelectorAll('source[data-original]') || [];
+            const source = Array.from(sources).find(source => source.srcset.split(',').some(candidate =>
+                new URL(candidate.trim().split(/\s+/)[0], document.baseURI).href === image.currentSrc));
+            window.open(source?.dataset.original || image.dataset.original, '_blank', 'noopener');
+        }, true);
+    }
+    </script>
 </section>
 
 
@@ -989,7 +1017,7 @@ unicode: "f6d2"
         
             <div class="article-image">
                 
-                    <img src="/images/cover/hugon00.jpg" loading="lazy" data-key="" data-hash="/images/cover/hugon00.jpg"/>
+                    <img src="/images/previews/4dc55b983ddb5e1b9a82da272d92418d82836a281a1a729a02e3785106186861_800.webp" loading="lazy" data-key="" data-hash="/images/previews/4dc55b983ddb5e1b9a82da272d92418d82836a281a1a729a02e3785106186861_800.webp"/>
                 
             </div>
         
@@ -1230,7 +1258,7 @@ unicode: "f6d2"
       共发表文章 
       <span class="number-highlight">35</span> 
       篇 ，总计 
-      <span class="number-highlight">172.77</span> 
+      <span class="number-highlight">178.52</span> 
       k 字
   </div>
   <div>
@@ -1393,17 +1421,8 @@ if (busuanziValue) {
     }
   </script>
 
-<script>
-    (function () {
-        const customFont = document.createElement('link');
-        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
 
-        customFont.type = "text/css";
-        customFont.rel = "stylesheet";
 
-        document.head.appendChild(customFont);
-    }());
-</script>
 <div id="particles-js" aria-hidden="true"></div>
 <div id="jsi-flying-fish-container"></div>
 
@@ -1439,9 +1458,9 @@ if (busuanziValue) {
 </style>
 
 
-<script src="/js/renderer.js?v=1795796717"></script>
+<script src="/js/renderer.js?v=1795943582"></script>
 
-<script defer src="/js/codex-bg-motion.js?v=1795796717"></script>
+<script defer src="/js/codex-bg-motion.js?v=1795943582"></script>
 
 
 <script>
@@ -1533,14 +1552,17 @@ if (busuanziValue) {
 
 
 <style>
+ 
 @font-face {
   font-family: 'songti';
-  src: url('/font/songti.ttf') format('opentype');
+  src: url('/font/songti.woff2') format('woff2');
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Ubuntu-R';
-  src: url('/font/Ubuntu-R.ttf') format('opentype');
+  src: url('/font/Ubuntu-R.ttf') format('truetype');
+  font-display: swap;
 }
 
 :root {
